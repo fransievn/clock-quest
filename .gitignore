@@ -1,0 +1,8 @@
+# Not part of the app: raw voice takes, auditions, recording scripts, local settings
+audio/_raw/
+audio/REPORT.md
+voice-audition/
+tools/voice-*.mjs
+!tools/voice-shape.mjs
+.claude/
+.DS_Store

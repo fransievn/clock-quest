@@ -1,0 +1,3263 @@
+{
+ "version": 1,
+ "clips": [
+  {
+   "id": "oclock_1",
+   "lang": "en",
+   "text": "one o'clock",
+   "say": "One o'clock.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/en/oclock_1.mp3"
+  },
+  {
+   "id": "oclock_2",
+   "lang": "en",
+   "text": "two o'clock",
+   "say": "Two o'clock.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/en/oclock_2.mp3"
+  },
+  {
+   "id": "oclock_3",
+   "lang": "en",
+   "text": "three o'clock",
+   "say": "Three o'clock.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/en/oclock_3.mp3"
+  },
+  {
+   "id": "oclock_4",
+   "lang": "en",
+   "text": "four o'clock",
+   "say": "Four o'clock.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/en/oclock_4.mp3"
+  },
+  {
+   "id": "oclock_5",
+   "lang": "en",
+   "text": "five o'clock",
+   "say": "Five o'clock.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/en/oclock_5.mp3"
+  },
+  {
+   "id": "oclock_6",
+   "lang": "en",
+   "text": "six o'clock",
+   "say": "Six o'clock.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/en/oclock_6.mp3"
+  },
+  {
+   "id": "oclock_7",
+   "lang": "en",
+   "text": "seven o'clock",
+   "say": "Seven o'clock.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/en/oclock_7.mp3"
+  },
+  {
+   "id": "oclock_8",
+   "lang": "en",
+   "text": "eight o'clock",
+   "say": "Eight o'clock.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/en/oclock_8.mp3"
+  },
+  {
+   "id": "oclock_9",
+   "lang": "en",
+   "text": "nine o'clock",
+   "say": "Nine o'clock.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/en/oclock_9.mp3"
+  },
+  {
+   "id": "oclock_10",
+   "lang": "en",
+   "text": "ten o'clock",
+   "say": "Ten o'clock.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/en/oclock_10.mp3"
+  },
+  {
+   "id": "oclock_11",
+   "lang": "en",
+   "text": "eleven o'clock",
+   "say": "Eleven o'clock.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/en/oclock_11.mp3"
+  },
+  {
+   "id": "oclock_12",
+   "lang": "en",
+   "text": "twelve o'clock",
+   "say": "Twelve o'clock.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/en/oclock_12.mp3"
+  },
+  {
+   "id": "past_1",
+   "lang": "en",
+   "text": "one minute past",
+   "say": "One minute past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_1.mp3"
+  },
+  {
+   "id": "past_2",
+   "lang": "en",
+   "text": "two minutes past",
+   "say": "Two minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_2.mp3"
+  },
+  {
+   "id": "past_3",
+   "lang": "en",
+   "text": "three minutes past",
+   "say": "Three minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_3.mp3"
+  },
+  {
+   "id": "past_4",
+   "lang": "en",
+   "text": "four minutes past",
+   "say": "Four minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_4.mp3"
+  },
+  {
+   "id": "past_5",
+   "lang": "en",
+   "text": "five past",
+   "say": "Five past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_5.mp3"
+  },
+  {
+   "id": "past_6",
+   "lang": "en",
+   "text": "six minutes past",
+   "say": "Six minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_6.mp3"
+  },
+  {
+   "id": "past_7",
+   "lang": "en",
+   "text": "seven minutes past",
+   "say": "Seven minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_7.mp3"
+  },
+  {
+   "id": "past_8",
+   "lang": "en",
+   "text": "eight minutes past",
+   "say": "Eight minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_8.mp3"
+  },
+  {
+   "id": "past_9",
+   "lang": "en",
+   "text": "nine minutes past",
+   "say": "Nine minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_9.mp3"
+  },
+  {
+   "id": "past_10",
+   "lang": "en",
+   "text": "ten past",
+   "say": "Ten past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_10.mp3"
+  },
+  {
+   "id": "past_11",
+   "lang": "en",
+   "text": "eleven minutes past",
+   "say": "Eleven minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_11.mp3"
+  },
+  {
+   "id": "past_12",
+   "lang": "en",
+   "text": "twelve minutes past",
+   "say": "Twelve minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_12.mp3"
+  },
+  {
+   "id": "past_13",
+   "lang": "en",
+   "text": "thirteen minutes past",
+   "say": "Thirteen minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_13.mp3"
+  },
+  {
+   "id": "past_14",
+   "lang": "en",
+   "text": "fourteen minutes past",
+   "say": "Fourteen minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_14.mp3"
+  },
+  {
+   "id": "past_15",
+   "lang": "en",
+   "text": "quarter past",
+   "say": "Quarter past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_15.mp3"
+  },
+  {
+   "id": "past_16",
+   "lang": "en",
+   "text": "sixteen minutes past",
+   "say": "Sixteen minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_16.mp3"
+  },
+  {
+   "id": "past_17",
+   "lang": "en",
+   "text": "seventeen minutes past",
+   "say": "Seventeen minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_17.mp3"
+  },
+  {
+   "id": "past_18",
+   "lang": "en",
+   "text": "eighteen minutes past",
+   "say": "Eighteen minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_18.mp3"
+  },
+  {
+   "id": "past_19",
+   "lang": "en",
+   "text": "nineteen minutes past",
+   "say": "Nineteen minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_19.mp3"
+  },
+  {
+   "id": "past_20",
+   "lang": "en",
+   "text": "twenty past",
+   "say": "Twenty past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_20.mp3"
+  },
+  {
+   "id": "past_21",
+   "lang": "en",
+   "text": "twenty-one minutes past",
+   "say": "Twenty-one minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_21.mp3"
+  },
+  {
+   "id": "past_22",
+   "lang": "en",
+   "text": "twenty-two minutes past",
+   "say": "Twenty-two minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_22.mp3"
+  },
+  {
+   "id": "past_23",
+   "lang": "en",
+   "text": "twenty-three minutes past",
+   "say": "Twenty-three minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_23.mp3"
+  },
+  {
+   "id": "past_24",
+   "lang": "en",
+   "text": "twenty-four minutes past",
+   "say": "Twenty-four minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_24.mp3"
+  },
+  {
+   "id": "past_25",
+   "lang": "en",
+   "text": "twenty-five past",
+   "say": "Twenty-five past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_25.mp3"
+  },
+  {
+   "id": "past_26",
+   "lang": "en",
+   "text": "twenty-six minutes past",
+   "say": "Twenty-six minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_26.mp3"
+  },
+  {
+   "id": "past_27",
+   "lang": "en",
+   "text": "twenty-seven minutes past",
+   "say": "Twenty-seven minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_27.mp3"
+  },
+  {
+   "id": "past_28",
+   "lang": "en",
+   "text": "twenty-eight minutes past",
+   "say": "Twenty-eight minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_28.mp3"
+  },
+  {
+   "id": "past_29",
+   "lang": "en",
+   "text": "twenty-nine minutes past",
+   "say": "Twenty-nine minutes past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_29.mp3"
+  },
+  {
+   "id": "past_30",
+   "lang": "en",
+   "text": "half past",
+   "say": "Half past...",
+   "group": "past",
+   "final": false,
+   "file": "audio/en/past_30.mp3"
+  },
+  {
+   "id": "to_1",
+   "lang": "en",
+   "text": "one minute to",
+   "say": "One minute to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_1.mp3"
+  },
+  {
+   "id": "to_2",
+   "lang": "en",
+   "text": "two minutes to",
+   "say": "Two minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_2.mp3"
+  },
+  {
+   "id": "to_3",
+   "lang": "en",
+   "text": "three minutes to",
+   "say": "Three minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_3.mp3"
+  },
+  {
+   "id": "to_4",
+   "lang": "en",
+   "text": "four minutes to",
+   "say": "Four minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_4.mp3"
+  },
+  {
+   "id": "to_5",
+   "lang": "en",
+   "text": "five to",
+   "say": "Five to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_5.mp3"
+  },
+  {
+   "id": "to_6",
+   "lang": "en",
+   "text": "six minutes to",
+   "say": "Six minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_6.mp3"
+  },
+  {
+   "id": "to_7",
+   "lang": "en",
+   "text": "seven minutes to",
+   "say": "Seven minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_7.mp3"
+  },
+  {
+   "id": "to_8",
+   "lang": "en",
+   "text": "eight minutes to",
+   "say": "Eight minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_8.mp3"
+  },
+  {
+   "id": "to_9",
+   "lang": "en",
+   "text": "nine minutes to",
+   "say": "Nine minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_9.mp3"
+  },
+  {
+   "id": "to_10",
+   "lang": "en",
+   "text": "ten to",
+   "say": "Ten to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_10.mp3"
+  },
+  {
+   "id": "to_11",
+   "lang": "en",
+   "text": "eleven minutes to",
+   "say": "Eleven minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_11.mp3"
+  },
+  {
+   "id": "to_12",
+   "lang": "en",
+   "text": "twelve minutes to",
+   "say": "Twelve minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_12.mp3"
+  },
+  {
+   "id": "to_13",
+   "lang": "en",
+   "text": "thirteen minutes to",
+   "say": "Thirteen minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_13.mp3"
+  },
+  {
+   "id": "to_14",
+   "lang": "en",
+   "text": "fourteen minutes to",
+   "say": "Fourteen minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_14.mp3"
+  },
+  {
+   "id": "to_15",
+   "lang": "en",
+   "text": "quarter to",
+   "say": "Quarter to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_15.mp3"
+  },
+  {
+   "id": "to_16",
+   "lang": "en",
+   "text": "sixteen minutes to",
+   "say": "Sixteen minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_16.mp3"
+  },
+  {
+   "id": "to_17",
+   "lang": "en",
+   "text": "seventeen minutes to",
+   "say": "Seventeen minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_17.mp3"
+  },
+  {
+   "id": "to_18",
+   "lang": "en",
+   "text": "eighteen minutes to",
+   "say": "Eighteen minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_18.mp3"
+  },
+  {
+   "id": "to_19",
+   "lang": "en",
+   "text": "nineteen minutes to",
+   "say": "Nineteen minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_19.mp3"
+  },
+  {
+   "id": "to_20",
+   "lang": "en",
+   "text": "twenty to",
+   "say": "Twenty to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_20.mp3"
+  },
+  {
+   "id": "to_21",
+   "lang": "en",
+   "text": "twenty-one minutes to",
+   "say": "Twenty-one minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_21.mp3"
+  },
+  {
+   "id": "to_22",
+   "lang": "en",
+   "text": "twenty-two minutes to",
+   "say": "Twenty-two minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_22.mp3"
+  },
+  {
+   "id": "to_23",
+   "lang": "en",
+   "text": "twenty-three minutes to",
+   "say": "Twenty-three minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_23.mp3"
+  },
+  {
+   "id": "to_24",
+   "lang": "en",
+   "text": "twenty-four minutes to",
+   "say": "Twenty-four minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_24.mp3"
+  },
+  {
+   "id": "to_25",
+   "lang": "en",
+   "text": "twenty-five to",
+   "say": "Twenty-five to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_25.mp3"
+  },
+  {
+   "id": "to_26",
+   "lang": "en",
+   "text": "twenty-six minutes to",
+   "say": "Twenty-six minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_26.mp3"
+  },
+  {
+   "id": "to_27",
+   "lang": "en",
+   "text": "twenty-seven minutes to",
+   "say": "Twenty-seven minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_27.mp3"
+  },
+  {
+   "id": "to_28",
+   "lang": "en",
+   "text": "twenty-eight minutes to",
+   "say": "Twenty-eight minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_28.mp3"
+  },
+  {
+   "id": "to_29",
+   "lang": "en",
+   "text": "twenty-nine minutes to",
+   "say": "Twenty-nine minutes to...",
+   "group": "to",
+   "final": false,
+   "file": "audio/en/to_29.mp3"
+  },
+  {
+   "id": "h_1",
+   "lang": "en",
+   "text": "one",
+   "say": "One.",
+   "group": "h",
+   "final": true,
+   "file": "audio/en/h_1.mp3"
+  },
+  {
+   "id": "h_2",
+   "lang": "en",
+   "text": "two",
+   "say": "Two.",
+   "group": "h",
+   "final": true,
+   "file": "audio/en/h_2.mp3"
+  },
+  {
+   "id": "h_3",
+   "lang": "en",
+   "text": "three",
+   "say": "Three.",
+   "group": "h",
+   "final": true,
+   "file": "audio/en/h_3.mp3"
+  },
+  {
+   "id": "h_4",
+   "lang": "en",
+   "text": "four",
+   "say": "Four.",
+   "group": "h",
+   "final": true,
+   "file": "audio/en/h_4.mp3"
+  },
+  {
+   "id": "h_5",
+   "lang": "en",
+   "text": "five",
+   "say": "Five.",
+   "group": "h",
+   "final": true,
+   "file": "audio/en/h_5.mp3"
+  },
+  {
+   "id": "h_6",
+   "lang": "en",
+   "text": "six",
+   "say": "Six.",
+   "group": "h",
+   "final": true,
+   "file": "audio/en/h_6.mp3"
+  },
+  {
+   "id": "h_7",
+   "lang": "en",
+   "text": "seven",
+   "say": "Seven.",
+   "group": "h",
+   "final": true,
+   "file": "audio/en/h_7.mp3"
+  },
+  {
+   "id": "h_8",
+   "lang": "en",
+   "text": "eight",
+   "say": "Eight.",
+   "group": "h",
+   "final": true,
+   "file": "audio/en/h_8.mp3"
+  },
+  {
+   "id": "h_9",
+   "lang": "en",
+   "text": "nine",
+   "say": "Nine.",
+   "group": "h",
+   "final": true,
+   "file": "audio/en/h_9.mp3"
+  },
+  {
+   "id": "h_10",
+   "lang": "en",
+   "text": "ten",
+   "say": "Ten.",
+   "group": "h",
+   "final": true,
+   "file": "audio/en/h_10.mp3"
+  },
+  {
+   "id": "h_11",
+   "lang": "en",
+   "text": "eleven",
+   "say": "Eleven.",
+   "group": "h",
+   "final": true,
+   "file": "audio/en/h_11.mp3"
+  },
+  {
+   "id": "h_12",
+   "lang": "en",
+   "text": "twelve",
+   "say": "Twelve.",
+   "group": "h",
+   "final": true,
+   "file": "audio/en/h_12.mp3"
+  },
+  {
+   "id": "hs_1",
+   "lang": "en",
+   "text": "one",
+   "say": "One...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/en/hs_1.mp3"
+  },
+  {
+   "id": "hs_2",
+   "lang": "en",
+   "text": "two",
+   "say": "Two...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/en/hs_2.mp3"
+  },
+  {
+   "id": "hs_3",
+   "lang": "en",
+   "text": "three",
+   "say": "Three...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/en/hs_3.mp3"
+  },
+  {
+   "id": "hs_4",
+   "lang": "en",
+   "text": "four",
+   "say": "Four...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/en/hs_4.mp3"
+  },
+  {
+   "id": "hs_5",
+   "lang": "en",
+   "text": "five",
+   "say": "Five...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/en/hs_5.mp3"
+  },
+  {
+   "id": "hs_6",
+   "lang": "en",
+   "text": "six",
+   "say": "Six...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/en/hs_6.mp3"
+  },
+  {
+   "id": "hs_7",
+   "lang": "en",
+   "text": "seven",
+   "say": "Seven...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/en/hs_7.mp3"
+  },
+  {
+   "id": "hs_8",
+   "lang": "en",
+   "text": "eight",
+   "say": "Eight...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/en/hs_8.mp3"
+  },
+  {
+   "id": "hs_9",
+   "lang": "en",
+   "text": "nine",
+   "say": "Nine...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/en/hs_9.mp3"
+  },
+  {
+   "id": "hs_10",
+   "lang": "en",
+   "text": "ten",
+   "say": "Ten...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/en/hs_10.mp3"
+  },
+  {
+   "id": "hs_11",
+   "lang": "en",
+   "text": "eleven",
+   "say": "Eleven...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/en/hs_11.mp3"
+  },
+  {
+   "id": "hs_12",
+   "lang": "en",
+   "text": "twelve",
+   "say": "Twelve...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/en/hs_12.mp3"
+  },
+  {
+   "id": "m_01",
+   "lang": "en",
+   "text": "oh one",
+   "say": "Oh one.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_01.mp3"
+  },
+  {
+   "id": "m_02",
+   "lang": "en",
+   "text": "oh two",
+   "say": "Oh two.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_02.mp3"
+  },
+  {
+   "id": "m_03",
+   "lang": "en",
+   "text": "oh three",
+   "say": "Oh three.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_03.mp3"
+  },
+  {
+   "id": "m_04",
+   "lang": "en",
+   "text": "oh four",
+   "say": "Oh four.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_04.mp3"
+  },
+  {
+   "id": "m_05",
+   "lang": "en",
+   "text": "oh five",
+   "say": "Oh five.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_05.mp3"
+  },
+  {
+   "id": "m_06",
+   "lang": "en",
+   "text": "oh six",
+   "say": "Oh six.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_06.mp3"
+  },
+  {
+   "id": "m_07",
+   "lang": "en",
+   "text": "oh seven",
+   "say": "Oh seven.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_07.mp3"
+  },
+  {
+   "id": "m_08",
+   "lang": "en",
+   "text": "oh eight",
+   "say": "Oh eight.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_08.mp3"
+  },
+  {
+   "id": "m_09",
+   "lang": "en",
+   "text": "oh nine",
+   "say": "Oh nine.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_09.mp3"
+  },
+  {
+   "id": "m_10",
+   "lang": "en",
+   "text": "ten",
+   "say": "Ten.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_10.mp3"
+  },
+  {
+   "id": "m_11",
+   "lang": "en",
+   "text": "eleven",
+   "say": "Eleven.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_11.mp3"
+  },
+  {
+   "id": "m_12",
+   "lang": "en",
+   "text": "twelve",
+   "say": "Twelve.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_12.mp3"
+  },
+  {
+   "id": "m_13",
+   "lang": "en",
+   "text": "thirteen",
+   "say": "Thirteen.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_13.mp3"
+  },
+  {
+   "id": "m_14",
+   "lang": "en",
+   "text": "fourteen",
+   "say": "Fourteen.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_14.mp3"
+  },
+  {
+   "id": "m_15",
+   "lang": "en",
+   "text": "fifteen",
+   "say": "Fifteen.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_15.mp3"
+  },
+  {
+   "id": "m_16",
+   "lang": "en",
+   "text": "sixteen",
+   "say": "Sixteen.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_16.mp3"
+  },
+  {
+   "id": "m_17",
+   "lang": "en",
+   "text": "seventeen",
+   "say": "Seventeen.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_17.mp3"
+  },
+  {
+   "id": "m_18",
+   "lang": "en",
+   "text": "eighteen",
+   "say": "Eighteen.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_18.mp3"
+  },
+  {
+   "id": "m_19",
+   "lang": "en",
+   "text": "nineteen",
+   "say": "Nineteen.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_19.mp3"
+  },
+  {
+   "id": "m_20",
+   "lang": "en",
+   "text": "twenty",
+   "say": "Twenty.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_20.mp3"
+  },
+  {
+   "id": "m_21",
+   "lang": "en",
+   "text": "twenty-one",
+   "say": "Twenty-one.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_21.mp3"
+  },
+  {
+   "id": "m_22",
+   "lang": "en",
+   "text": "twenty-two",
+   "say": "Twenty-two.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_22.mp3"
+  },
+  {
+   "id": "m_23",
+   "lang": "en",
+   "text": "twenty-three",
+   "say": "Twenty-three.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_23.mp3"
+  },
+  {
+   "id": "m_24",
+   "lang": "en",
+   "text": "twenty-four",
+   "say": "Twenty-four.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_24.mp3"
+  },
+  {
+   "id": "m_25",
+   "lang": "en",
+   "text": "twenty-five",
+   "say": "Twenty-five.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_25.mp3"
+  },
+  {
+   "id": "m_26",
+   "lang": "en",
+   "text": "twenty-six",
+   "say": "Twenty-six.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_26.mp3"
+  },
+  {
+   "id": "m_27",
+   "lang": "en",
+   "text": "twenty-seven",
+   "say": "Twenty-seven.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_27.mp3"
+  },
+  {
+   "id": "m_28",
+   "lang": "en",
+   "text": "twenty-eight",
+   "say": "Twenty-eight.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_28.mp3"
+  },
+  {
+   "id": "m_29",
+   "lang": "en",
+   "text": "twenty-nine",
+   "say": "Twenty-nine.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_29.mp3"
+  },
+  {
+   "id": "m_30",
+   "lang": "en",
+   "text": "thirty",
+   "say": "Thirty.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_30.mp3"
+  },
+  {
+   "id": "m_31",
+   "lang": "en",
+   "text": "thirty-one",
+   "say": "Thirty-one.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_31.mp3"
+  },
+  {
+   "id": "m_32",
+   "lang": "en",
+   "text": "thirty-two",
+   "say": "Thirty-two.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_32.mp3"
+  },
+  {
+   "id": "m_33",
+   "lang": "en",
+   "text": "thirty-three",
+   "say": "Thirty-three.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_33.mp3"
+  },
+  {
+   "id": "m_34",
+   "lang": "en",
+   "text": "thirty-four",
+   "say": "Thirty-four.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_34.mp3"
+  },
+  {
+   "id": "m_35",
+   "lang": "en",
+   "text": "thirty-five",
+   "say": "Thirty-five.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_35.mp3"
+  },
+  {
+   "id": "m_36",
+   "lang": "en",
+   "text": "thirty-six",
+   "say": "Thirty-six.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_36.mp3"
+  },
+  {
+   "id": "m_37",
+   "lang": "en",
+   "text": "thirty-seven",
+   "say": "Thirty-seven.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_37.mp3"
+  },
+  {
+   "id": "m_38",
+   "lang": "en",
+   "text": "thirty-eight",
+   "say": "Thirty-eight.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_38.mp3"
+  },
+  {
+   "id": "m_39",
+   "lang": "en",
+   "text": "thirty-nine",
+   "say": "Thirty-nine.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_39.mp3"
+  },
+  {
+   "id": "m_40",
+   "lang": "en",
+   "text": "forty",
+   "say": "Forty.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_40.mp3"
+  },
+  {
+   "id": "m_41",
+   "lang": "en",
+   "text": "forty-one",
+   "say": "Forty-one.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_41.mp3"
+  },
+  {
+   "id": "m_42",
+   "lang": "en",
+   "text": "forty-two",
+   "say": "Forty-two.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_42.mp3"
+  },
+  {
+   "id": "m_43",
+   "lang": "en",
+   "text": "forty-three",
+   "say": "Forty-three.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_43.mp3"
+  },
+  {
+   "id": "m_44",
+   "lang": "en",
+   "text": "forty-four",
+   "say": "Forty-four.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_44.mp3"
+  },
+  {
+   "id": "m_45",
+   "lang": "en",
+   "text": "forty-five",
+   "say": "Forty-five.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_45.mp3"
+  },
+  {
+   "id": "m_46",
+   "lang": "en",
+   "text": "forty-six",
+   "say": "Forty-six.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_46.mp3"
+  },
+  {
+   "id": "m_47",
+   "lang": "en",
+   "text": "forty-seven",
+   "say": "Forty-seven.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_47.mp3"
+  },
+  {
+   "id": "m_48",
+   "lang": "en",
+   "text": "forty-eight",
+   "say": "Forty-eight.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_48.mp3"
+  },
+  {
+   "id": "m_49",
+   "lang": "en",
+   "text": "forty-nine",
+   "say": "Forty-nine.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_49.mp3"
+  },
+  {
+   "id": "m_50",
+   "lang": "en",
+   "text": "fifty",
+   "say": "Fifty.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_50.mp3"
+  },
+  {
+   "id": "m_51",
+   "lang": "en",
+   "text": "fifty-one",
+   "say": "Fifty-one.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_51.mp3"
+  },
+  {
+   "id": "m_52",
+   "lang": "en",
+   "text": "fifty-two",
+   "say": "Fifty-two.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_52.mp3"
+  },
+  {
+   "id": "m_53",
+   "lang": "en",
+   "text": "fifty-three",
+   "say": "Fifty-three.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_53.mp3"
+  },
+  {
+   "id": "m_54",
+   "lang": "en",
+   "text": "fifty-four",
+   "say": "Fifty-four.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_54.mp3"
+  },
+  {
+   "id": "m_55",
+   "lang": "en",
+   "text": "fifty-five",
+   "say": "Fifty-five.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_55.mp3"
+  },
+  {
+   "id": "m_56",
+   "lang": "en",
+   "text": "fifty-six",
+   "say": "Fifty-six.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_56.mp3"
+  },
+  {
+   "id": "m_57",
+   "lang": "en",
+   "text": "fifty-seven",
+   "say": "Fifty-seven.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_57.mp3"
+  },
+  {
+   "id": "m_58",
+   "lang": "en",
+   "text": "fifty-eight",
+   "say": "Fifty-eight.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_58.mp3"
+  },
+  {
+   "id": "m_59",
+   "lang": "en",
+   "text": "fifty-nine",
+   "say": "Fifty-nine.",
+   "group": "m",
+   "final": true,
+   "file": "audio/en/m_59.mp3"
+  },
+  {
+   "id": "oclock_1",
+   "lang": "af",
+   "text": "eenuur",
+   "say": "Een-uur.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/af/oclock_1.mp3"
+  },
+  {
+   "id": "oclock_2",
+   "lang": "af",
+   "text": "twee-uur",
+   "say": "Twee-uur.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/af/oclock_2.mp3"
+  },
+  {
+   "id": "oclock_3",
+   "lang": "af",
+   "text": "drie-uur",
+   "say": "Drie-uur.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/af/oclock_3.mp3"
+  },
+  {
+   "id": "oclock_4",
+   "lang": "af",
+   "text": "vieruur",
+   "say": "Vier-uur.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/af/oclock_4.mp3"
+  },
+  {
+   "id": "oclock_5",
+   "lang": "af",
+   "text": "vyfuur",
+   "say": "Vyf-uur.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/af/oclock_5.mp3"
+  },
+  {
+   "id": "oclock_6",
+   "lang": "af",
+   "text": "sesuur",
+   "say": "Ses-uur.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/af/oclock_6.mp3"
+  },
+  {
+   "id": "oclock_7",
+   "lang": "af",
+   "text": "sewe-uur",
+   "say": "Sewe-uur.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/af/oclock_7.mp3"
+  },
+  {
+   "id": "oclock_8",
+   "lang": "af",
+   "text": "agtuur",
+   "say": "Agt-uur.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/af/oclock_8.mp3"
+  },
+  {
+   "id": "oclock_9",
+   "lang": "af",
+   "text": "nege-uur",
+   "say": "Nege-uur.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/af/oclock_9.mp3"
+  },
+  {
+   "id": "oclock_10",
+   "lang": "af",
+   "text": "tienuur",
+   "say": "Tien-uur.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/af/oclock_10.mp3"
+  },
+  {
+   "id": "oclock_11",
+   "lang": "af",
+   "text": "elfuur",
+   "say": "Elf-uur.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/af/oclock_11.mp3"
+  },
+  {
+   "id": "oclock_12",
+   "lang": "af",
+   "text": "twaalfuur",
+   "say": "Twaalf-uur.",
+   "group": "oclock",
+   "final": true,
+   "file": "audio/af/oclock_12.mp3"
+  },
+  {
+   "id": "past_1",
+   "lang": "af",
+   "text": "een minuut oor",
+   "say": "Een minuut oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_1.mp3"
+  },
+  {
+   "id": "past_2",
+   "lang": "af",
+   "text": "twee minute oor",
+   "say": "Twee minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_2.mp3"
+  },
+  {
+   "id": "past_3",
+   "lang": "af",
+   "text": "drie minute oor",
+   "say": "Drie minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_3.mp3"
+  },
+  {
+   "id": "past_4",
+   "lang": "af",
+   "text": "vier minute oor",
+   "say": "Vier minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_4.mp3"
+  },
+  {
+   "id": "past_5",
+   "lang": "af",
+   "text": "vyf oor",
+   "say": "Vyf oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_5.mp3"
+  },
+  {
+   "id": "past_6",
+   "lang": "af",
+   "text": "ses minute oor",
+   "say": "Ses minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_6.mp3"
+  },
+  {
+   "id": "past_7",
+   "lang": "af",
+   "text": "sewe minute oor",
+   "say": "Sewe minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_7.mp3"
+  },
+  {
+   "id": "past_8",
+   "lang": "af",
+   "text": "agt minute oor",
+   "say": "Agt minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_8.mp3"
+  },
+  {
+   "id": "past_9",
+   "lang": "af",
+   "text": "nege minute oor",
+   "say": "Nege minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_9.mp3"
+  },
+  {
+   "id": "past_10",
+   "lang": "af",
+   "text": "tien oor",
+   "say": "Tien oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_10.mp3"
+  },
+  {
+   "id": "past_11",
+   "lang": "af",
+   "text": "elf minute oor",
+   "say": "Elf minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_11.mp3"
+  },
+  {
+   "id": "past_12",
+   "lang": "af",
+   "text": "twaalf minute oor",
+   "say": "Twaalf minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_12.mp3"
+  },
+  {
+   "id": "past_13",
+   "lang": "af",
+   "text": "dertien minute oor",
+   "say": "Dertien minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_13.mp3"
+  },
+  {
+   "id": "past_14",
+   "lang": "af",
+   "text": "veertien minute oor",
+   "say": "Veertien minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_14.mp3"
+  },
+  {
+   "id": "past_15",
+   "lang": "af",
+   "text": "kwart oor",
+   "say": "Kwart oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_15.mp3"
+  },
+  {
+   "id": "past_16",
+   "lang": "af",
+   "text": "sestien minute oor",
+   "say": "Sestien minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_16.mp3"
+  },
+  {
+   "id": "past_17",
+   "lang": "af",
+   "text": "sewentien minute oor",
+   "say": "Sewentien minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_17.mp3"
+  },
+  {
+   "id": "past_18",
+   "lang": "af",
+   "text": "agtien minute oor",
+   "say": "Agtien minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_18.mp3"
+  },
+  {
+   "id": "past_19",
+   "lang": "af",
+   "text": "negentien minute oor",
+   "say": "Negentien minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_19.mp3"
+  },
+  {
+   "id": "past_20",
+   "lang": "af",
+   "text": "twintig oor",
+   "say": "Twintig oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_20.mp3"
+  },
+  {
+   "id": "past_21",
+   "lang": "af",
+   "text": "een-en-twintig minute oor",
+   "say": "Een-en-twintig minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_21.mp3"
+  },
+  {
+   "id": "past_22",
+   "lang": "af",
+   "text": "twee-en-twintig minute oor",
+   "say": "Twee-en-twintig minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_22.mp3"
+  },
+  {
+   "id": "past_23",
+   "lang": "af",
+   "text": "drie-en-twintig minute oor",
+   "say": "Drie-en-twintig minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_23.mp3"
+  },
+  {
+   "id": "past_24",
+   "lang": "af",
+   "text": "vier-en-twintig minute oor",
+   "say": "Vier-en-twintig minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_24.mp3"
+  },
+  {
+   "id": "past_25",
+   "lang": "af",
+   "text": "vyf-en-twintig oor",
+   "say": "Vyf-en-twintig oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_25.mp3"
+  },
+  {
+   "id": "past_26",
+   "lang": "af",
+   "text": "ses-en-twintig minute oor",
+   "say": "Ses-en-twintig minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_26.mp3"
+  },
+  {
+   "id": "past_27",
+   "lang": "af",
+   "text": "sewe-en-twintig minute oor",
+   "say": "Sewe-en-twintig minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_27.mp3"
+  },
+  {
+   "id": "past_28",
+   "lang": "af",
+   "text": "agt-en-twintig minute oor",
+   "say": "Agt-en-twintig minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_28.mp3"
+  },
+  {
+   "id": "past_29",
+   "lang": "af",
+   "text": "nege-en-twintig minute oor",
+   "say": "Nege-en-twintig minute oor...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_29.mp3"
+  },
+  {
+   "id": "past_30",
+   "lang": "af",
+   "text": "half",
+   "say": "Half...",
+   "group": "past",
+   "final": false,
+   "file": "audio/af/past_30.mp3"
+  },
+  {
+   "id": "to_1",
+   "lang": "af",
+   "text": "een minuut voor",
+   "say": "Een minuut voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_1.mp3"
+  },
+  {
+   "id": "to_2",
+   "lang": "af",
+   "text": "twee minute voor",
+   "say": "Twee minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_2.mp3"
+  },
+  {
+   "id": "to_3",
+   "lang": "af",
+   "text": "drie minute voor",
+   "say": "Drie minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_3.mp3"
+  },
+  {
+   "id": "to_4",
+   "lang": "af",
+   "text": "vier minute voor",
+   "say": "Vier minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_4.mp3"
+  },
+  {
+   "id": "to_5",
+   "lang": "af",
+   "text": "vyf voor",
+   "say": "Vyf voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_5.mp3"
+  },
+  {
+   "id": "to_6",
+   "lang": "af",
+   "text": "ses minute voor",
+   "say": "Ses minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_6.mp3"
+  },
+  {
+   "id": "to_7",
+   "lang": "af",
+   "text": "sewe minute voor",
+   "say": "Sewe minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_7.mp3"
+  },
+  {
+   "id": "to_8",
+   "lang": "af",
+   "text": "agt minute voor",
+   "say": "Agt minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_8.mp3"
+  },
+  {
+   "id": "to_9",
+   "lang": "af",
+   "text": "nege minute voor",
+   "say": "Nege minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_9.mp3"
+  },
+  {
+   "id": "to_10",
+   "lang": "af",
+   "text": "tien voor",
+   "say": "Tien voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_10.mp3"
+  },
+  {
+   "id": "to_11",
+   "lang": "af",
+   "text": "elf minute voor",
+   "say": "Elf minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_11.mp3"
+  },
+  {
+   "id": "to_12",
+   "lang": "af",
+   "text": "twaalf minute voor",
+   "say": "Twaalf minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_12.mp3"
+  },
+  {
+   "id": "to_13",
+   "lang": "af",
+   "text": "dertien minute voor",
+   "say": "Dertien minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_13.mp3"
+  },
+  {
+   "id": "to_14",
+   "lang": "af",
+   "text": "veertien minute voor",
+   "say": "Veertien minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_14.mp3"
+  },
+  {
+   "id": "to_15",
+   "lang": "af",
+   "text": "kwart voor",
+   "say": "Kwart voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_15.mp3"
+  },
+  {
+   "id": "to_16",
+   "lang": "af",
+   "text": "sestien minute voor",
+   "say": "Sestien minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_16.mp3"
+  },
+  {
+   "id": "to_17",
+   "lang": "af",
+   "text": "sewentien minute voor",
+   "say": "Sewentien minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_17.mp3"
+  },
+  {
+   "id": "to_18",
+   "lang": "af",
+   "text": "agtien minute voor",
+   "say": "Agtien minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_18.mp3"
+  },
+  {
+   "id": "to_19",
+   "lang": "af",
+   "text": "negentien minute voor",
+   "say": "Negentien minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_19.mp3"
+  },
+  {
+   "id": "to_20",
+   "lang": "af",
+   "text": "twintig voor",
+   "say": "Twintig voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_20.mp3"
+  },
+  {
+   "id": "to_21",
+   "lang": "af",
+   "text": "een-en-twintig minute voor",
+   "say": "Een-en-twintig minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_21.mp3"
+  },
+  {
+   "id": "to_22",
+   "lang": "af",
+   "text": "twee-en-twintig minute voor",
+   "say": "Twee-en-twintig minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_22.mp3"
+  },
+  {
+   "id": "to_23",
+   "lang": "af",
+   "text": "drie-en-twintig minute voor",
+   "say": "Drie-en-twintig minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_23.mp3"
+  },
+  {
+   "id": "to_24",
+   "lang": "af",
+   "text": "vier-en-twintig minute voor",
+   "say": "Vier-en-twintig minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_24.mp3"
+  },
+  {
+   "id": "to_25",
+   "lang": "af",
+   "text": "vyf-en-twintig voor",
+   "say": "Vyf-en-twintig voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_25.mp3"
+  },
+  {
+   "id": "to_26",
+   "lang": "af",
+   "text": "ses-en-twintig minute voor",
+   "say": "Ses-en-twintig minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_26.mp3"
+  },
+  {
+   "id": "to_27",
+   "lang": "af",
+   "text": "sewe-en-twintig minute voor",
+   "say": "Sewe-en-twintig minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_27.mp3"
+  },
+  {
+   "id": "to_28",
+   "lang": "af",
+   "text": "agt-en-twintig minute voor",
+   "say": "Agt-en-twintig minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_28.mp3"
+  },
+  {
+   "id": "to_29",
+   "lang": "af",
+   "text": "nege-en-twintig minute voor",
+   "say": "Nege-en-twintig minute voor...",
+   "group": "to",
+   "final": false,
+   "file": "audio/af/to_29.mp3"
+  },
+  {
+   "id": "h_1",
+   "lang": "af",
+   "text": "een",
+   "say": "Een.",
+   "group": "h",
+   "final": true,
+   "file": "audio/af/h_1.mp3"
+  },
+  {
+   "id": "h_2",
+   "lang": "af",
+   "text": "twee",
+   "say": "Twee.",
+   "group": "h",
+   "final": true,
+   "file": "audio/af/h_2.mp3"
+  },
+  {
+   "id": "h_3",
+   "lang": "af",
+   "text": "drie",
+   "say": "Drie.",
+   "group": "h",
+   "final": true,
+   "file": "audio/af/h_3.mp3"
+  },
+  {
+   "id": "h_4",
+   "lang": "af",
+   "text": "vier",
+   "say": "Vier.",
+   "group": "h",
+   "final": true,
+   "file": "audio/af/h_4.mp3"
+  },
+  {
+   "id": "h_5",
+   "lang": "af",
+   "text": "vyf",
+   "say": "Vyf.",
+   "group": "h",
+   "final": true,
+   "file": "audio/af/h_5.mp3"
+  },
+  {
+   "id": "h_6",
+   "lang": "af",
+   "text": "ses",
+   "say": "Ses.",
+   "group": "h",
+   "final": true,
+   "file": "audio/af/h_6.mp3"
+  },
+  {
+   "id": "h_7",
+   "lang": "af",
+   "text": "sewe",
+   "say": "Sewe.",
+   "group": "h",
+   "final": true,
+   "file": "audio/af/h_7.mp3"
+  },
+  {
+   "id": "h_8",
+   "lang": "af",
+   "text": "agt",
+   "say": "Agt.",
+   "group": "h",
+   "final": true,
+   "file": "audio/af/h_8.mp3"
+  },
+  {
+   "id": "h_9",
+   "lang": "af",
+   "text": "nege",
+   "say": "Nege.",
+   "group": "h",
+   "final": true,
+   "file": "audio/af/h_9.mp3"
+  },
+  {
+   "id": "h_10",
+   "lang": "af",
+   "text": "tien",
+   "say": "Tien.",
+   "group": "h",
+   "final": true,
+   "file": "audio/af/h_10.mp3"
+  },
+  {
+   "id": "h_11",
+   "lang": "af",
+   "text": "elf",
+   "say": "Elf.",
+   "group": "h",
+   "final": true,
+   "file": "audio/af/h_11.mp3"
+  },
+  {
+   "id": "h_12",
+   "lang": "af",
+   "text": "twaalf",
+   "say": "Twaalf.",
+   "group": "h",
+   "final": true,
+   "file": "audio/af/h_12.mp3"
+  },
+  {
+   "id": "hs_1",
+   "lang": "af",
+   "text": "een",
+   "say": "Een...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/af/hs_1.mp3"
+  },
+  {
+   "id": "hs_2",
+   "lang": "af",
+   "text": "twee",
+   "say": "Twee...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/af/hs_2.mp3"
+  },
+  {
+   "id": "hs_3",
+   "lang": "af",
+   "text": "drie",
+   "say": "Drie...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/af/hs_3.mp3"
+  },
+  {
+   "id": "hs_4",
+   "lang": "af",
+   "text": "vier",
+   "say": "Vier...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/af/hs_4.mp3"
+  },
+  {
+   "id": "hs_5",
+   "lang": "af",
+   "text": "vyf",
+   "say": "Vyf...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/af/hs_5.mp3"
+  },
+  {
+   "id": "hs_6",
+   "lang": "af",
+   "text": "ses",
+   "say": "Ses...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/af/hs_6.mp3"
+  },
+  {
+   "id": "hs_7",
+   "lang": "af",
+   "text": "sewe",
+   "say": "Sewe...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/af/hs_7.mp3"
+  },
+  {
+   "id": "hs_8",
+   "lang": "af",
+   "text": "agt",
+   "say": "Agt...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/af/hs_8.mp3"
+  },
+  {
+   "id": "hs_9",
+   "lang": "af",
+   "text": "nege",
+   "say": "Nege...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/af/hs_9.mp3"
+  },
+  {
+   "id": "hs_10",
+   "lang": "af",
+   "text": "tien",
+   "say": "Tien...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/af/hs_10.mp3"
+  },
+  {
+   "id": "hs_11",
+   "lang": "af",
+   "text": "elf",
+   "say": "Elf...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/af/hs_11.mp3"
+  },
+  {
+   "id": "hs_12",
+   "lang": "af",
+   "text": "twaalf",
+   "say": "Twaalf...",
+   "group": "hs",
+   "final": false,
+   "file": "audio/af/hs_12.mp3"
+  },
+  {
+   "id": "m_01",
+   "lang": "af",
+   "text": "nul een",
+   "say": "Nul een.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_01.mp3"
+  },
+  {
+   "id": "m_02",
+   "lang": "af",
+   "text": "nul twee",
+   "say": "Nul twee.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_02.mp3"
+  },
+  {
+   "id": "m_03",
+   "lang": "af",
+   "text": "nul drie",
+   "say": "Nul drie.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_03.mp3"
+  },
+  {
+   "id": "m_04",
+   "lang": "af",
+   "text": "nul vier",
+   "say": "Nul vier.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_04.mp3"
+  },
+  {
+   "id": "m_05",
+   "lang": "af",
+   "text": "nul vyf",
+   "say": "Nul vyf.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_05.mp3"
+  },
+  {
+   "id": "m_06",
+   "lang": "af",
+   "text": "nul ses",
+   "say": "Nul ses.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_06.mp3"
+  },
+  {
+   "id": "m_07",
+   "lang": "af",
+   "text": "nul sewe",
+   "say": "Nul sewe.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_07.mp3"
+  },
+  {
+   "id": "m_08",
+   "lang": "af",
+   "text": "nul agt",
+   "say": "Nul agt.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_08.mp3"
+  },
+  {
+   "id": "m_09",
+   "lang": "af",
+   "text": "nul nege",
+   "say": "Nul nege.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_09.mp3"
+  },
+  {
+   "id": "m_10",
+   "lang": "af",
+   "text": "tien",
+   "say": "Tien.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_10.mp3"
+  },
+  {
+   "id": "m_11",
+   "lang": "af",
+   "text": "elf",
+   "say": "Elf.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_11.mp3"
+  },
+  {
+   "id": "m_12",
+   "lang": "af",
+   "text": "twaalf",
+   "say": "Twaalf.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_12.mp3"
+  },
+  {
+   "id": "m_13",
+   "lang": "af",
+   "text": "dertien",
+   "say": "Dertien.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_13.mp3"
+  },
+  {
+   "id": "m_14",
+   "lang": "af",
+   "text": "veertien",
+   "say": "Veertien.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_14.mp3"
+  },
+  {
+   "id": "m_15",
+   "lang": "af",
+   "text": "vyftien",
+   "say": "Vyftien.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_15.mp3"
+  },
+  {
+   "id": "m_16",
+   "lang": "af",
+   "text": "sestien",
+   "say": "Sestien.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_16.mp3"
+  },
+  {
+   "id": "m_17",
+   "lang": "af",
+   "text": "sewentien",
+   "say": "Sewentien.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_17.mp3"
+  },
+  {
+   "id": "m_18",
+   "lang": "af",
+   "text": "agtien",
+   "say": "Agtien.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_18.mp3"
+  },
+  {
+   "id": "m_19",
+   "lang": "af",
+   "text": "negentien",
+   "say": "Negentien.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_19.mp3"
+  },
+  {
+   "id": "m_20",
+   "lang": "af",
+   "text": "twintig",
+   "say": "Twintig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_20.mp3"
+  },
+  {
+   "id": "m_21",
+   "lang": "af",
+   "text": "een-en-twintig",
+   "say": "Een-en-twintig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_21.mp3"
+  },
+  {
+   "id": "m_22",
+   "lang": "af",
+   "text": "twee-en-twintig",
+   "say": "Twee-en-twintig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_22.mp3"
+  },
+  {
+   "id": "m_23",
+   "lang": "af",
+   "text": "drie-en-twintig",
+   "say": "Drie-en-twintig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_23.mp3"
+  },
+  {
+   "id": "m_24",
+   "lang": "af",
+   "text": "vier-en-twintig",
+   "say": "Vier-en-twintig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_24.mp3"
+  },
+  {
+   "id": "m_25",
+   "lang": "af",
+   "text": "vyf-en-twintig",
+   "say": "Vyf-en-twintig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_25.mp3"
+  },
+  {
+   "id": "m_26",
+   "lang": "af",
+   "text": "ses-en-twintig",
+   "say": "Ses-en-twintig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_26.mp3"
+  },
+  {
+   "id": "m_27",
+   "lang": "af",
+   "text": "sewe-en-twintig",
+   "say": "Sewe-en-twintig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_27.mp3"
+  },
+  {
+   "id": "m_28",
+   "lang": "af",
+   "text": "agt-en-twintig",
+   "say": "Agt-en-twintig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_28.mp3"
+  },
+  {
+   "id": "m_29",
+   "lang": "af",
+   "text": "nege-en-twintig",
+   "say": "Nege-en-twintig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_29.mp3"
+  },
+  {
+   "id": "m_30",
+   "lang": "af",
+   "text": "dertig",
+   "say": "Dertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_30.mp3"
+  },
+  {
+   "id": "m_31",
+   "lang": "af",
+   "text": "een-en-dertig",
+   "say": "Een-en-dertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_31.mp3"
+  },
+  {
+   "id": "m_32",
+   "lang": "af",
+   "text": "twee-en-dertig",
+   "say": "Twee-en-dertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_32.mp3"
+  },
+  {
+   "id": "m_33",
+   "lang": "af",
+   "text": "drie-en-dertig",
+   "say": "Drie-en-dertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_33.mp3"
+  },
+  {
+   "id": "m_34",
+   "lang": "af",
+   "text": "vier-en-dertig",
+   "say": "Vier-en-dertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_34.mp3"
+  },
+  {
+   "id": "m_35",
+   "lang": "af",
+   "text": "vyf-en-dertig",
+   "say": "Vyf-en-dertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_35.mp3"
+  },
+  {
+   "id": "m_36",
+   "lang": "af",
+   "text": "ses-en-dertig",
+   "say": "Ses-en-dertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_36.mp3"
+  },
+  {
+   "id": "m_37",
+   "lang": "af",
+   "text": "sewe-en-dertig",
+   "say": "Sewe-en-dertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_37.mp3"
+  },
+  {
+   "id": "m_38",
+   "lang": "af",
+   "text": "agt-en-dertig",
+   "say": "Agt-en-dertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_38.mp3"
+  },
+  {
+   "id": "m_39",
+   "lang": "af",
+   "text": "nege-en-dertig",
+   "say": "Nege-en-dertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_39.mp3"
+  },
+  {
+   "id": "m_40",
+   "lang": "af",
+   "text": "veertig",
+   "say": "Veertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_40.mp3"
+  },
+  {
+   "id": "m_41",
+   "lang": "af",
+   "text": "een-en-veertig",
+   "say": "Een-en-veertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_41.mp3"
+  },
+  {
+   "id": "m_42",
+   "lang": "af",
+   "text": "twee-en-veertig",
+   "say": "Twee-en-veertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_42.mp3"
+  },
+  {
+   "id": "m_43",
+   "lang": "af",
+   "text": "drie-en-veertig",
+   "say": "Drie-en-veertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_43.mp3"
+  },
+  {
+   "id": "m_44",
+   "lang": "af",
+   "text": "vier-en-veertig",
+   "say": "Vier-en-veertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_44.mp3"
+  },
+  {
+   "id": "m_45",
+   "lang": "af",
+   "text": "vyf-en-veertig",
+   "say": "Vyf-en-veertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_45.mp3"
+  },
+  {
+   "id": "m_46",
+   "lang": "af",
+   "text": "ses-en-veertig",
+   "say": "Ses-en-veertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_46.mp3"
+  },
+  {
+   "id": "m_47",
+   "lang": "af",
+   "text": "sewe-en-veertig",
+   "say": "Sewe-en-veertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_47.mp3"
+  },
+  {
+   "id": "m_48",
+   "lang": "af",
+   "text": "agt-en-veertig",
+   "say": "Agt-en-veertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_48.mp3"
+  },
+  {
+   "id": "m_49",
+   "lang": "af",
+   "text": "nege-en-veertig",
+   "say": "Nege-en-veertig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_49.mp3"
+  },
+  {
+   "id": "m_50",
+   "lang": "af",
+   "text": "vyftig",
+   "say": "Vyftig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_50.mp3"
+  },
+  {
+   "id": "m_51",
+   "lang": "af",
+   "text": "een-en-vyftig",
+   "say": "Een-en-vyftig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_51.mp3"
+  },
+  {
+   "id": "m_52",
+   "lang": "af",
+   "text": "twee-en-vyftig",
+   "say": "Twee-en-vyftig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_52.mp3"
+  },
+  {
+   "id": "m_53",
+   "lang": "af",
+   "text": "drie-en-vyftig",
+   "say": "Drie-en-vyftig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_53.mp3"
+  },
+  {
+   "id": "m_54",
+   "lang": "af",
+   "text": "vier-en-vyftig",
+   "say": "Vier-en-vyftig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_54.mp3"
+  },
+  {
+   "id": "m_55",
+   "lang": "af",
+   "text": "vyf-en-vyftig",
+   "say": "Vyf-en-vyftig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_55.mp3"
+  },
+  {
+   "id": "m_56",
+   "lang": "af",
+   "text": "ses-en-vyftig",
+   "say": "Ses-en-vyftig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_56.mp3"
+  },
+  {
+   "id": "m_57",
+   "lang": "af",
+   "text": "sewe-en-vyftig",
+   "say": "Sewe-en-vyftig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_57.mp3"
+  },
+  {
+   "id": "m_58",
+   "lang": "af",
+   "text": "agt-en-vyftig",
+   "say": "Agt-en-vyftig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_58.mp3"
+  },
+  {
+   "id": "m_59",
+   "lang": "af",
+   "text": "nege-en-vyftig",
+   "say": "Nege-en-vyftig.",
+   "group": "m",
+   "final": true,
+   "file": "audio/af/m_59.mp3"
+  },
+  {
+   "id": "ui_welcome",
+   "lang": "en",
+   "text": "Hello! Let's learn to tell the time!",
+   "say": "Hello! Let's learn to tell the time!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_welcome.mp3"
+  },
+  {
+   "id": "ui_welcome",
+   "lang": "af",
+   "text": "Hallo! Kom ons leer om die tyd te lees!",
+   "say": "Hallo! Kom ons leer om die tyd te lees!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_welcome.mp3"
+  },
+  {
+   "id": "ui_whattime",
+   "lang": "en",
+   "text": "What time is it?",
+   "say": "What time is it?",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_whattime.mp3"
+  },
+  {
+   "id": "ui_whattime",
+   "lang": "af",
+   "text": "Hoe laat is dit?",
+   "say": "Hoe laat is dit?",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_whattime.mp3"
+  },
+  {
+   "id": "ui_setclock",
+   "lang": "en",
+   "text": "Set the clock to",
+   "say": "Set the clock to",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_setclock.mp3"
+  },
+  {
+   "id": "ui_setclock",
+   "lang": "af",
+   "text": "Stel die horlosie op",
+   "say": "Stel die horlosie op",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_setclock.mp3"
+  },
+  {
+   "id": "ui_itis",
+   "lang": "en",
+   "text": "It is",
+   "say": "It is",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_itis.mp3"
+  },
+  {
+   "id": "ui_itis",
+   "lang": "af",
+   "text": "Dit is",
+   "say": "Dit is",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_itis.mp3"
+  },
+  {
+   "id": "ui_listen",
+   "lang": "en",
+   "text": "Listen carefully.",
+   "say": "Listen carefully.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_listen.mp3"
+  },
+  {
+   "id": "ui_listen",
+   "lang": "af",
+   "text": "Luister mooi.",
+   "say": "Luister mooi.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_listen.mp3"
+  },
+  {
+   "id": "ui_correct1",
+   "lang": "en",
+   "text": "Well done!",
+   "say": "Well done!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_correct1.mp3"
+  },
+  {
+   "id": "ui_correct1",
+   "lang": "af",
+   "text": "Mooi so!",
+   "say": "Mooi so!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_correct1.mp3"
+  },
+  {
+   "id": "ui_correct2",
+   "lang": "en",
+   "text": "Great job!",
+   "say": "Great job!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_correct2.mp3"
+  },
+  {
+   "id": "ui_correct2",
+   "lang": "af",
+   "text": "Baie goed!",
+   "say": "Baie goed!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_correct2.mp3"
+  },
+  {
+   "id": "ui_correct3",
+   "lang": "en",
+   "text": "You got it!",
+   "say": "You got it!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_correct3.mp3"
+  },
+  {
+   "id": "ui_correct3",
+   "lang": "af",
+   "text": "Jy het dit!",
+   "say": "Jy het dit!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_correct3.mp3"
+  },
+  {
+   "id": "ui_correct4",
+   "lang": "en",
+   "text": "Super!",
+   "say": "Super!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_correct4.mp3"
+  },
+  {
+   "id": "ui_correct4",
+   "lang": "af",
+   "text": "Uitstekend!",
+   "say": "Uitstekend!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_correct4.mp3"
+  },
+  {
+   "id": "ui_correct5",
+   "lang": "en",
+   "text": "Brilliant!",
+   "say": "Brilliant!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_correct5.mp3"
+  },
+  {
+   "id": "ui_correct5",
+   "lang": "af",
+   "text": "Skitterend!",
+   "say": "Skitterend!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_correct5.mp3"
+  },
+  {
+   "id": "ui_try1",
+   "lang": "en",
+   "text": "Try again.",
+   "say": "Try again.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_try1.mp3"
+  },
+  {
+   "id": "ui_try1",
+   "lang": "af",
+   "text": "Probeer weer.",
+   "say": "Probeer weer.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_try1.mp3"
+  },
+  {
+   "id": "ui_try2",
+   "lang": "en",
+   "text": "Almost! Have another go.",
+   "say": "Almost! Have another go.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_try2.mp3"
+  },
+  {
+   "id": "ui_try2",
+   "lang": "af",
+   "text": "Amper! Probeer nog een keer.",
+   "say": "Amper! Probeer nog een keer.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_try2.mp3"
+  },
+  {
+   "id": "ui_try3",
+   "lang": "en",
+   "text": "Not quite.",
+   "say": "Not quite.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_try3.mp3"
+  },
+  {
+   "id": "ui_try3",
+   "lang": "af",
+   "text": "Nie heeltemal nie.",
+   "say": "Nie heeltemal nie.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_try3.mp3"
+  },
+  {
+   "id": "ui_hint_minute",
+   "lang": "en",
+   "text": "Look at the long hand.",
+   "say": "Look at the long hand.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_hint_minute.mp3"
+  },
+  {
+   "id": "ui_hint_minute",
+   "lang": "af",
+   "text": "Kyk na die lang wyser.",
+   "say": "Kyk na die lang wyser.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_hint_minute.mp3"
+  },
+  {
+   "id": "ui_hint_hour",
+   "lang": "en",
+   "text": "Look at the short hand.",
+   "say": "Look at the short hand.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_hint_hour.mp3"
+  },
+  {
+   "id": "ui_hint_hour",
+   "lang": "af",
+   "text": "Kyk na die kort wyser.",
+   "say": "Kyk na die kort wyser.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_hint_hour.mp3"
+  },
+  {
+   "id": "ui_hint_swapped",
+   "lang": "en",
+   "text": "Oops, the hands are swapped.",
+   "say": "Oops, the hands are swapped.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_hint_swapped.mp3"
+  },
+  {
+   "id": "ui_hint_swapped",
+   "lang": "af",
+   "text": "Oeps, die wysers is omgeruil.",
+   "say": "Oeps, die wysers is omgeruil.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_hint_swapped.mp3"
+  },
+  {
+   "id": "ui_minute_right",
+   "lang": "en",
+   "text": "The long hand is right. Now fix the short hand.",
+   "say": "The long hand is right. Now fix the short hand.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_minute_right.mp3"
+  },
+  {
+   "id": "ui_minute_right",
+   "lang": "af",
+   "text": "Die lang wyser is reg. Maak nou die kort wyser reg.",
+   "say": "Die lang wyser is reg. Maak nou die kort wyser reg.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_minute_right.mp3"
+  },
+  {
+   "id": "ui_hour_right",
+   "lang": "en",
+   "text": "The short hand is right. Now fix the long hand.",
+   "say": "The short hand is right. Now fix the long hand.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_hour_right.mp3"
+  },
+  {
+   "id": "ui_hour_right",
+   "lang": "af",
+   "text": "Die kort wyser is reg. Maak nou die lang wyser reg.",
+   "say": "Die kort wyser is reg. Maak nou die lang wyser reg.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_hour_right.mp3"
+  },
+  {
+   "id": "ui_long_hand",
+   "lang": "en",
+   "text": "The long hand shows the minutes.",
+   "say": "The long hand shows the minutes.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_long_hand.mp3"
+  },
+  {
+   "id": "ui_long_hand",
+   "lang": "af",
+   "text": "Die lang wyser wys die minute.",
+   "say": "Die lang wyser wys die minute.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_long_hand.mp3"
+  },
+  {
+   "id": "ui_short_hand",
+   "lang": "en",
+   "text": "The short hand shows the hours.",
+   "say": "The short hand shows the hours.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_short_hand.mp3"
+  },
+  {
+   "id": "ui_short_hand",
+   "lang": "af",
+   "text": "Die kort wyser wys die ure.",
+   "say": "Die kort wyser wys die ure.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_short_hand.mp3"
+  },
+  {
+   "id": "ui_showme",
+   "lang": "en",
+   "text": "Let me show you.",
+   "say": "Let me show you.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_showme.mp3"
+  },
+  {
+   "id": "ui_showme",
+   "lang": "af",
+   "text": "Kom ek wys jou.",
+   "say": "Kom ek wys jou.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_showme.mp3"
+  },
+  {
+   "id": "ui_go",
+   "lang": "en",
+   "text": "Ready, steady, go!",
+   "say": "Ready, steady, go!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_go.mp3"
+  },
+  {
+   "id": "ui_go",
+   "lang": "af",
+   "text": "Een, twee, drie, gaan!",
+   "say": "Een, twee, drie, gaan!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_go.mp3"
+  },
+  {
+   "id": "ui_timeup",
+   "lang": "en",
+   "text": "Time's up!",
+   "say": "Time's up!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_timeup.mp3"
+  },
+  {
+   "id": "ui_timeup",
+   "lang": "af",
+   "text": "Die tyd is verby!",
+   "say": "Die tyd is verby!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_timeup.mp3"
+  },
+  {
+   "id": "ui_levelup",
+   "lang": "en",
+   "text": "Level complete!",
+   "say": "Level complete!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_levelup.mp3"
+  },
+  {
+   "id": "ui_levelup",
+   "lang": "af",
+   "text": "Vlak voltooi!",
+   "say": "Vlak voltooi!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_levelup.mp3"
+  },
+  {
+   "id": "ui_newsticker",
+   "lang": "en",
+   "text": "You won a new sticker!",
+   "say": "You won a new sticker!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_newsticker.mp3"
+  },
+  {
+   "id": "ui_newsticker",
+   "lang": "af",
+   "text": "Jy het 'n nuwe plakker gewen!",
+   "say": "Jy het 'n nuwe plakker gewen!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_newsticker.mp3"
+  },
+  {
+   "id": "ui_newrecord",
+   "lang": "en",
+   "text": "A new high score!",
+   "say": "A new high score!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_newrecord.mp3"
+  },
+  {
+   "id": "ui_newrecord",
+   "lang": "af",
+   "text": "'n Nuwe rekord!",
+   "say": "'n Nuwe rekord!",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_newrecord.mp3"
+  },
+  {
+   "id": "ui_count5",
+   "lang": "en",
+   "text": "Let's count in fives.",
+   "say": "Let's count in fives.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_count5.mp3"
+  },
+  {
+   "id": "ui_count5",
+   "lang": "af",
+   "text": "Kom ons tel in vywe.",
+   "say": "Kom ons tel in vywe.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_count5.mp3"
+  }
+ ]
+}
