@@ -1,68 +1,139 @@
 /* main.js - app shell: screen routing, settings, storage, shared UI helpers.
  *
  * Exports:
- *   registerScreen(name, {mount(el, params), unmount()})   names: home, play, quest, games, stickers, parent
+ *   registerScreen(name, {mount(el, params), unmount()})   names: home, play, quest, games, stickers, parent, lessons, myday,
+ *                                  wallclock, twoplayer, sayit, howlong, certificate, profiles
  *   go(screenName, params?)        navigate (unmounts the current screen first). Unknown/unbuilt screens show a placeholder;
- *                                  quest/games/stickers/parent are lazy-imported from js/quest.js, games.js, rewards.js, parent.js
+ *                                  every name in LAZY below is lazy-imported from its module the first time it is opened
+ *                                  (a stub module js/<name>.js exists for each new screen and registers a "coming soon" page).
+ *   LAZY                           {screenName: './file.js'}  add a line here to add a route
  *   currentScreen()                -> name
  *   settings.get(key) / settings.set(key, value) / settings.all() / settings.on(fn(key,value)) -> unsubscribe
- *        keys: lang ('en'|'af'|'both'), style ('clock'|'digital'), mode24 (bool), view ('classic'|'rings'), helpers (object),
- *              sky (bool), voiceVol, sfxVol (0..1)
- *   store.get(key, default) / store.set(key, value) / store.update(key, fn) / store.all()   progress storage (same localStorage key)
- *   STORAGE_KEY = 'clockquest.v1'
- *   makeHeader({titleKey, backTo='home', onBack}) -> element (back button, title, language switch)
+ *        keys: lang (code from LANGS: main language), lang2 (code or '' = second language; times shown/spoken in both),
+ *              style ('clock'|'digital'), mode24 (bool), view ('classic'|'rings'), helpers (object), sky (bool), voiceVol, sfxVol (0..1)
+ *        An old saved lang:'both' becomes lang:'en', lang2:'af'. Setting lang/lang2 loads the pack first, then notifies.
+ *        also easyRead, cbSafe (bool) and lessMotion (bool; unset = follows the system's reduced-motion preference): they set the
+ *        classes easy-read / cb-safe / less-motion on <html> (applyA11y(), at start-up and on change)
+ *   store.get(key, default) / store.set(key, value) / store.update(key, fn) / store.all()   progress storage of the ACTIVE child
+ *   STORAGE_KEY = 'clockquest.v1'   saved as {settings, profiles:[{id,name,avatar,progress}], active}; old {settings, progress} is migrated (pstore.js)
+ *   profiles.list() / active() / displayName(id?) / add({name,avatar}) / rename(id,name) / setAvatar(id,a) / remove(id) / switchTo(id) (goes Home)
+ *            / on(fn('switch'|'change')) -> unsubscribe / max / nameMax / avatars.  Pictures and the "Who is playing?" screen: profiles.js
+ *   applyA11y()                    re-apply the three html classes
+ *   look.get() / look.set(id) / look.ids   the picture theme (look): 'default' (Islands) | 'heroes' | 'princess' | 'space' | 'custom' (My own pictures, imgstore.js; store key 'customPics' = which slots exist). Saved per child in the
+ *                                  progress (store key 'look'); sets html.theme-heroes / theme-princess / theme-space (none = Islands), fires the
+ *                                  'clockquest:look' event on document (scene.js redraws live) and notifies settings.on('look', id). Applied at boot and on profile switch.
+ *   makeHeader({titleKey, backTo='home', onBack}) -> element (back button, title, language button)
  *   seg(items:[{value, key}], value, onChange, {ariaKey}) -> {el, set(v)}   segmented control
  *   holdButton(el, ms, onDone)     press-and-hold gesture (grown-ups)
- *   sayUi(clipId, {onEnd})         speak a ui_* clip in the chosen language(s)
- *   langSwitch() -> element        EN / AF / Both
- *   uiLang() -> 'en'|'af'          language used for text (Both -> en)
+ *   mountSoon(el, titleKey)        fills a screen with the standard header + "Coming soon" (used by the stub modules)
+ *   sayUi(clipId, {onEnd})         DEPRECATED shim: use voice.sayKey('say.x'). ui_x clip ids map to say.x keys
+ *   langSwitch() -> element        the language button (globe + name; opens the picker dialog). Same as langButton() in langpicker.js
+ *   uiLang() -> code               main language code (text language)
+ *   langs() -> [main, second?]     the chosen language codes, main first
+ *   whenLangReady() -> Promise     resolves when the pack(s) of the chosen language(s) are loaded
  *   appEl                          the #app element
  */
-import { t, setUiLang, applyDom, onUiLang } from './i18n.js';
-import { audio } from './audio.js';
+import { t, setUiLang, applyDom, onUiLang, loadPack, addStrings, LANGS } from './i18n.js';
+import { voice } from './voice.js';
 import { sfx } from './sfx.js';
 import { tikSvg } from './tik.js';
+import { langButton } from './langpicker.js';
+import * as pst from './pstore.js';
+import { migrate } from './pstore.js';
+import { LOOKS, LOOK_IDS } from './themes.js';
+import { imgs } from './imgstore.js';
+import './pwa.js';
 
 export const STORAGE_KEY = 'clockquest.v1';
 const DEFAULTS = {
-  lang: 'en', style: 'clock', mode24: false, view: 'classic', sky: true, voiceVol: 1, sfxVol: 0.7,
+  lang: 'en', lang2: '', style: 'clock', mode24: false, view: 'classic', sky: true, voiceVol: 1, sfxVol: 0.7, easyRead: false, cbSafe: false,   // lessMotion is left unset = follows the system's reduced-motion preference
   helpers: { quarters: true, halves: false, slice: false, hourZone: true, fives: false, minuteNumbers: 'all', hourNumbers: 'all', handles: true },
 };
 const OLD_HELPERS = { quarters: true, halves: true, slice: true, hourZone: true, fives: false, minuteNumbers: 'all', hourNumbers: 'all' };
-let data = { settings: {}, progress: {} };
-try { const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); if (raw && typeof raw === 'object') data = Object.assign(data, raw); } catch (e) {}
+// storage: {settings, profiles:[{id,name,avatar,progress}], active}; the old {settings, progress} is migrated once (see pstore.js)
+let data = null;
+try { data = migrate(JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null')); } catch (e) { data = migrate(null); }
 data.settings = Object.assign({}, JSON.parse(JSON.stringify(DEFAULTS)), data.settings || {});
 // phase-1 builds saved their all-on defaults on page close; treat that exact set as 'never chosen' unless the child toggled a chip since (helpersChosen)
 if (!data.settings.helpersChosen && data.settings.helpers && Object.keys(OLD_HELPERS).every((k) => data.settings.helpers[k] === OLD_HELPERS[k])) delete data.settings.helpers;
 data.settings.helpers = Object.assign({}, DEFAULTS.helpers, data.settings.helpers || {});
-data.progress = data.progress || {};
+// language migration: the old 'both' switch became a main + second language
+const isLang = (c) => LANGS.some((l) => l.code === c);
+if (data.settings.lang === 'both') { data.settings.lang = 'en'; data.settings.lang2 = 'af'; }
+if (!isLang(data.settings.lang)) data.settings.lang = 'en';
+if (!isLang(data.settings.lang2) || data.settings.lang2 === data.settings.lang) data.settings.lang2 = '';
+const prog = () => pst.activeProfile(data).progress;   // the active child's progress object
 let saveTimer = null;
-function save() { clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {} }, 150); }
-window.addEventListener('pagehide', () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {} });
+function flush() { clearTimeout(saveTimer); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {} }
+function save() { clearTimeout(saveTimer); saveTimer = setTimeout(flush, 150); }
+window.addEventListener('pagehide', flush);
 
 const setSubs = [];
+const notify = (k, v) => setSubs.slice().forEach((f) => { try { f(k, v); } catch (e) { console.error(e); } });
+let langReady = Promise.resolve();
+export const whenLangReady = () => langReady;
 export const settings = {
-  get: (k) => data.settings[k],
+  get: (k) => (k === 'lessMotion' && data.settings.lessMotion === undefined ? sysReduce() : data.settings[k]),
   all: () => data.settings,
-  set(k, v) { data.settings[k] = v; save(); applySetting(k, v); setSubs.slice().forEach((f) => f(k, v)); },
+  set(k, v) {
+    if (k === 'lang' && !isLang(v)) v = 'en';
+    if (k === 'lang2' && (!isLang(v) || v === data.settings.lang)) v = '';
+    let cleared = false;
+    if (k === 'lang') { data.settings.lang = v; if (data.settings.lang2 === v) { data.settings.lang2 = ''; cleared = true; } }
+    else data.settings[k] = v;
+    save();
+    if (k === 'lang' || k === 'lang2') {
+      // load the pack(s) first so that nothing flashes in English, then tell everyone
+      langReady = Promise.all([setUiLang(data.settings.lang), loadPack(data.settings.lang), data.settings.lang2 ? loadPack(data.settings.lang2) : null]).then(() => {
+        voice.warm(langs()); applyDom(appEl); notify(k, v); if (cleared) notify('lang2', '');
+      });
+      return;
+    }
+    applySetting(k, v); notify(k, v);
+  },
   on(fn) { setSubs.push(fn); return () => { const i = setSubs.indexOf(fn); if (i >= 0) setSubs.splice(i, 1); }; },
 };
+// store.* always reads and writes the ACTIVE child's progress
 export const store = {
-  get: (k, d) => (k in data.progress ? data.progress[k] : d),
-  set(k, v) { data.progress[k] = v; save(); },
-  update(k, fn) { data.progress[k] = fn(k in data.progress ? data.progress[k] : undefined); save(); return data.progress[k]; },
-  all: () => data.progress,
+  get: (k, d) => { const p = prog(); return k in p ? p[k] : d; },
+  set(k, v) { prog()[k] = v; save(); },
+  update(k, fn) { const p = prog(); p[k] = fn(k in p ? p[k] : undefined); save(); return p[k]; },
+  all: () => prog(),
 };
-export const uiLang = () => (data.settings.lang === 'af' ? 'af' : 'en');
+// the children. Changing the active child saves at once, tells everyone with profiles.on(fn('switch'|'change')) and goes Home.
+const profSubs = [];
+const profNotify = (kind) => profSubs.slice().forEach((f) => { try { f(kind); } catch (e) { console.error(e); } });
+export const profiles = {
+  max: pst.MAX_PROFILES, nameMax: pst.NAME_MAX, avatars: pst.AVATARS,
+  list: () => data.profiles.map((p) => ({ id: p.id, name: p.name, avatar: p.avatar })),
+  active: () => { const p = pst.activeProfile(data); return { id: p.id, name: p.name, avatar: p.avatar }; },
+  index: (id) => data.profiles.findIndex((p) => p.id === id),
+  // the name to show: the typed name, else "Player n"
+  displayName: (id) => { const i = id ? data.profiles.findIndex((p) => p.id === id) : data.profiles.indexOf(pst.activeProfile(data)); const p = data.profiles[Math.max(0, i)]; return p.name || t('prof.player', { n: Math.max(0, i) + 1 }); },
+  add(o) { const p = pst.addProfile(data, o); if (p) { flush(); profNotify('change'); } return p ? p.id : null; },
+  rename(id, name) { const ok = pst.renameProfile(data, id, name); if (ok) { flush(); profNotify('change'); } return ok; },
+  setAvatar(id, a) { const ok = pst.setAvatar(data, id, a); if (ok) { flush(); profNotify('change'); } return ok; },
+  remove(id) { const was = pst.activeProfile(data).id, ok = pst.removeProfile(data, id); if (ok) { imgs.removeProfile(id); flush(); profNotify(was === id ? 'switch' : 'change'); } return ok; },
+  progressOf: (id) => (data.profiles.find((p) => p.id === id) || { progress: {} }).progress,
+  switchTo(id) { if (id === pst.activeProfile(data).id) { go('home'); return true; } if (!pst.switchTo(data, id)) return false; flush(); profNotify('switch'); go('home'); return true; },
+  on(fn) { profSubs.push(fn); return () => { const i = profSubs.indexOf(fn); if (i >= 0) profSubs.splice(i, 1); }; },
+};
+export const uiLang = () => data.settings.lang;
+export const langs = () => (data.settings.lang2 ? [data.settings.lang, data.settings.lang2] : [data.settings.lang]);
+voice.bind({ langs, style: () => data.settings.style });
 function applySetting(k, v) {
-  if (k === 'lang') { setUiLang(v === 'af' ? 'af' : 'en'); applyDom(appEl); }
-  if (k === 'voiceVol') audio.setVolume(v);
+  if (k === 'easyRead' || k === 'cbSafe' || k === 'lessMotion') applyA11y();
+  if (k === 'voiceVol') voice.setVolume(v);
   if (k === 'sfxVol') sfx.setVolume(v);
 }
 
 export const appEl = document.getElementById('app');
 const screens = {}; let current = null, currentName = null;
-const LAZY = { quest: './quest.js', games: './games.js', stickers: './rewards.js', parent: './parent.js' };
+export const LAZY = {
+  quest: './quest.js', games: './games.js', stickers: './rewards.js', parent: './parent.js',
+  lessons: './lessons.js', myday: './myday.js', wallclock: './wallclock.js', twoplayer: './twoplayer.js',
+  sayit: './sayit.js', howlong: './howlong.js', certificate: './certificate.js', profiles: './profiles.js',
+};
 export function registerScreen(name, def) { screens[name] = def; }
 export const currentScreen = () => currentName;
 let navToken = 0;
@@ -71,7 +142,7 @@ export async function go(name, params) {
   if (!screens[name] && LAZY[name]) { try { await import(LAZY[name]); } catch (e) { /* not built yet: placeholder */ } }
   if (my !== navToken) return;
   if (current && current.unmount) { try { current.unmount(); } catch (e) { console.error(e); } }
-  audio.stop();
+  voice.stop(); voice.resetNote();
   appEl.innerHTML = '';
   const def = screens[name] || screens.placeholder;
   const el = document.createElement('div'); el.className = 'screen screen-' + name; appEl.appendChild(el);
@@ -80,7 +151,7 @@ export async function go(name, params) {
   applyDom(el); window.scrollTo(0, 0);
   try { location.hash = name === 'home' ? '' : name; } catch (e) {}
 }
-export function sayUi(id, { onEnd } = {}) { return audio.sayClip(id, { lang: data.settings.lang, onEnd }); }
+export function sayUi(id, { onEnd } = {}) { return voice.sayKey(id.replace(/^ui_/, 'say.'), { onEnd }); }
 
 // ---------- shared UI
 export function seg(items, value, onChange, { ariaKey } = {}) {
@@ -93,20 +164,13 @@ export function seg(items, value, onChange, { ariaKey } = {}) {
   const api = { el, set(v) { value = v; el.querySelectorAll('button').forEach((b) => { const on = b.dataset.value === String(v); b.setAttribute('aria-checked', on); b.classList.toggle('on', on); }); } };
   api.set(value); return api;
 }
-export function langSwitch() {
-  const s = seg([{ value: 'en', key: 'lang.en' }, { value: 'af', key: 'lang.af' }, { value: 'both', key: 'lang.both' }], data.settings.lang, (v) => settings.set('lang', v), { ariaKey: 'lang.label' });
-  s.el.classList.add('seg-lang'); settings.on((k, v) => { if (k === 'lang') s.set(v); });
-  // short labels (EN / AF / EN+AF) below 900 px wide, full words above
-  const mq = window.matchMedia('(max-width: 899px)');
-  const relabel = () => s.el.querySelectorAll('button').forEach((b) => { const base = b.dataset.i18n.replace(/\.s$/, ''); b.dataset.i18n = mq.matches ? base + '.s' : base; b.textContent = t(b.dataset.i18n); });
-  mq.addEventListener('change', relabel); relabel(); return s.el;
-}
+export function langSwitch() { return langButton(); }
 export function makeHeader({ titleKey, backTo = 'home', onBack } = {}) {
   const h = document.createElement('header'); h.className = 'topbar';
   h.innerHTML = `<button type="button" class="hbtn back" data-i18n-aria="nav.back" data-i18n-title="nav.back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="lbl" data-i18n="nav.back"></span></button>` +
     `<h1 class="ptitle" ${titleKey ? `data-i18n="${titleKey}"` : ''}></h1><div class="hslot"></div>`;
   h.querySelector('.back').addEventListener('click', () => { if (onBack) onBack(); else go(backTo); });
-  h.querySelector('.hslot').appendChild(langSwitch());
+  h.querySelector('.hslot').appendChild(langButton());
   return h;
 }
 export function holdButton(el, ms, onDone) {
@@ -123,19 +187,44 @@ document.addEventListener('click', (ev) => { if (ev.target.closest && ev.target.
 onUiLang(() => document.title = t('app.title'));
 
 // ---------- placeholder screen (also used for screens that are not built yet)
-registerScreen('placeholder', {
-  mount(el, params) {
-    el.appendChild(makeHeader({ titleKey: 'home.' + (params.name === 'parent' ? 'grownups' : params.name) }));
-    const m = document.createElement('main'); m.className = 'placeholder';
-    m.innerHTML = tikSvg({ mood: 'think' }) + `<h2 data-i18n="soon.title"></h2><p data-i18n="soon.text"></p><button class="btn btn-big" data-i18n="nav.home"></button>`;
-    m.querySelector('button').addEventListener('click', () => go('home')); el.appendChild(m);
-  }, unmount() {},
-});
+export function mountSoon(el, titleKey) {
+  el.appendChild(makeHeader({ titleKey }));
+  const m = document.createElement('main'); m.className = 'placeholder';
+  m.innerHTML = tikSvg({ mood: 'think' }) + `<h2 data-i18n="soon.title"></h2><p data-i18n="soon.text"></p><button class="btn btn-big" data-i18n="nav.home"></button>`;
+  m.querySelector('button').addEventListener('click', () => go('home')); el.appendChild(m);
+}
+registerScreen('placeholder', { mount(el, params) { mountSoon(el, 'home.' + (params.name === 'parent' ? 'grownups' : params.name)); }, unmount() {} });
+
+// ---------- reading, colour and movement switches: classes on <html> (css/f2.css and the design agent's styles read them)
+addStrings({ 'prof.player': { en: 'Player {n}', af: 'Speler {n}' } });
+function sysReduce() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+export function applyA11y() {
+  const c = document.documentElement.classList;
+  c.toggle('easy-read', !!data.settings.easyRead); c.toggle('cb-safe', !!data.settings.cbSafe); c.toggle('less-motion', !!settings.get('lessMotion'));
+}
+try { matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => { if (data.settings.lessMotion === undefined) { applyA11y(); notify('lessMotion', settings.get('lessMotion')); } }); } catch (e) {}
+applyA11y();
+// ---------- the look (theme), per child
+export const look = {
+  ids: LOOK_IDS,
+  get: () => { const v = store.get('look', 'default'); return LOOK_IDS.includes(v) ? v : 'default'; },
+  set(id) { if (!LOOK_IDS.includes(id)) id = 'default'; store.set('look', id); applyLook(); notify('look', id); },
+};
+let picsFor = null;   // the child whose own pictures (imgstore.js) are loaded
+export function applyLook() {
+  const id = look.get(), c = document.documentElement.classList, pid = pst.activeProfile(data).id;
+  if (picsFor !== pid) { picsFor = pid; imgs.load(pid); }
+  LOOKS.forEach((l) => { if (l.cls) c.toggle(l.cls, l.id === id); });
+  document.dispatchEvent(new CustomEvent('clockquest:look', { detail: { id } }));
+}
+applyLook();
+profiles.on((k) => { if (k === 'switch') { applyLook(); notify('look', look.get()); } });
 
 // ---------- boot
-setUiLang(data.settings.lang === 'af' ? 'af' : 'en'); document.title = t('app.title');
-audio.setVolume(data.settings.voiceVol); sfx.setVolume(data.settings.sfxVol);
-Promise.all([import('./home.js'), import('./play.js'), import('./rewards.js')]).then(() => {
+document.title = t('app.title');
+voice.setVolume(data.settings.voiceVol); sfx.setVolume(data.settings.sfxVol);
+langReady = Promise.all([setUiLang(data.settings.lang), loadPack(data.settings.lang), data.settings.lang2 ? loadPack(data.settings.lang2) : null]).then(() => { document.title = t('app.title'); });
+langReady.then(() => Promise.all([import('./home.js'), import('./play.js'), import('./rewards.js')])).then(() => {
   const first = (location.hash || '').replace('#', '');
   go(first === 'play' ? 'play' : 'home');
 });

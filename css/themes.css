@@ -1,0 +1,160 @@
+/* themes.css - the three painted looks (html.theme-heroes / theme-princess / theme-space; no class = Islands, the default look in styles.css).
+ * A look only overrides colour tokens, the scene layer (scene.js + themes.js draw into #scene .sc-th), Tik's accessories and the quest-map marker.
+ * Colour-blind mode (html.cb-safe in f2.css, all !important) still wins over every quarter / hand / primary colour here.
+ * Contrast (computed, WCAG): see the report; every text pair is >= 4.5:1, quarter labels >= 6:1, hands >= 3:1 on the face and on each quarter.
+ * Only transform and opacity animate; html.less-motion switches every animation off (styles.css). */
+
+/* ---------- Hero Kingdom: deep purple, stone grey, gold, teal and strong red */
+html.theme-heroes {
+  --surface: #F7F2E7; --surface-2: #E4DEF0; --ink: #1F1633; --ink-2: #4A4163; --line: #2B2340;
+  --primary: #4F2A94; --primary-d: #3A1D70; --secondary: #B3202E; --secondary-d: #8A1722; --ok: #146349; --warn: #FFD16B;
+  --min: #0A6B73; --hour: #B3202E;
+  --q1: #FFE9A8; --q2: #BFEDE8; --q3: #E0D2FA; --q4: #FFD0CC;
+  --q1d: #5E4300; --q2d: #0B5A58; --q3d: #442A8C; --q4d: #8A1F2B;
+  --gold: #E8A317; --gold-d: #B9790A; --ivory: #F3EEFF;
+  --sh-card: 0 5px 0 #2B2340, 0 10px 18px #1F163326; --sh-btn: 0 4px 0 #1F1633, inset 0 3px 0 #FFFFFF38; --sh-btn-press: 0 1px 0 #1F1633;
+}
+/* ---------- Princess Garden: pink, lilac and soft gold */
+html.theme-princess {
+  --surface: #FFF7FB; --surface-2: #F1E4FA; --ink: #33214F; --ink-2: #5C4780; --line: #4A3470;
+  --primary: #7A2FA0; --primary-d: #5A2078; --secondary: #B8135A; --secondary-d: #8C0F44; --ok: #146349; --warn: #FFD98A;
+  --min: #4A3FB5; --hour: #C2185B;
+  --q1: #FFD6E6; --q2: #D3E0FF; --q3: #FFF1BF; --q4: #CFF3E2;
+  --q1d: #8A1450; --q2d: #3A3FA0; --q3d: #6B4F00; --q4d: #0F5C3E;
+  --gold: #E3A92B; --gold-d: #B07A0C; --ivory: #FFF6DA;
+  --sh-card: 0 5px 0 #4A3470, 0 10px 18px #33214F22; --sh-btn: 0 4px 0 #33214F, inset 0 3px 0 #FFFFFF48; --sh-btn-press: 0 1px 0 #33214F;
+}
+/* ---------- Star Rockets: deep navy sky, teal, orange, yellow */
+html.theme-space {
+  --surface: #F3F6FF; --surface-2: #D9E6F7; --ink: #12183A; --ink-2: #434B72; --line: #1E2A5E;
+  --primary: #0A6A7F; --primary-d: #07505F; --secondary: #B4400A; --secondary-d: #8A300A; --ok: #146349; --warn: #FFC83D;
+  --min: #0A6A7F; --hour: #B4400A;
+  --q1: #FFF2A8; --q2: #BDEFEA; --q3: #D5D8FF; --q4: #FFC9B0;
+  --q1d: #5E4300; --q2d: #0B5A58; --q3d: #3A3FA0; --q4d: #8A3A0B;
+  --gold: #FFC83D; --gold-d: #C9961A; --ivory: #FFF6D6;
+  --sh-card: 0 5px 0 #1E2A5E, 0 10px 18px #070B2440; --sh-btn: 0 4px 0 #12183A, inset 0 3px 0 #FFFFFF38; --sh-btn-press: 0 1px 0 #12183A;
+}
+
+/* ---------- the scene: the painting is the scenery in the three looks, so the drawn islands, sea, boat, grass, shells (and clouds) step aside.
+ * To drop the painting (and every extra) for one look: add class th-noart to #scene, or empty `scenery` in themes.js. */
+#scene.th-on :is(.sc-isle, .sc-sea, .sc-boat, .sc-grass, .sc-shell), #scene.th-nocloud .sc-cloud, #scene.th-noart .sc-th { display: none; }
+#scene .sc-th { inset: 0; }
+.sc-th > * { position: absolute; pointer-events: none; }
+.sc-th svg { display: block; overflow: visible; }
+.th-pic { inset: 0; display: block; transition: opacity .4s; }
+.th-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; display: block; user-select: none; -webkit-user-drag: none; }
+.th-wash { inset: 0; background: var(--wash, #fff); mix-blend-mode: multiply; }
+#scene.calm .th-pic { opacity: .6; }
+
+/* small touchable extras (each is >= 44 px to hit, see scene.js); the inner span floats, the outer one travels */
+.sc-t svg { width: 100%; height: auto; }
+.sc-t .in { display: block; }
+.th-star2 { left: 14%; top: 22%; width: clamp(34px, 7vmin, 64px); opacity: var(--night, 0); }
+.th-star2 .m2 { fill: #C9DCFF; stroke: var(--line); stroke-width: 1.6; } .th-star2 .m2c { fill: #9DB6E6; }
+.th-horse { left: 0; top: 34%; width: clamp(56px, 11vmin, 100px); animation: thfly 90s linear infinite; animation-delay: -30s; }
+.th-horse .in { animation: thbob 2.4s ease-in-out infinite; }
+.th-horse .hb, .th-horse .tl { fill: var(--surface); stroke: var(--line); stroke-width: 2.5; stroke-linejoin: round; } .th-horse .wg { fill: var(--gold); stroke: var(--line); stroke-width: 2.5; stroke-linejoin: round; }
+.th-horse .hl { stroke: var(--line); stroke-width: 4; stroke-linecap: round; fill: none; } .th-horse .mn { stroke: var(--secondary); stroke-width: 4; fill: none; stroke-linecap: round; } .th-horse .ey { fill: var(--ink); }
+.th-horse.tw .in { animation: thpop .9s var(--e-pop); }
+.th-bolt { left: 82%; top: 44%; width: clamp(26px, 4.4vmin, 40px); }
+.th-bolt .in { animation: thglow 2.2s ease-in-out infinite; } .th-bolt .gd { fill: var(--gold); stroke: var(--line); stroke-width: 1.2; stroke-linejoin: round; }
+.th-bolt.tw .in { animation: thpop .8s var(--e-pop); }
+.th-bf { width: clamp(34px, 6vmin, 54px); } .th-bf1 { left: 16%; top: 40%; } .th-bf2 { left: 72%; top: 52%; }
+.th-bf .in { animation: thflut 5s ease-in-out infinite; } .th-bf2 .in { animation-delay: -2.4s; }
+.th-bf .bw { fill: #FF9CC4; stroke: var(--line); stroke-width: 1.6; stroke-linejoin: round; } .th-bf .bw2 { fill: #C4A8FF; stroke: var(--line); stroke-width: 1.6; stroke-linejoin: round; } .th-bf .bd { stroke: var(--line); stroke-width: 2.4; stroke-linecap: round; }
+.th-bf.tw { animation: thaway 1.8s ease-in-out; }
+.th-heart { left: 47%; top: 30%; width: clamp(26px, 4.6vmin, 40px); } .th-heart .in { animation: thglow 2.6s ease-in-out infinite; }
+.th-heart path { fill: #FF7FB0; stroke: var(--line); stroke-width: 1; } .th-heart.tw .in { animation: thpop .8s var(--e-pop); }
+.th-sp { width: calc(var(--s) * max(14px, 2.6vmin)); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.th-sp svg { width: 100%; height: 100%; fill: #FFF6C8; stroke: #E3A92B; stroke-width: .8; animation: thtw 3.2s ease-in-out infinite; animation-delay: var(--d); }
+.th-comet { left: 0; top: 16%; width: clamp(64px, 14vmin, 130px); opacity: 0; animation: thcomet 26s linear infinite; animation-delay: -3s; }
+.th-comet .ct { fill: rgba(255, 255, 255, .55); } .th-comet .ch { fill: #FFF6D6; stroke: #FFC83D; stroke-width: 2; }
+.th-comet.tw { animation-duration: 3s; }
+.th-sat { left: 66%; top: 40%; width: clamp(48px, 9vmin, 84px); }
+.th-sat .in { animation: thbob 4s ease-in-out infinite; }
+.th-sat .sp { fill: #4D7BE0; stroke: #E8EEFF; stroke-width: 1.4; } .th-sat .bd { fill: #E8EEFF; stroke: #12183A; stroke-width: 1.4; } .th-sat .lt { fill: #FFC83D; animation: thglow 1.6s ease-in-out infinite; }
+.th-sat.tw .in { animation: thspin 1.2s ease-in-out; }
+@keyframes thfly { from { transform: translateX(-18vw); } to { transform: translateX(112vw); } }
+@keyframes thbob { 50% { transform: translateY(-7px) rotate(-3deg); } }
+@keyframes thpop { 40% { transform: scale(1.35) rotate(-10deg); } }
+@keyframes thglow { 50% { transform: scale(1.18); opacity: .8; } }
+@keyframes thflut { 25% { transform: translate(14px, -10px) rotate(8deg); } 50% { transform: translate(0, -18px) rotate(-6deg); } 75% { transform: translate(-14px, -6px) rotate(6deg); } }
+@keyframes thaway { 45% { transform: translate(26vw, -22vh); opacity: 0; } 46% { transform: translate(-20vw, 10vh); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes thtw { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes thcomet { 0% { transform: translate(-20vw, 0); opacity: 0; } 2% { opacity: 1; } 20% { transform: translate(116vw, 30vh); opacity: 1; } 21%, 100% { transform: translate(116vw, 30vh); opacity: 0; } }
+@keyframes thspin { to { transform: rotate(360deg); } }
+
+/* ---------- Tik's accessories: all three are always in the drawing (tik.js), only the active look shows its own */
+.tik .acc { display: none; }
+html.theme-heroes .tik .acc-heroes, html.theme-princess .tik .acc-princess, html.theme-space .tik .acc-space { display: inline; }
+.tik .t-cape { fill: #B3202E; } .tik .t-helm { fill: #AEB6CC; } .tik .t-trim { stroke: #E8A317; stroke-width: 6; fill: none; stroke-linecap: round; }
+.tik .t-plume { fill: #B3202E; stroke: var(--tik-ol); stroke-width: 3; stroke-linejoin: round; } .tik .t-gem { fill: #1FB5BD; stroke: var(--tik-ol); stroke-width: 2.5; stroke-linejoin: round; }
+.tik .t-crown { fill: #FFC93C; stroke-linejoin: round; } .tik .t-jew { fill: #E8457F; stroke: var(--tik-ol); stroke-width: 2; } .tik .t-jew2 { fill: #29B6C4; stroke: var(--tik-ol); stroke-width: 2; }
+.tik .t-bubble { fill: rgba(190, 230, 255, .2); stroke: #E4F4FF; stroke-width: 5; } .tik .t-shine { stroke: #fff; stroke-width: 6; fill: none; stroke-linecap: round; opacity: .8; }
+.tik .t-collar { fill: #C9D3EA; stroke-linejoin: round; }
+
+/* ---------- the quest-map marker (themes.js markerSvg): shield / crown / rocket in place of the boat */
+.qboat [class^="mk-"] { stroke: var(--line); stroke-width: 2.5; stroke-linejoin: round; }
+.qboat .mk-g { fill: var(--gold); } .qboat .mk-w { fill: #7FE0E6; } .qboat .mk-o { fill: #FF9F1C; }
+html.theme-heroes .qboat .mk-a { fill: var(--primary); } html.theme-heroes .qboat .mk-b { fill: var(--surface); }
+html.theme-princess .qboat .mk-a { fill: #C9B0F2; } html.theme-princess .qboat .mk-b { fill: #FF7FB0; }
+html.theme-space .qboat .mk-a { fill: #fff; } html.theme-space .qboat .mk-b { fill: var(--secondary); }
+
+/* ---------- the Look picker (a11yui.js): four round swatches with the name under each */
+.f2-a11y { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.look-pick { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.look-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; }
+.look-b { min-width: 0; overflow-wrap: anywhere; hyphens: auto; min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 2px; background: none; border: 0; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.15; text-align: center; border-radius: 14px; }
+.look-sw { width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--line); box-shadow: 0 3px 0 var(--ink); transition: transform .12s var(--e-pop); }
+.look-b[aria-pressed="true"] .look-sw { outline: 4px solid var(--primary); outline-offset: 2px; transform: scale(1.06); }
+.look-b[aria-pressed="true"] .look-n { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+html.less-motion .look-sw { transition: none; }
+
+/* ---------- the hands. Hero Kingdom: the hour hand is a short broad sword, the minute hand a long slim sword (blade in --hour / --min, gold guard
+ * and pommel, tip exactly where the plain hand's tip is). Princess: a small heart on each hand. Space: a small porthole on each hand.
+ * The plain hands stay in the drawing; grab, halo, lift, ghost, locked and wiggle all keep working on the same groups. */
+.swd { stroke-width: 4.5; stroke-linejoin: round; pointer-events: none; }
+.swd .sw, .swd .dco { display: none; }
+.swd .sw-b { stroke: var(--line); } .hour-hand .sw-b, .ghost-h .sw-b { fill: var(--hour); } .minute-hand .sw-b, .ghost-m .sw-b { fill: var(--min); }
+.swd .sw-f { stroke: #fff; opacity: .6; stroke-linecap: round; fill: none; }
+.swd .sw-g { fill: var(--gold); stroke: var(--line); } .swd .sw-h { fill: #5A3418; stroke: var(--line); } .swd .sw-m { fill: #1FB5BD; stroke: var(--line); stroke-width: 2.5; }
+html.theme-heroes .clock-svg .hand .ho, html.theme-heroes .clock-svg .hand .hb { display: none; }
+html.theme-heroes .swd .sw { display: inline; }
+html.theme-princess .swd .dco-p { display: inline; fill: #fff; stroke: var(--line); stroke-width: 1.8; }
+html.theme-space .swd .dco-s { display: inline; } html.theme-space .swd .po { fill: #fff; stroke: var(--line); stroke-width: 3; } html.theme-space .swd .pi { fill: #7FE0E6; stroke: var(--line); stroke-width: 2; }
+/* mini clocks (Match game cards) */
+.mini .swd { stroke-width: .7; }
+html.theme-heroes .mini .mh { display: none; }
+.mini .mw-h .sw-b { fill: var(--hour); } .mini .mw-m .sw-b { fill: var(--min); }
+
+/* ---------- the Clock face picker in Play's settings (play.js): four buttons with a tiny drawn preview */
+.faces { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
+.face-b { min-height: 52px; display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 6px; background: var(--surface); color: var(--ink); border: 3px solid var(--ink); border-bottom-width: 5px; border-radius: 18px; font-weight: 800; font-size: 14px; line-height: 1.15; text-align: start; }
+.face-b svg { flex: none; width: 36px; height: 36px; }
+.face-b[aria-pressed="true"] { background: var(--surface-2); border-color: var(--primary); color: var(--primary-d); }
+.face-b[aria-pressed="true"]::after { content: "\2713"; margin-inline-start: auto; font-weight: 900; }
+
+/* ---------- "My own" (html.theme-custom): the UI keeps the Islands colours; the grown-up's background picture is drawn like the painted looks, with a soft light veil */
+.th-veil2 { inset: 0; background: rgba(255, 255, 255, .22); }
+#scene.calm .th-veil2 { opacity: .6; }
+.cust { display: none; }
+html.theme-custom .cust { display: inline; }
+html.theme-custom .clock-svg .hand.has-cimg .ho, html.theme-custom .clock-svg .hand.has-cimg .hb { display: none; }
+.cust .cl { stroke-linecap: round; stroke: var(--min); stroke-width: 9; opacity: .95; } .hour-hand .cust .cl, .ghost-h .cust .cl { stroke: var(--hour); }
+.cust .cl-o { stroke: var(--line); stroke-linecap: round; stroke-width: 15; opacity: .9; }
+.look-b:disabled { opacity: .5; cursor: default; } .look-change { align-self: flex-start; min-height: 48px; margin-top: 4px; }
+
+/* ---------- the picture panel for "My own" (custompics.js, Grown-ups settings) */
+.cust-panel { display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 6px; padding: 10px; background: var(--surface-2); border: 2px solid var(--line); border-radius: 18px; }
+.cust-panel[hidden] { display: none; }
+.cust-tip { margin: 0; font-size: 14px; color: var(--ink); line-height: 1.35; }
+.cust-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.cust-slot { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 8px; background: var(--surface); border: 2px solid var(--line); border-radius: 14px; }
+.cust-n { font-weight: 800; font-size: 14px; color: var(--ink); }
+.cust-prev { height: 84px; border-radius: 10px; border: 2px dashed var(--ink-2); background: repeating-conic-gradient(#e6e6ee 0 25%, #fff 0 50%) 0 0 / 14px 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.cust-prev.has { border-style: solid; } .cust-prev img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.cust-pick { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 12px; text-align: center; overflow: hidden; }
+.cust-file { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.cust-pick:focus-within { outline: 4px solid var(--primary); outline-offset: 3px; }
+.cust-rm { min-height: 48px; padding: 6px 12px; } .cust-rm:disabled { opacity: .5; }
+.cust-msg { margin: 0; padding: 8px 12px; border-radius: 12px; background: var(--warn); color: var(--ink); font-weight: 700; font-size: 14px; }

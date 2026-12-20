@@ -3258,6 +3258,600 @@
    "group": "ui",
    "final": true,
    "file": "audio/af/ui_count5.mp3"
+  },
+  {
+   "id": "ui_howlong.q",
+   "lang": "en",
+   "text": "How long until",
+   "say": "How long until...",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_howlong.q.mp3"
+  },
+  {
+   "id": "ui_howlong.q",
+   "lang": "af",
+   "text": "Hoe lank tot",
+   "say": "Hoe lank tot...",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_howlong.q.mp3"
+  },
+  {
+   "id": "ui_lesson.hands1",
+   "lang": "en",
+   "text": "This is a clock. It has two hands.",
+   "say": "This is a clock. It has two hands.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.hands1.mp3"
+  },
+  {
+   "id": "ui_lesson.hands1",
+   "lang": "af",
+   "text": "Dit is 'n horlosie. Dit het twee wysers.",
+   "say": "Dit is 'n horloo-sie. Dit het twee wysers.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.hands1.mp3"
+  },
+  {
+   "id": "ui_lesson.hands4",
+   "lang": "en",
+   "text": "Watch! When the long hand goes all the way round, the short hand moves to the next number.",
+   "say": "Watch! When the long hand goes all the way round, the short hand moves to the next number.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.hands4.mp3"
+  },
+  {
+   "id": "ui_lesson.hands4",
+   "lang": "af",
+   "text": "Kyk! As die lang wyser heeltemal rond gaan, skuif die kort wyser na die volgende getal.",
+   "say": "Kyk! As die lang wyser heeltemal rond gaan, skuif die kort wyser na die volgende getal.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.hands4.mp3"
+  },
+  {
+   "id": "ui_lesson.tapShort",
+   "lang": "en",
+   "text": "Tap the short hand.",
+   "say": "Tap the short hand.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.tapShort.mp3"
+  },
+  {
+   "id": "ui_lesson.tapShort",
+   "lang": "af",
+   "text": "Tik op die kort wyser.",
+   "say": "Tik op die kort wyser.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.tapShort.mp3"
+  },
+  {
+   "id": "ui_lesson.tapLong",
+   "lang": "en",
+   "text": "Tap the long hand.",
+   "say": "Tap the long hand.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.tapLong.mp3"
+  },
+  {
+   "id": "ui_lesson.tapLong",
+   "lang": "af",
+   "text": "Tik op die lang wyser.",
+   "say": "Tik op die lang wyser.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.tapLong.mp3"
+  },
+  {
+   "id": "ui_lesson.hands7",
+   "lang": "en",
+   "text": "Well done! The short hand shows the hour. The long hand shows the minutes.",
+   "say": "Well done! The short hand shows the hour. The long hand shows the minutes.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.hands7.mp3"
+  },
+  {
+   "id": "ui_lesson.hands7",
+   "lang": "af",
+   "text": "Mooi so! Die kort wyser wys die uur. Die lang wyser wys die minute.",
+   "say": "Mooi so! Die kort wyser wys die uur. Die lang wyser wys die minute.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.hands7.mp3"
+  },
+  {
+   "id": "ui_lesson.oc1",
+   "lang": "en",
+   "text": "The long hand points straight up, to the 12. Listen to the time.",
+   "say": "The long hand points straight up, to the twelve. Listen to the time.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.oc1.mp3"
+  },
+  {
+   "id": "ui_lesson.oc1",
+   "lang": "af",
+   "text": "Die lang wyser wys reguit op, na die 12. Luister hoe laat dit is.",
+   "say": "Die lang wyser wys reguit op, na die twaalf. Luister hoe laat dit is.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.oc1.mp3"
+  },
+  {
+   "id": "ui_lesson.oc2",
+   "lang": "en",
+   "text": "The long hand is still on the 12. The short hand moves to the 7.",
+   "say": "The long hand is still on the twelve. The short hand moves to the seven.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.oc2.mp3"
+  },
+  {
+   "id": "ui_lesson.oc2",
+   "lang": "af",
+   "text": "Die lang wyser is nog op die 12. Die kort wyser skuif na die 7.",
+   "say": "Die lang wyser is nog op die twaalf. Die kort wyser skuif na die sewe.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.oc2.mp3"
+  },
+  {
+   "id": "ui_lesson.another",
+   "lang": "en",
+   "text": "Here is another one.",
+   "say": "Here is another one.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.another.mp3"
+  },
+  {
+   "id": "ui_lesson.another",
+   "lang": "af",
+   "text": "Hier is nog een.",
+   "say": "Hier is nog een.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.another.mp3"
+  },
+  {
+   "id": "ui_lesson.oc6",
+   "lang": "en",
+   "text": "Wonderful! When the long hand is on the 12, the short hand tells the hour.",
+   "say": "Wonderful! When the long hand is on the twelve, the short hand tells the hour.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.oc6.mp3"
+  },
+  {
+   "id": "ui_lesson.oc6",
+   "lang": "af",
+   "text": "Wonderlik! As die lang wyser op die 12 is, wys die kort wyser die uur.",
+   "say": "Wonderlik! As die lang wyser op die twaalf is, wys die kort wyser die uur.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.oc6.mp3"
+  },
+  {
+   "id": "ui_lesson.half1",
+   "lang": "en",
+   "text": "The long hand goes half way round the clock.",
+   "say": "The long hand goes half way round the clock.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.half1.mp3"
+  },
+  {
+   "id": "ui_lesson.half1",
+   "lang": "af",
+   "text": "Die lang wyser gaan halfpad om die horlosie.",
+   "say": "Die lang wyser gaan halfpad om die horloo-sie.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.half1.mp3"
+  },
+  {
+   "id": "ui_lesson.half2",
+   "lang": "en",
+   "text": "Now it points to the 6. That is 30 minutes.",
+   "say": "Now it points to the six. That is thirty minutes.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.half2.mp3"
+  },
+  {
+   "id": "ui_lesson.half2",
+   "lang": "af",
+   "text": "Nou wys dit na die 6. Dit is 30 minute.",
+   "say": "Nou wys dit na die ses. Dit is dertig minute.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.half2.mp3"
+  },
+  {
+   "id": "ui_lesson.listen",
+   "lang": "en",
+   "text": "Listen to how we say this time.",
+   "say": "Listen to how we say this time.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.listen.mp3"
+  },
+  {
+   "id": "ui_lesson.listen",
+   "lang": "af",
+   "text": "Luister hoe ons hierdie tyd sê.",
+   "say": "Luister hoe ons hierdie tyd sê.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.listen.mp3"
+  },
+  {
+   "id": "ui_lesson.half4",
+   "lang": "en",
+   "text": "Look at the short hand. It is half way between two numbers.",
+   "say": "Look at the short hand. It is half way between two numbers.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.half4.mp3"
+  },
+  {
+   "id": "ui_lesson.half4",
+   "lang": "af",
+   "text": "Kyk na die kort wyser. Dit is halfpad tussen twee getalle.",
+   "say": "Kyk na die kort wyser. Dit is halfpad tussen twee getalle.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.half4.mp3"
+  },
+  {
+   "id": "ui_lesson.half8",
+   "lang": "en",
+   "text": "Super! Half an hour is 30 minutes.",
+   "say": "Super! Half an hour is thirty minutes.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.half8.mp3"
+  },
+  {
+   "id": "ui_lesson.half8",
+   "lang": "af",
+   "text": "Wonderlik! 'n Halfuur is 30 minute.",
+   "say": "Wonderlik! 'n Halfuur is dertig minute.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.half8.mp3"
+  },
+  {
+   "id": "ui_lesson.q1",
+   "lang": "en",
+   "text": "A quarter of an hour is 15 minutes. The long hand goes a quarter of the way round.",
+   "say": "A quarter of an hour is fifteen minutes. The long hand goes a quarter of the way round.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.q1.mp3"
+  },
+  {
+   "id": "ui_lesson.q1",
+   "lang": "af",
+   "text": "'n Kwartier is 15 minute. Die lang wyser gaan 'n kwart van die pad om.",
+   "say": "'n Kwartier is vyftien minute. Die lang wyser gaan 'n kwart van die pad om.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.q1.mp3"
+  },
+  {
+   "id": "ui_lesson.q3",
+   "lang": "en",
+   "text": "Now the long hand goes three quarters of the way round.",
+   "say": "Now the long hand goes three quarters of the way round.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.q3.mp3"
+  },
+  {
+   "id": "ui_lesson.q3",
+   "lang": "af",
+   "text": "Nou gaan die lang wyser drie kwart van die pad om.",
+   "say": "Nou gaan die lang wyser drie kwart van die pad om.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.q3.mp3"
+  },
+  {
+   "id": "ui_lesson.q8",
+   "lang": "en",
+   "text": "Fantastic! Now you know the quarters.",
+   "say": "Fantastic! Now you know the quarters.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.q8.mp3"
+  },
+  {
+   "id": "ui_lesson.q8",
+   "lang": "af",
+   "text": "Fantasties! Nou ken jy die kwarte.",
+   "say": "Fantasties! Nou ken jy die kwarte.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.q8.mp3"
+  },
+  {
+   "id": "ui_lesson.f1",
+   "lang": "en",
+   "text": "Every number on the clock means five more minutes.",
+   "say": "Every number on the clock means five more minutes.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.f1.mp3"
+  },
+  {
+   "id": "ui_lesson.f1",
+   "lang": "af",
+   "text": "Elke getal op die horlosie beteken vyf minute meer.",
+   "say": "Elke getal op die horloo-sie beteken vyf minute meer.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.f1.mp3"
+  },
+  {
+   "id": "ui_lesson.f3",
+   "lang": "en",
+   "text": "The long hand points to the 4. Count in fives: 5, 10, 15, 20.",
+   "say": "The long hand points to the four. Count in fives: five, ten, fifteen, twenty.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.f3.mp3"
+  },
+  {
+   "id": "ui_lesson.f3",
+   "lang": "af",
+   "text": "Die lang wyser wys na die 4. Tel in vywe: 5, 10, 15, 20.",
+   "say": "Die lang wyser wys na die vier. Tel in vywe: vyf, tien, vyftien, twintig.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.f3.mp3"
+  },
+  {
+   "id": "ui_lesson.f7",
+   "lang": "en",
+   "text": "Well done! Counting in fives is quick.",
+   "say": "Well done! Counting in fives is quick.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.f7.mp3"
+  },
+  {
+   "id": "ui_lesson.f7",
+   "lang": "af",
+   "text": "Mooi so! Dit is vinnig om in vywe te tel.",
+   "say": "Mooi so! Dit is vinnig om in vywe te tel.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.f7.mp3"
+  },
+  {
+   "id": "ui_lesson.e1",
+   "lang": "en",
+   "text": "Between two numbers there are little marks. Each mark is one minute.",
+   "say": "Between two numbers there are little marks. Each mark is one minute.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.e1.mp3"
+  },
+  {
+   "id": "ui_lesson.e1",
+   "lang": "af",
+   "text": "Tussen twee getalle is daar klein merkies. Elke merkie is een minuut.",
+   "say": "Tussen twee getalle is daar klein merkies. Elke merkie is een minuut.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.e1.mp3"
+  },
+  {
+   "id": "ui_lesson.e2",
+   "lang": "en",
+   "text": "The long hand passes three little marks. That is three minutes.",
+   "say": "The long hand passes three little marks. That is three minutes.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.e2.mp3"
+  },
+  {
+   "id": "ui_lesson.e2",
+   "lang": "af",
+   "text": "Die lang wyser gaan verby drie klein merkies. Dit is drie minute.",
+   "say": "Die lang wyser gaan verby drie klein merkies. Dit is drie minute.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.e2.mp3"
+  },
+  {
+   "id": "ui_lesson.e3",
+   "lang": "en",
+   "text": "First count in fives. Then count the little marks.",
+   "say": "First count in fives. Then count the little marks.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.e3.mp3"
+  },
+  {
+   "id": "ui_lesson.e3",
+   "lang": "af",
+   "text": "Tel eers in vywe. Tel dan die klein merkies.",
+   "say": "Tel eers in vywe. Tel dan die klein merkies.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.e3.mp3"
+  },
+  {
+   "id": "ui_lesson.e8",
+   "lang": "en",
+   "text": "Brilliant! You can read every minute.",
+   "say": "Brilliant! You can read every minute.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_lesson.e8.mp3"
+  },
+  {
+   "id": "ui_lesson.e8",
+   "lang": "af",
+   "text": "Briljant! Jy kan elke minuut lees.",
+   "say": "Briljant! Jy kan elke minuut lees.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_lesson.e8.mp3"
+  },
+  {
+   "id": "ui_myday.wake",
+   "lang": "en",
+   "text": "Set the clock to when you wake up.",
+   "say": "Set the clock to when you wake up.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_myday.wake.mp3"
+  },
+  {
+   "id": "ui_myday.wake",
+   "lang": "af",
+   "text": "Stel die horlosie op die tyd wanneer jy opstaan.",
+   "say": "Stel die horloo-sie op die tyd wanneer jy opstaan.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_myday.wake.mp3"
+  },
+  {
+   "id": "ui_myday.breakfast",
+   "lang": "en",
+   "text": "Set the clock to when you have breakfast.",
+   "say": "Set the clock to when you have breakfast.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_myday.breakfast.mp3"
+  },
+  {
+   "id": "ui_myday.breakfast",
+   "lang": "af",
+   "text": "Stel die horlosie op die tyd wanneer jy ontbyt eet.",
+   "say": "Stel die horloo-sie op die tyd wanneer jy ontbyt eet.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_myday.breakfast.mp3"
+  },
+  {
+   "id": "ui_myday.school",
+   "lang": "en",
+   "text": "Set the clock to when school starts.",
+   "say": "Set the clock to when school starts.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_myday.school.mp3"
+  },
+  {
+   "id": "ui_myday.school",
+   "lang": "af",
+   "text": "Stel die horlosie op die tyd wanneer skool begin.",
+   "say": "Stel die horloo-sie op die tyd wanneer skool begin.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_myday.school.mp3"
+  },
+  {
+   "id": "ui_myday.lunch",
+   "lang": "en",
+   "text": "Set the clock to when you have lunch.",
+   "say": "Set the clock to when you have lunch.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_myday.lunch.mp3"
+  },
+  {
+   "id": "ui_myday.lunch",
+   "lang": "af",
+   "text": "Stel die horlosie op die tyd wanneer jy middagete eet.",
+   "say": "Stel die horloo-sie op die tyd wanneer jy middagete eet.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_myday.lunch.mp3"
+  },
+  {
+   "id": "ui_myday.home",
+   "lang": "en",
+   "text": "Set the clock to when you get home.",
+   "say": "Set the clock to when you get home.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_myday.home.mp3"
+  },
+  {
+   "id": "ui_myday.home",
+   "lang": "af",
+   "text": "Stel die horlosie op die tyd wanneer jy by die huis kom.",
+   "say": "Stel die horloo-sie op die tyd wanneer jy by die huis kom.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_myday.home.mp3"
+  },
+  {
+   "id": "ui_myday.supper",
+   "lang": "en",
+   "text": "Set the clock to when you have supper.",
+   "say": "Set the clock to when you have supper.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_myday.supper.mp3"
+  },
+  {
+   "id": "ui_myday.supper",
+   "lang": "af",
+   "text": "Stel die horlosie op die tyd wanneer jy aandete eet.",
+   "say": "Stel die horloo-sie op die tyd wanneer jy aandete eet.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_myday.supper.mp3"
+  },
+  {
+   "id": "ui_myday.bath",
+   "lang": "en",
+   "text": "Set the clock to when you have a bath.",
+   "say": "Set the clock to when you have a bath.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_myday.bath.mp3"
+  },
+  {
+   "id": "ui_myday.bath",
+   "lang": "af",
+   "text": "Stel die horlosie op die tyd wanneer jy bad.",
+   "say": "Stel die horloo-sie op die tyd wanneer jy bad.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_myday.bath.mp3"
+  },
+  {
+   "id": "ui_myday.bed",
+   "lang": "en",
+   "text": "Set the clock to when you go to bed.",
+   "say": "Set the clock to when you go to bed.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/en/ui_myday.bed.mp3"
+  },
+  {
+   "id": "ui_myday.bed",
+   "lang": "af",
+   "text": "Stel die horlosie op die tyd wanneer jy gaan slaap.",
+   "say": "Stel die horloo-sie op die tyd wanneer jy gaan slaap.",
+   "group": "ui",
+   "final": true,
+   "file": "audio/af/ui_myday.bed.mp3"
   }
  ]
 }

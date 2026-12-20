@@ -73,5 +73,33 @@ for (let i = 0; i < 100; i++) { const q = Q.makeQuestion(Q.LEVELS[5], rng, { exc
 ok(pOK, 'practice "toTimes" makes times after the half hour');
 ok(JSON.stringify(Q.weakest({ swapped: 1, hour: 5, minute: 3, toTimes: 0 }, 2)) === '["hour","minute"]', 'weakest categories ranked');
 ok(Q.fmtDigital(T(15, 5), true) === '15:05' && Q.fmtDigital(T(15, 5), false) === '3:05' && Q.fmtDigital(0, false) === '12:00', 'digital formatting');
+
+// "How long until...?" rounds
+{
+  let hl = true, why = '';
+  for (let k = 0; k < 400; k++) for (let i = 0; i < 8; i++) {
+    const r = Q.makeHowLong(i, rng);
+    if (r.choices.length !== 4 || new Set(r.choices).size !== 4) { hl = false; why = 'choices ' + JSON.stringify(r); }
+    if (r.choices[r.right] !== r.d) { hl = false; why = 'right index'; }
+    if (r.choices.some((c) => c < 1 || c > 100)) { hl = false; why = 'range ' + JSON.stringify(r); }
+    if ((r.start + r.d) % 1440 !== r.target) { hl = false; why = 'target'; }
+    const sm = r.start % 60;
+    if (i < 3 && !(r.d % 5 === 0 && sm % 5 === 0 && sm + r.d <= 55)) { hl = false; why = 'same hour ' + JSON.stringify(r); }
+    if (i === 3 && !(sm + r.d === 60)) { hl = false; why = 'o clock ' + JSON.stringify(r); }
+    if (i >= 3 && i < 6 && !(r.d % 5 === 0 && sm + r.d >= 60 && r.d <= 55)) { hl = false; why = 'crossing ' + JSON.stringify(r); }
+    if (i >= 6 && !(r.d >= 11 && r.d <= 90 && r.d % 5 !== 0)) { hl = false; why = 'any minute ' + JSON.stringify(r); }
+    if (i === 7 && r.d <= 60) { hl = false; why = 'last is over an hour'; }
+    if (i < 6 && r.choices.some((c) => c % 5 !== 0)) { hl = false; why = 'fives ' + JSON.stringify(r); }
+  }
+  ok(hl, 'How long until: 8 rounds, same-hour / crossing / any-minute rules, 4 unique choices ' + why);
+}
+// bonus islands: Roman Ruins (9) and Blank Peak (10)
+ok(Q.LEVELS.length === 10 && Q.LEVELS.filter((l) => !l.bonus).length === 8 && Q.LEVELS[8].bonus && Q.LEVELS[9].bonus, 'levels 9 and 10 are bonus levels, the first 8 are unchanged');
+ok(Q.LEVELS[8].helpers.hourNumbers === 'roman', 'level 9 uses Roman hour numbers');
+ok(Q.LEVELS[9].helpers.hourNumbers === 'none' && Q.LEVELS[9].helpers.minuteNumbers === 'none', 'level 10 has a blank face');
+let bOK = true;
+for (const L of [Q.LEVELS[8], Q.LEVELS[9]]) for (let i = 0; i < 300; i++) { const q = Q.makeQuestion(L, rng, { exclude: new Set() }); if (!['set', 'read', 'match'].includes(q.type) || (L.n === 9 && q.target % 5 !== 0)) bOK = false; }
+ok(bOK, 'bonus levels only ask set, read and match (level 9 in fives)');
+
 console.log(fails ? `${fails} FAILED of ${n}` : `all ${n} passed`);
 process.exit(fails ? 1 : 0);

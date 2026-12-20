@@ -1,12 +1,21 @@
 /* play.js - the Play screen: clock + digital + voice + helpers. Registers itself as screen 'play'. */
-import { registerScreen, go, settings, store, makeHeader, seg } from './main.js';
+import { registerScreen, go, settings, store, makeHeader, seg, langs } from './main.js';
 import { createClock } from './clock.js';
 import { createDigital } from './digital.js';
 import { createSky } from './sky.js';
-import { audio } from './audio.js';
+import { voice } from './voice.js';
 import { sfx } from './sfx.js';
-import { t, onUiLang, applyDom } from './i18n.js';
-import { words } from './timewords.js';
+import { tik } from './tik.js';
+import { t, onUiLang, applyDom, addStrings } from './i18n.js';
+import { a11ySwitches } from './a11yui.js';
+addStrings({
+  'hn.roman': { en: 'I II III', af: 'I II III' },   // hour numbers as Roman numerals (clock.js 'roman')
+  'face.title': { en: 'Clock face', af: 'Wyserplaat' },
+  'face.numbers': { en: 'Numbers', af: 'Syfers' },
+  'face.roman': { en: 'Roman numerals', af: 'Romeinse syfers' },
+  'face.quarters': { en: '12, 3, 6, 9', af: '12, 3, 6, 9' },
+  'face.lines': { en: 'Lines only', af: 'Net strepies' },
+});
 
 const rand = (n) => Math.floor(Math.random() * n);
 registerScreen('play', {
@@ -19,11 +28,12 @@ registerScreen('play', {
       now: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
       count: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M19.5 4.5V8H16"/><text x="11.5" y="15.2" text-anchor="middle" font-size="9" font-weight="800" fill="currentColor" stroke="none">5</text></svg>',
       say: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4h3.5L12 18V6L7.5 10H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+      mic: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>',
       close: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     };
     const act = (cls, ico, key) => `<button type="button" class="hbtn ${cls}" data-i18n-aria="${key}" data-i18n-title="${key}">${ICO[ico]}<span class="lbl" data-i18n="${key}"></span></button>`;
     const bar = document.createElement('div'); bar.className = 'pactions';
-    bar.innerHTML = act('a-settings', 'gear', 'play.settings') + `<span class="pgap"></span><div class="hgroup" role="group">` + act('a-surprise', 'surprise', 'play.surprise') + act('a-now', 'now', 'play.now') + act('a-count', 'count', 'play.count5') + `</div>`;
+    bar.innerHTML = act('a-settings', 'gear', 'play.settings') + `<span class="pgap"></span><div class="hgroup" role="group">` + act('a-surprise', 'surprise', 'play.surprise') + act('a-now', 'now', 'play.now') + act('a-count', 'count', 'play.count5') + act('a-mic', 'mic', 'home.sayit') + `</div>`;
     hdr.insertBefore(bar, hdr.querySelector('.hslot'));
     const main = document.createElement('main'); main.className = 'play'; el.appendChild(main);
     main.innerHTML = `
@@ -40,7 +50,9 @@ registerScreen('play', {
         <div class="ctl"><span class="ctl-l" data-i18n="view.label"></span><div class="c-view"></div></div>
         <div class="ctl"><span class="ctl-l" data-i18n="style.label"></span><div class="c-style"></div></div>
         <div class="ctl"><span class="ctl-l" data-i18n="hours.label"></span><div class="c-hours"></div></div>
+        <div class="ctl"><span class="ctl-l" data-i18n="face.title"></span><div class="faces" role="group" data-i18n-aria="face.title"></div></div>
         <div class="ctl"><span class="ctl-l" data-i18n="help.label"></span><div class="chips"></div></div>
+        <div class="ctl"><span class="ctl-l" data-i18n="a11y.title"></span><div class="c-a11y"></div></div>
         <div class="ctl ctl-sound"><span class="ctl-l" data-i18n="sound.label"></span>
           <label class="vol"><span data-i18n="sound.voice"></span><input type="range" min="0" max="1" step="0.05" class="v-voice"></label>
           <label class="vol"><span data-i18n="sound.fx"></span><input type="range" min="0" max="1" step="0.05" class="v-fx"></label></div>
@@ -49,6 +61,7 @@ registerScreen('play', {
     const qq = (s) => el.querySelector(s);
     const q = (s) => el.querySelector(s);
     const sky = createSky(q('.skyslot'));
+    const tk = tik.mount(q('.stage'), { cls: 'tik-play' });   // Tik: eyes follow the dragged hand, cheers on the hour
     const clock = createClock(q('.clockslot'), { view: S.get('view') });
     const digital = createDigital(q('.digslot'), { mode: S.get('mode24') ? '24' : '12' });
     const wordsEl = q('.words'), wbox = q('.wbox');
@@ -63,25 +76,18 @@ registerScreen('play', {
       renderChips(); if (!counting) renderWords();
     }
     // ---------- word line
-    function langs() { const l = S.get('lang'); return l === 'both' ? ['en', 'af'] : [l]; }
     function renderWords() {
-      const h12 = Math.floor(total / 60) % 12 || 12, m = total % 60, style = S.get('style');
-      wordsEl.classList.remove('counting'); requestAnimationFrame(() => fitWordsRef());
-      wordsEl.innerHTML = langs().map((l) => `<div class="wline" data-lang="${l}">${langs().length > 1 ? `<span class="ltag">${l === 'en' ? 'EN' : 'AF'}</span>` : ''}` +
-        words(l, style, h12, m, audio.clipsIndex).map((w) => `<span class="w r-${w.role}" data-clip="${w.clip}">${w.text}</span>`).join(' ') + '</div>').join('');
+      const style = S.get('style'), L = langs();
+      wordsEl.classList.remove('counting'); requestAnimationFrame(() => fitWordsRef()); setTimeout(() => fitWordsRef(), 80);
+      wordsEl.innerHTML = L.map((l) => voice.wordsHtml(l, style, total, { tag: L.length > 1 })).join('');
     }
-    function clearLit() { wordsEl.querySelectorAll('.now,.done').forEach((e) => e.classList.remove('now', 'done')); clock.highlight(null); }
-    function onClip(index, role, lang, id) {
-      const line = wordsEl.querySelector(`.wline[data-lang="${lang}"]`); if (!line) return;
-      line.querySelectorAll('.now').forEach((e) => { e.classList.remove('now'); e.classList.add('done'); });
-      const w = line.querySelector(`[data-clip="${id}"]`); if (w) w.classList.add('now');
-      clock.highlight(role);
-    }
+    function clearLit() { voice.clearLit(wordsEl); clock.highlight(null); }
+    function onPart(index, role, info) { voice.lightWords(wordsEl, index, role, info); clock.highlight(role); }
     let endTimer = null;
     function say({ delay = 0 } = {}) {
       clearTimeout(endTimer); stopCount(true); clearLit();
-      const go_ = () => audio.sayTime(total, { lang: S.get('lang'), style: S.get('style'), onClip, onEnd: () => { endTimer = setTimeout(clearLit, 700); } });
-      if (delay) { audio.stop(); endTimer = setTimeout(go_, delay); } else go_();
+      const go_ = () => voice.sayTime(total, { style: S.get('style'), onPart, onEnd: () => { endTimer = setTimeout(clearLit, 700); } });
+      if (delay) { voice.stop(); endTimer = setTimeout(go_, delay); } else go_();
     }
     // ---------- time updates
     function applyTime(src) {
@@ -93,9 +99,9 @@ registerScreen('play', {
       if (m === 0) sfx.bell(); else if (m % 15 === 0) sfx.chime(); else if (m % 5 === 0) sfx.tock(); else sfx.tick();
     }
     function settled(source) { say({ delay: total % 60 === 0 ? (sfx.cuckoo(), 450) : 0 }); }
-    clock.on('change', ({ total: tt, source }) => { total = tt; digital.setTime(total); sky.setTime(total); store.set('play.time', total); stopCount(true); audio.stop(); clearLit(); renderWords(); if (source !== 'api') moveSound(total); });
+    clock.on('change', ({ total: tt, source }) => { total = tt; digital.setTime(total); sky.setTime(total); store.set('play.time', total); stopCount(true); voice.stop(); clearLit(); renderWords(); if (source !== 'api' && total % 60 === 0) tk.cheer(); });   // clock.js plays the marimba ticks itself
     clock.on('settle', () => settled('clock'));
-    digital.on('change', ({ total: tt }) => { total = tt; clock.setTime(total, { silent: true }); sky.setTime(total); store.set('play.time', total); stopCount(true); audio.stop(); clearLit(); renderWords(); moveSound(total); });
+    digital.on('change', ({ total: tt }) => { total = tt; clock.setTime(total, { silent: true }); sky.setTime(total); store.set('play.time', total); stopCount(true); voice.stop(); clearLit(); renderWords(); moveSound(total); });
     digital.on('settle', () => settled('digital'));
     function setTo(tt, animate = true) { total = tt; clock.setTime(tt, { animate, silent: true }); applyTime(); }
 
@@ -107,16 +113,15 @@ registerScreen('play', {
     const countBtn = q('.a-count');
     function stopCount(quiet) {
       if (!counting) return; counting = false; setCountLabel('play.count5'); countBtn.classList.remove('on');
-      if (!quiet) audio.stop(); renderWords(); }
+      if (!quiet) voice.stop(); renderWords(); }
     function setCountLabel(key) { const l = countBtn.querySelector('.lbl'); l.dataset.i18n = key; l.textContent = t(key); countBtn.dataset.i18nAria = key; countBtn.setAttribute('aria-label', t(key)); countBtn.dataset.i18nTitle = key; countBtn.title = t(key);
     }
     function runCount(langList) {
       const lang = langList.shift(), base = Math.floor(total / 60) * 60;
-      const ids = ['ui_count5']; for (let k = 1; k <= 11; k++) ids.push('m_' + String(k * 5).padStart(2, '0'));
       wordsEl.classList.add('counting'); requestAnimationFrame(() => fitWordsRef());
-      wordsEl.innerHTML = `<div class="wline">` + Array.from({ length: 11 }, (_, k) => `<span class="w r-minute five" data-k="${k + 1}">${(k + 1) * 5}</span>`).join(' ') + '</div>';
+      wordsEl.innerHTML = `<div class="wline" dir="ltr">` + Array.from({ length: 11 }, (_, k) => `<span class="w r-minute five" data-k="${k + 1}">${(k + 1) * 5}</span>`).join(' ') + '</div>';
       setTo(base, true);
-      audio.saySequence(ids, { lang, onClip: (i) => {
+      voice.sayCount5({ lang, onPart: (i) => {
         if (!counting) return;
         const ws = wordsEl.querySelectorAll('.five'); ws.forEach((w, k) => { w.classList.toggle('done', k + 1 < i); w.classList.toggle('now', k + 1 === i); });
         if (i >= 1) { setTo(base + i * 5); sfx.tock(); clock.highlight('minute'); }
@@ -125,7 +130,7 @@ registerScreen('play', {
     countBtn.addEventListener('click', () => {
       if (counting) { stopCount(); return; }
       counting = true; setCountLabel('play.stop'); countBtn.classList.add('on');
-      runCount(langs());
+      runCount(langs().slice());
     });
 
     // ---------- controls
@@ -136,24 +141,44 @@ registerScreen('play', {
     const hoursSeg = seg([{ value: '12', key: 'hours.12' }, { value: '24', key: 'hours.24' }], S.get('mode24') ? '24' : '12', (v) => { S.set('mode24', v === '24'); digital.setMode(v); }, { ariaKey: 'hours.label' });
     q('.c-hours').appendChild(hoursSeg.el);
     const chips = q('.chips');
+    q('.c-a11y').appendChild(a11ySwitches());
+    q('.a-mic').addEventListener('click', () => go('sayit', { time: total }));   // Say it yourself (sayit.js), starting with this time
     const H = () => S.get('helpers');
     const CH = [
       ['quarters', 'help.quarters', 'bool'], ['halves', 'help.halves', 'bool'], ['slice', 'help.slice', 'bool'], ['hourZone', 'help.zone', 'bool'],
-      ['fives', 'help.fives', 'bool'], ['handles', 'help.handles', 'bool'], ['minuteNumbers', 'help.minnums', 'mn'], ['hourNumbers', 'help.hournums', 'hn'], ['sky', 'help.sky', 'sky'],
+      ['fives', 'help.fives', 'bool'], ['handles', 'help.handles', 'bool'], ['minuteNumbers', 'help.minnums', 'mn'], ['sky', 'help.sky', 'sky'],
     ];
+    // the clock face: four visible choices (numbers / Roman numerals / 12, 3, 6, 9 / lines only). 'Lines only' also hides the minute numbers and
+    // remembers what they were (helpers.mnBefore) so that picking another face puts them back.
+    const FACES = [['all', 'face.numbers', '<text x="16" y="21" text-anchor="middle" font-size="15" font-weight="800">12</text>'], ['roman', 'face.roman', '<text x="16" y="21" text-anchor="middle" font-size="13" font-weight="800">XII</text>'],
+      ['quarters', 'face.quarters', '<text x="16" y="9" text-anchor="middle" font-size="8" font-weight="800">12</text><text x="28" y="19" text-anchor="middle" font-size="8" font-weight="800">3</text><text x="16" y="29" text-anchor="middle" font-size="8" font-weight="800">6</text><text x="4" y="19" text-anchor="middle" font-size="8" font-weight="800">9</text>'],
+      ['lines', 'face.lines', '<path d="M16 3V9M16 23V29M3 16H9M23 16H29M6.8 6.8L11 11M25.2 25.2L21 21M25.2 6.8L21 11M6.8 25.2L11 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>']];
+    const facesEl = q('.faces');
+    const faceNow = () => (H().hourNumbers === 'none' ? 'lines' : H().hourNumbers);
+    function renderFaces() {
+      facesEl.innerHTML = FACES.map(([id, key, art]) => `<button type="button" class="face-b" data-id="${id}" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="2"/>${art.replace(/<text /g, '<text fill="currentColor" ')}</svg><span data-i18n="${key}"></span></button>`).join('');
+      applyDom(facesEl); paintFaces();
+      facesEl.querySelectorAll('.face-b').forEach((b) => b.addEventListener('click', () => {
+        const h = Object.assign({}, H()), was = faceNow(), id = b.dataset.id;
+        if (id === was) return;
+        if (id === 'lines') { h.mnBefore = h.minuteNumbers === 'none' ? (h.mnBefore || 'all') : h.minuteNumbers; h.hourNumbers = 'none'; h.minuteNumbers = 'none'; }
+        else { h.hourNumbers = id; if (was === 'lines') { h.minuteNumbers = h.mnBefore || 'all'; delete h.mnBefore; } }
+        S.set('helpers', h); S.set('helpersChosen', true); clock.setHelpers(h); paintFaces(); renderChips();
+      }));
+    }
+    function paintFaces() { const cur = faceNow(); facesEl.querySelectorAll('.face-b').forEach((b) => { const on = b.dataset.id === cur; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); }); }
     function renderChips() {
       chips.innerHTML = '';
       CH.forEach(([k, key, kind]) => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
-        let on = kind === 'sky' ? S.get('sky') : kind === 'mn' ? H().minuteNumbers === 'all' : kind === 'hn' ? H().hourNumbers !== 'none' : H()[k];
-        let label = t(key); if (kind === 'hn') label += ': ' + t('hn.' + H().hourNumbers);
+        let on = kind === 'sky' ? S.get('sky') : kind === 'mn' ? H().minuteNumbers === 'all' : H()[k];
+        let label = t(key);
         b.textContent = label; b.setAttribute('aria-pressed', !!on); b.classList.toggle('on', !!on);
         b.addEventListener('click', () => {
           const h = Object.assign({}, H());
           if (kind === 'sky') { S.set('sky', !S.get('sky')); sky.setEnabled(S.get('sky')); }
           else {
             if (kind === 'mn') h.minuteNumbers = h.minuteNumbers === 'all' ? 'none' : 'all';
-            else if (kind === 'hn') h.hourNumbers = { all: 'quarters', quarters: 'none', none: 'all' }[h.hourNumbers];
             else h[k] = !h[k];
             S.set('helpers', h); S.set('helpersChosen', true); clock.setHelpers(h);
           }
@@ -187,13 +212,12 @@ registerScreen('play', {
     const fitObs = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => fitWords()) : null; if (fitObs) fitObs.observe(wbox);
     fitWordsRef = fitWords;
     // ---------- init
-    clock.setHelpers(H()); sky.setEnabled(S.get('sky')); clock.setSnap(1);
+    renderFaces(); clock.setHelpers(H()); sky.setEnabled(S.get('sky')); clock.setSnap(1);
     clock.setTime(total, { silent: true }); digital.setTime(total); sky.setTime(total);
     relabel();
     const offUi = onUiLang(() => { applyDom(el); relabel(); });
-    const offSet = S.on((k) => { if (k === 'lang') { if (!counting) renderWords(); audio.warm(S.get('lang')); } });
-    audio.ready.then(() => { if (!counting) renderWords(); });
-    this._cleanup = () => { document.removeEventListener('keydown', onKey); if (fitObs) fitObs.disconnect(); offUi(); offSet(); clearTimeout(endTimer); counting = false; audio.stop(); clock.destroy(); digital.destroy(); };
+    const offSet = S.on((k) => { if (k === 'lang' || k === 'lang2') { if (!counting) renderWords(); voice.warm(); } });
+    this._cleanup = () => { document.removeEventListener('keydown', onKey); if (fitObs) fitObs.disconnect(); offUi(); offSet(); clearTimeout(endTimer); counting = false; voice.stop(); clock.destroy(); digital.destroy(); tk.destroy(); };
   },
   unmount() { if (this._cleanup) this._cleanup(); },
 });

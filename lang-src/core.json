@@ -1,0 +1,1110 @@
+{
+ "g.title": {
+  "en": "Games",
+  "af": "Speletjies"
+ },
+ "g.beat": {
+  "en": "Beat the clock",
+  "af": "Klop die horlosie"
+ },
+ "g.beat.d": {
+  "en": "Set as many clocks as you can in 60 seconds!",
+  "af": "Stel soveel horlosies as wat jy kan in 60 sekondes!"
+ },
+ "g.match": {
+  "en": "Time match",
+  "af": "Tyd-pare"
+ },
+ "g.match.d": {
+  "en": "Find the clock and the time that belong together.",
+  "af": "Vind die horlosie en die tyd wat bymekaar hoort."
+ },
+ "g.stop": {
+  "en": "Stop the clock",
+  "af": "Stop die horlosie"
+ },
+ "g.stop.d": {
+  "en": "The hands spin. Press STOP on the right time!",
+  "af": "Die wysers draai. Druk STOP by die regte tyd!"
+ },
+ "g.best": {
+  "en": "Best: {n}",
+  "af": "Beste: {n}"
+ },
+ "g.new": {
+  "en": "Not played yet",
+  "af": "Nog nie gespeel nie"
+ },
+ "g.start": {
+  "en": "Start",
+  "af": "Begin"
+ },
+ "g.again": {
+  "en": "Play again",
+  "af": "Speel weer"
+ },
+ "g.menu": {
+  "en": "Games",
+  "af": "Speletjies"
+ },
+ "g.score": {
+  "en": "Score",
+  "af": "Punte"
+ },
+ "g.time": {
+  "en": "Time",
+  "af": "Tyd"
+ },
+ "g.skip": {
+  "en": "Skip",
+  "af": "Slaan oor"
+ },
+ "g.beat.set": {
+  "en": "Set the clock to",
+  "af": "Stel die horlosie op"
+ },
+ "g.beat.result": {
+  "en": "You set {n} clocks!",
+  "af": "Jy het {n} horlosies gestel!"
+ },
+ "g.record": {
+  "en": "A new high score!",
+  "af": "'n Nuwe hoogste telling!"
+ },
+ "g.stars": {
+  "en": "{n} stars won",
+  "af": "{n} sterre gewen"
+ },
+ "g.stopbtn": {
+  "en": "STOP",
+  "af": "STOP"
+ },
+ "g.round": {
+  "en": "Round {n} of {total}",
+  "af": "Rondte {n} van {total}"
+ },
+ "g.stop.target": {
+  "en": "Stop at",
+  "af": "Stop by"
+ },
+ "g.stop.perfect": {
+  "en": "Perfect! {n} points",
+  "af": "Perfek! {n} punte"
+ },
+ "g.stop.off": {
+  "en": "{d} minutes off: {n} points",
+  "af": "{d} minute weg: {n} punte"
+ },
+ "g.stop.late": {
+  "en": "Too late! 0 points",
+  "af": "Te laat! 0 punte"
+ },
+ "g.stop.total": {
+  "en": "Total: {n} of 500",
+  "af": "Totaal: {n} van 500"
+ },
+ "g.pairs": {
+  "en": "{n} pairs",
+  "af": "{n} pare"
+ },
+ "g.moves": {
+  "en": "Moves: {n}",
+  "af": "Beurte: {n}"
+ },
+ "g.pairsleft": {
+  "en": "Pairs: {a} of {b}",
+  "af": "Pare: {a} van {b}"
+ },
+ "g.match.done": {
+  "en": "All pairs found in {n} moves!",
+  "af": "Alle pare gevind in {n} beurte!"
+ },
+ "g.match.lock": {
+  "en": "Finish 6 pairs first",
+  "af": "Voltooi eers 6 pare"
+ },
+ "g.card": {
+  "en": "Card",
+  "af": "Kaart"
+ },
+ "g.count3": {
+  "en": "3",
+  "af": "3"
+ },
+ "key": {
+  "en": "..",
+  "af": ".."
+ },
+ "app.title": {
+  "en": "Clock Quest",
+  "af": "Klok-Avontuur"
+ },
+ "home.start": {
+  "en": "Start",
+  "af": "Begin"
+ },
+ "home.tagline": {
+  "en": "Let's learn to tell the time!",
+  "af": "Kom ons leer klok lees!"
+ },
+ "home.play": {
+  "en": "Play",
+  "af": "Speel"
+ },
+ "home.quest": {
+  "en": "Quest",
+  "af": "Soektog"
+ },
+ "home.games": {
+  "en": "Games",
+  "af": "Speletjies"
+ },
+ "home.stickers": {
+  "en": "Stickers",
+  "af": "Plakkers"
+ },
+ "home.grownups": {
+  "en": "Grown-ups",
+  "af": "Grootmense"
+ },
+ "home.hold": {
+  "en": "Hold for 2 seconds",
+  "af": "Hou vir 2 sekondes vas"
+ },
+ "nav.back": {
+  "en": "Back",
+  "af": "Terug"
+ },
+ "nav.close": {
+  "en": "Close",
+  "af": "Sluit"
+ },
+ "nav.home": {
+  "en": "Home",
+  "af": "Tuis"
+ },
+ "soon.title": {
+  "en": "Coming soon!",
+  "af": "Kom binnekort!"
+ },
+ "soon.text": {
+  "en": "Tik is still building this part.",
+  "af": "Tik bou nog aan hierdie deel."
+ },
+ "play.title": {
+  "en": "Play with the clock",
+  "af": "Speel met die horlosie"
+ },
+ "play.hint": {
+  "en": "Drag the long blue hand or the short red hand. Tap a number!",
+  "af": "Sleep die lang blou wyser of die kort rooi wyser. Tik op 'n getal!"
+ },
+ "play.sayit": {
+  "en": "Say it",
+  "af": "Sê dit"
+ },
+ "play.surprise": {
+  "en": "Surprise me",
+  "af": "Verras my"
+ },
+ "play.now": {
+  "en": "Now",
+  "af": "Nou"
+ },
+ "play.count5": {
+  "en": "Count in fives",
+  "af": "Tel in vywe"
+ },
+ "play.stop": {
+  "en": "Stop",
+  "af": "Stop"
+ },
+ "play.itis": {
+  "en": "The time is",
+  "af": "Dit is"
+ },
+ "play.settings": {
+  "en": "Settings",
+  "af": "Instellings"
+ },
+ "view.label": {
+  "en": "Clock view",
+  "af": "Horlosie-aansig"
+ },
+ "view.classic": {
+  "en": "Classic",
+  "af": "Klassiek"
+ },
+ "view.rings": {
+  "en": "Two rings",
+  "af": "Twee ringe"
+ },
+ "lang.label": {
+  "en": "Language",
+  "af": "Taal"
+ },
+ "lang.en": {
+  "en": "English",
+  "af": "English"
+ },
+ "lang.af": {
+  "en": "Afrikaans",
+  "af": "Afrikaans"
+ },
+ "lang.en.s": {
+  "en": "EN",
+  "af": "EN"
+ },
+ "lang.af.s": {
+  "en": "AF",
+  "af": "AF"
+ },
+ "lang.both.s": {
+  "en": "EN+AF",
+  "af": "EN+AF"
+ },
+ "lang.both": {
+  "en": "Both",
+  "af": "Albei"
+ },
+ "style.label": {
+  "en": "How to say it",
+  "af": "Hoe om dit te sê"
+ },
+ "style.clock": {
+  "en": "Clock talk",
+  "af": "Horlosie-praat"
+ },
+ "style.digital": {
+  "en": "Digital talk",
+  "af": "Digitale praat"
+ },
+ "hours.label": {
+  "en": "Hours",
+  "af": "Ure"
+ },
+ "hours.12": {
+  "en": "12 hour",
+  "af": "12 uur"
+ },
+ "hours.24": {
+  "en": "24 hour",
+  "af": "24 uur"
+ },
+ "help.label": {
+  "en": "Helpers",
+  "af": "Helpers"
+ },
+ "help.quarters": {
+  "en": "Quarters",
+  "af": "Kwarte"
+ },
+ "help.halves": {
+  "en": "Past / To",
+  "af": "Oor / Voor"
+ },
+ "help.slice": {
+  "en": "Pizza slice",
+  "af": "Pizza-skyfie"
+ },
+ "help.zone": {
+  "en": "Hour zone",
+  "af": "Uur-sone"
+ },
+ "help.handles": {
+  "en": "Handles",
+  "af": "Handvatsels"
+ },
+ "help.fives": {
+  "en": "Fives",
+  "af": "Vywe"
+ },
+ "help.minnums": {
+  "en": "Minute numbers",
+  "af": "Minuutgetalle"
+ },
+ "help.hournums": {
+  "en": "Hour numbers",
+  "af": "Uurgetalle"
+ },
+ "help.sky": {
+  "en": "Day and night",
+  "af": "Dag en nag"
+ },
+ "hn.all": {
+  "en": "All",
+  "af": "Alles"
+ },
+ "hn.quarters": {
+  "en": "12 3 6 9",
+  "af": "12 3 6 9"
+ },
+ "hn.none": {
+  "en": "None",
+  "af": "Geen"
+ },
+ "sound.label": {
+  "en": "Sound",
+  "af": "Klank"
+ },
+ "sound.voice": {
+  "en": "Voice",
+  "af": "Stem"
+ },
+ "sound.fx": {
+  "en": "Effects",
+  "af": "Effekte"
+ },
+ "dig.label": {
+  "en": "Digital clock",
+  "af": "Digitale horlosie"
+ },
+ "dig.hourUp": {
+  "en": "Hour up",
+  "af": "Uur op"
+ },
+ "dig.hourDown": {
+  "en": "Hour down",
+  "af": "Uur af"
+ },
+ "dig.minUp": {
+  "en": "Minute up",
+  "af": "Minuut op"
+ },
+ "dig.minDown": {
+  "en": "Minute down",
+  "af": "Minuut af"
+ },
+ "dig.am": {
+  "en": "AM",
+  "af": "VM"
+ },
+ "dig.pm": {
+  "en": "PM",
+  "af": "NM"
+ },
+ "clock.aria": {
+  "en": "Clock",
+  "af": "Horlosie"
+ },
+ "clock.q1": {
+  "en": "quarter past",
+  "af": "kwart oor"
+ },
+ "clock.q2": {
+  "en": "half past",
+  "af": "half"
+ },
+ "clock.q3": {
+  "en": "quarter to",
+  "af": "kwart voor"
+ },
+ "clock.q4": {
+  "en": "o'clock",
+  "af": "uur"
+ },
+ "clock.past": {
+  "en": "PAST",
+  "af": "OOR"
+ },
+ "clock.to": {
+  "en": "TO",
+  "af": "VOOR"
+ },
+ "hand.long": {
+  "en": "long hand",
+  "af": "lang wyser"
+ },
+ "hand.short": {
+  "en": "short hand",
+  "af": "kort wyser"
+ },
+ "sky.day": {
+  "en": "Day",
+  "af": "Dag"
+ },
+ "sky.night": {
+  "en": "Night",
+  "af": "Nag"
+ },
+ "p.title": {
+  "en": "Grown-ups corner",
+  "af": "Grootmense-hoekie"
+ },
+ "p.tab.progress": {
+  "en": "Progress",
+  "af": "Vordering"
+ },
+ "p.tab.mistakes": {
+  "en": "Mistakes",
+  "af": "Foute"
+ },
+ "p.tab.settings": {
+  "en": "Settings",
+  "af": "Instellings"
+ },
+ "p.tab.sound": {
+  "en": "Sound check",
+  "af": "Klankkontrole"
+ },
+ "p.tab.label": {
+  "en": "Section",
+  "af": "Afdeling"
+ },
+ "p.stars": {
+  "en": "Stars won",
+  "af": "Sterre gewen"
+ },
+ "p.streak": {
+  "en": "Days in a row (best {n})",
+  "af": "Dae agtereen (beste {n})"
+ },
+ "p.stickers": {
+  "en": "Stickers",
+  "af": "Plakkers"
+ },
+ "p.level": {
+  "en": "Level",
+  "af": "Vlak"
+ },
+ "p.best": {
+  "en": "Best stars",
+  "af": "Beste sterre"
+ },
+ "p.plays": {
+  "en": "Rounds",
+  "af": "Rondtes"
+ },
+ "p.status": {
+  "en": "Status",
+  "af": "Status"
+ },
+ "p.st.locked": {
+  "en": "Locked",
+  "af": "Gesluit"
+ },
+ "p.st.open": {
+  "en": "Open",
+  "af": "Oop"
+ },
+ "p.st.passed": {
+  "en": "Passed",
+  "af": "Geslaag"
+ },
+ "p.games": {
+  "en": "Game high scores",
+  "af": "Hoogste tellings"
+ },
+ "p.g.beat": {
+  "en": "Beat the clock: {n} clocks",
+  "af": "Klop die horlosie: {n} horlosies"
+ },
+ "p.g.match": {
+  "en": "Time match: fewest moves {a} (6 pairs), {b} (8 pairs)",
+  "af": "Tyd-pare: minste beurte {a} (6 pare), {b} (8 pare)"
+ },
+ "p.g.stop": {
+  "en": "Stop the clock: {n} of 500",
+  "af": "Stop die horlosie: {n} van 500"
+ },
+ "p.none": {
+  "en": "none yet",
+  "af": "nog geen"
+ },
+ "p.mist.intro": {
+  "en": "What your child gets wrong most often. Tik uses this for the \"tricky ones\" practice round.",
+  "af": "Wat jou kind die meeste verkeerd kry. Tik gebruik dit vir die \"moeilike vrae\"-oefenrondte."
+ },
+ "p.mist.none": {
+  "en": "No mistakes recorded yet. They appear here as your child plays the Quest.",
+  "af": "Nog geen foute aangeteken nie. Dit verskyn hier soos jou kind die Soektog speel."
+ },
+ "p.mist.swapped": {
+  "en": "Mixes up the two hands (reads the short hand as minutes)",
+  "af": "Verwar die twee wysers (lees die kort wyser as minute)"
+ },
+ "p.mist.hour": {
+  "en": "Reads the wrong hour",
+  "af": "Lees die verkeerde uur"
+ },
+ "p.mist.minute": {
+  "en": "Reads the wrong minute",
+  "af": "Lees die verkeerde minuut"
+ },
+ "p.mist.toTimes": {
+  "en": "\"To\" times: names the hour the hand has already passed (3:50 read as 4:50, or the other way round)",
+  "af": "\"Voor\"-tye: noem die verkeerde uur (3:50 as 4:50 gelees, of andersom)"
+ },
+ "p.times": {
+  "en": "{n} times",
+  "af": "{n} keer"
+ },
+ "p.set.lang": {
+  "en": "Language",
+  "af": "Taal"
+ },
+ "p.set.style": {
+  "en": "How the voice says the time",
+  "af": "Hoe die stem die tyd sê"
+ },
+ "p.set.hours": {
+  "en": "Digital clock",
+  "af": "Digitale horlosie"
+ },
+ "p.set.perRound": {
+  "en": "Questions per round",
+  "af": "Vrae per rondte"
+ },
+ "p.set.voice": {
+  "en": "Voice volume",
+  "af": "Stem-volume"
+ },
+ "p.set.fx": {
+  "en": "Effects volume",
+  "af": "Effekte-volume"
+ },
+ "p.reset": {
+  "en": "Reset all progress",
+  "af": "Stel alle vordering terug"
+ },
+ "p.reset.q": {
+  "en": "Erase all stars, stickers and scores? This cannot be undone.",
+  "af": "Vee al die sterre, plakkers en punte uit? Dit kan nie ongedaan gemaak word nie."
+ },
+ "p.reset.yes": {
+  "en": "Yes, erase everything",
+  "af": "Ja, vee alles uit"
+ },
+ "p.reset.no": {
+  "en": "Cancel",
+  "af": "Kanselleer"
+ },
+ "p.reset.done": {
+  "en": "Progress erased.",
+  "af": "Vordering uitgevee."
+ },
+ "p.sc.intro": {
+  "en": "Play every recording and flag any word that sounds wrong.",
+  "af": "Speel elke opname en merk enige woord wat verkeerd klink."
+ },
+ "p.sc.search": {
+  "en": "Search the text or id",
+  "af": "Soek die teks of id"
+ },
+ "p.sc.group": {
+  "en": "Group",
+  "af": "Groep"
+ },
+ "p.sc.all": {
+  "en": "All",
+  "af": "Alles"
+ },
+ "p.sc.play": {
+  "en": "Play",
+  "af": "Speel"
+ },
+ "p.sc.id": {
+  "en": "Id",
+  "af": "Id"
+ },
+ "p.sc.text": {
+  "en": "Text",
+  "af": "Teks"
+ },
+ "p.sc.flag": {
+  "en": "Sounds wrong",
+  "af": "Klink verkeerd"
+ },
+ "p.sc.nofile": {
+  "en": "no recording yet",
+  "af": "nog geen opname"
+ },
+ "p.sc.list": {
+  "en": "Flagged clips (copy and send to the voice maker)",
+  "af": "Gemerkte snitte (kopieer en stuur aan die stemmaker)"
+ },
+ "p.sc.copy": {
+  "en": "Copy list",
+  "af": "Kopieer lys"
+ },
+ "p.sc.copied": {
+  "en": "Copied!",
+  "af": "Gekopieer!"
+ },
+ "p.sc.count": {
+  "en": "{n} clips shown",
+  "af": "{n} snitte gewys"
+ },
+ "num.4": {
+  "en": "4",
+  "af": "4"
+ },
+ "num.6": {
+  "en": "6",
+  "af": "6"
+ },
+ "num.8": {
+  "en": "8",
+  "af": "8"
+ },
+ "num.10": {
+  "en": "10",
+  "af": "10"
+ },
+ "num.12": {
+  "en": "12",
+  "af": "12"
+ },
+ "p.sc.empty": {
+  "en": "Nothing flagged.",
+  "af": "Niks gemerk nie."
+ },
+ "q.title": {
+  "en": "Quest",
+  "af": "Soektog"
+ },
+ "q.map.hint": {
+  "en": "Win 15 of 24 stars to open the next level.",
+  "af": "Wen 15 van 24 sterre om die volgende vlak oop te maak."
+ },
+ "q.level": {
+  "en": "Level {n}",
+  "af": "Vlak {n}"
+ },
+ "q.locked": {
+  "en": "Win 15 stars on level {n} to open this one.",
+  "af": "Wen 15 sterre op vlak {n} om hierdie een oop te maak."
+ },
+ "q.go": {
+  "en": "Go!",
+  "af": "Kom ons gaan!"
+ },
+ "q.cancel": {
+  "en": "Not now",
+  "af": "Nie nou nie"
+ },
+ "q.practice": {
+  "en": "Practise my tricky ones",
+  "af": "Oefen my moeilike vrae"
+ },
+ "q.practice.sub": {
+  "en": "Questions about what you miss most",
+  "af": "Vrae oor wat jy die meeste mis"
+ },
+ "q.practice.title": {
+  "en": "Tricky ones",
+  "af": "Moeilike vrae"
+ },
+ "q.lv1.d": {
+  "en": "Set the clock to o'clock times. Shadow hands show you where to go.",
+  "af": "Stel die horlosie op heel ure. Skadu-wysers wys jou waarheen."
+ },
+ "q.lv2.d": {
+  "en": "Now half past too. The shadow hands help on the first two.",
+  "af": "Nou ook half-ure. Die skadu-wysers help met die eerste twee."
+ },
+ "q.lv3.d": {
+  "en": "Quarter past and quarter to. You will also read clocks!",
+  "af": "Kwart oor en kwart voor. Jy lees ook horlosies!"
+ },
+ "q.lv4.d": {
+  "en": "Counting in fives. The digital clock hides until you check.",
+  "af": "Tel in vywe. Die digitale horlosie kruip weg tot jy toets."
+ },
+ "q.lv5.d": {
+  "en": "Any minute! Watch out for tricky wrong answers.",
+  "af": "Enige minuut! Pasop vir skelm verkeerde antwoorde."
+ },
+ "q.lv6.d": {
+  "en": "Mostly \"to\" times. Sometimes you only listen!",
+  "af": "Meestal \"voor\"-tye. Soms luister jy net!"
+ },
+ "q.lv7.d": {
+  "en": "No minute numbers any more. Use the tick marks.",
+  "af": "Geen minuutgetalle meer nie. Gebruik die merkies."
+ },
+ "q.lv8.d": {
+  "en": "Only 12, 3, 6 and 9, with the 24-hour clock. Can you work out what time it will be later?",
+  "af": "Net 12, 3, 6 en 9, met die 24-uur-horlosie. Kan jy uitwerk hoe laat dit later sal wees?"
+ },
+ "q.set": {
+  "en": "Set the clock to",
+  "af": "Stel die horlosie op"
+ },
+ "q.read": {
+  "en": "What time is it?",
+  "af": "Hoe laat is dit?"
+ },
+ "q.match": {
+  "en": "Which words match the clock?",
+  "af": "Watter woorde pas by die horlosie?"
+ },
+ "q.listen": {
+  "en": "Listen, then set the clock.",
+  "af": "Luister, stel dan die horlosie."
+ },
+ "q.future": {
+  "en": "It is {time}. What time will it be in {n} minutes?",
+  "af": "Dit is {time}. Hoe laat sal dit oor {n} minute wees?"
+ },
+ "q.replay": {
+  "en": "Hear it again",
+  "af": "Hoor weer"
+ },
+ "q.check": {
+  "en": "Check",
+  "af": "Is dit reg?"
+ },
+ "q.hint": {
+  "en": "Hint",
+  "af": "Wenk"
+ },
+ "q.next": {
+  "en": "Next",
+  "af": "Volgende"
+ },
+ "q.counter": {
+  "en": "Question {n} of {total}",
+  "af": "Vraag {n} van {total}"
+ },
+ "q.combo": {
+  "en": "Combo x{n}",
+  "af": "Kombo x{n}"
+ },
+ "q.good": {
+  "en": "Well done!",
+  "af": "Mooi so!"
+ },
+ "q.f.swapped": {
+  "en": "Oops, the hands are swapped. The short hand shows the hour.",
+  "af": "Oeps, die wysers is omgeruil. Die kort wyser wys die uur."
+ },
+ "q.f.minuteRight": {
+  "en": "The long hand is right. Now fix the short hand.",
+  "af": "Die lang wyser is reg. Maak nou die kort wyser reg."
+ },
+ "q.f.hourRight": {
+  "en": "The short hand is right. Now fix the long hand.",
+  "af": "Die kort wyser is reg. Maak nou die lang wyser reg."
+ },
+ "q.f.try1": {
+  "en": "Try again.",
+  "af": "Probeer weer."
+ },
+ "q.f.try2": {
+  "en": "Almost! Have another go.",
+  "af": "Amper! Probeer nog een keer."
+ },
+ "q.f.show": {
+  "en": "Let me show you.",
+  "af": "Laat ek jou wys."
+ },
+ "q.f.readSwapped": {
+  "en": "Careful: the short hand shows the hour, the long hand shows the minutes.",
+  "af": "Pasop: die kort wyser wys die uur, die lang wyser wys die minute."
+ },
+ "q.f.readHour": {
+  "en": "Look at the short hand: which hour has it reached?",
+  "af": "Kyk na die kort wyser: by watter uur is dit?"
+ },
+ "q.f.readTo": {
+  "en": "Careful with \"to\" times: the short hand has not reached the next hour yet.",
+  "af": "Pasop met \"voor\"-tye: die kort wyser het die volgende uur nog nie bereik nie."
+ },
+ "q.f.readMin": {
+  "en": "Look at the long hand and count the minutes.",
+  "af": "Kyk na die lang wyser en tel die minute."
+ },
+ "q.f.futureHour": {
+  "en": "Check the hour: did the minutes pass 60?",
+  "af": "Kyk na die uur: het die minute verby 60 gegaan?"
+ },
+ "q.hint.on": {
+  "en": "The helpers are back on for this one.",
+  "af": "Die helpers is weer aan vir hierdie een."
+ },
+ "q.sum.title": {
+  "en": "Round finished!",
+  "af": "Rondte klaar!"
+ },
+ "q.sum.stars": {
+  "en": "{n} of {max} stars",
+  "af": "{n} van {max} sterre"
+ },
+ "q.sum.open": {
+  "en": "You opened the next level!",
+  "af": "Jy het die volgende vlak oopgemaak!"
+ },
+ "q.sum.done": {
+  "en": "Level complete!",
+  "af": "Vlak voltooi!"
+ },
+ "q.sum.more": {
+  "en": "Almost there! You need {need} stars to pass. Try again!",
+  "af": "Amper daar! Jy het {need} sterre nodig. Probeer weer!"
+ },
+ "q.sum.record": {
+  "en": "New best!",
+  "af": "Nuwe beste!"
+ },
+ "q.sum.again": {
+  "en": "Play again",
+  "af": "Speel weer"
+ },
+ "q.sum.map": {
+  "en": "Map",
+  "af": "Kaart"
+ },
+ "q.sum.next": {
+  "en": "Next level",
+  "af": "Volgende vlak"
+ },
+ "q.leave": {
+  "en": "Map",
+  "af": "Kaart"
+ },
+ "q.vol": {
+  "en": "Question",
+  "af": "Vraag"
+ },
+ "r.title": {
+  "en": "Stickers and prizes",
+  "af": "Plakkers en pryse"
+ },
+ "r.tab": {
+  "en": "Show",
+  "af": "Wys"
+ },
+ "r.stickers": {
+  "en": "Stickers",
+  "af": "Plakkers"
+ },
+ "r.trophies": {
+  "en": "Trophies",
+  "af": "Trofeë"
+ },
+ "r.themes": {
+  "en": "Clock themes",
+  "af": "Horlosie-temas"
+ },
+ "r.stars": {
+  "en": "stars",
+  "af": "sterre"
+ },
+ "r.streak": {
+  "en": "day streak",
+  "af": "dae agtereenvolgend"
+ },
+ "r.count": {
+  "en": "{n} of 24 stickers",
+  "af": "{n} van 24 plakkers"
+ },
+ "r.newsticker": {
+  "en": "New sticker!",
+  "af": "Nuwe plakker!"
+ },
+ "r.ok": {
+  "en": "Great!",
+  "af": "Wonderlik!"
+ },
+ "r.locked": {
+  "en": "Locked",
+  "af": "Gesluit"
+ },
+ "r.trophy.0": {
+  "en": "Not yet",
+  "af": "Nog nie"
+ },
+ "r.trophy.1": {
+  "en": "Bronze",
+  "af": "Brons"
+ },
+ "r.trophy.2": {
+  "en": "Silver",
+  "af": "Silwer"
+ },
+ "r.trophy.3": {
+  "en": "Gold",
+  "af": "Goud"
+ },
+ "r.need": {
+  "en": "{n} stars to unlock",
+  "af": "{n} sterre om oop te maak"
+ },
+ "r.use": {
+  "en": "Use",
+  "af": "Gebruik"
+ },
+ "r.using": {
+  "en": "In use",
+  "af": "In gebruik"
+ },
+ "th.default": {
+  "en": "Sunny",
+  "af": "Sonnig"
+ },
+ "th.space": {
+  "en": "Space",
+  "af": "Ruimte"
+ },
+ "th.jungle": {
+  "en": "Jungle",
+  "af": "Oerwoud"
+ },
+ "th.ocean": {
+  "en": "Ocean",
+  "af": "Oseaan"
+ },
+ "th.candy": {
+  "en": "Candy",
+  "af": "Lekkergoed"
+ },
+ "why.level": {
+  "en": "Finish level {n} in the Quest",
+  "af": "Voltooi vlak {n} in die Soektog"
+ },
+ "why.stars": {
+  "en": "Collect {n} stars",
+  "af": "Versamel {n} sterre"
+ },
+ "why.streak3": {
+  "en": "Play 3 days in a row",
+  "af": "Speel 3 dae agtereen"
+ },
+ "why.streak7": {
+  "en": "Play 7 days in a row",
+  "af": "Speel 7 dae agtereen"
+ },
+ "why.firstgame": {
+  "en": "Play your first game",
+  "af": "Speel jou eerste speletjie"
+ },
+ "why.beat10": {
+  "en": "Set 10 clocks in Beat the clock",
+  "af": "Stel 10 horlosies in Klop die horlosie"
+ },
+ "why.match8": {
+  "en": "Finish Time match with 8 pairs",
+  "af": "Voltooi Tyd-pare met 8 pare"
+ },
+ "why.stop400": {
+  "en": "Score 400 in Stop the clock",
+  "af": "Kry 400 in Stop die horlosie"
+ },
+ "why.practice": {
+  "en": "Finish a \"tricky ones\" round",
+  "af": "Voltooi 'n \"moeilike vrae\"-rondte"
+ },
+ "why.perfect": {
+  "en": "Win all the stars in one round",
+  "af": "Wen al die sterre in een rondte"
+ },
+ "say.welcome": {
+  "en": "Hello! Let's learn to tell the time!",
+  "af": "Hallo! Kom ons leer om die tyd te lees!"
+ },
+ "say.whattime": {
+  "en": "What time is it?",
+  "af": "Hoe laat is dit?"
+ },
+ "say.setclock": {
+  "en": "Set the clock to",
+  "af": "Stel die horlosie op"
+ },
+ "say.itis": {
+  "en": "It is",
+  "af": "Dit is"
+ },
+ "say.listen": {
+  "en": "Listen carefully.",
+  "af": "Luister mooi."
+ },
+ "say.correct1": {
+  "en": "Well done!",
+  "af": "Mooi so!"
+ },
+ "say.correct2": {
+  "en": "Great job!",
+  "af": "Baie goed!"
+ },
+ "say.correct3": {
+  "en": "You got it!",
+  "af": "Jy het dit!"
+ },
+ "say.correct4": {
+  "en": "Super!",
+  "af": "Uitstekend!"
+ },
+ "say.correct5": {
+  "en": "Brilliant!",
+  "af": "Skitterend!"
+ },
+ "say.try1": {
+  "en": "Try again.",
+  "af": "Probeer weer."
+ },
+ "say.try2": {
+  "en": "Almost! Have another go.",
+  "af": "Amper! Probeer nog een keer."
+ },
+ "say.try3": {
+  "en": "Not quite.",
+  "af": "Nie heeltemal nie."
+ },
+ "say.hint_minute": {
+  "en": "Look at the long hand.",
+  "af": "Kyk na die lang wyser."
+ },
+ "say.hint_hour": {
+  "en": "Look at the short hand.",
+  "af": "Kyk na die kort wyser."
+ },
+ "say.hint_swapped": {
+  "en": "Oops, the hands are swapped.",
+  "af": "Oeps, die wysers is omgeruil."
+ },
+ "say.minute_right": {
+  "en": "The long hand is right. Now fix the short hand.",
+  "af": "Die lang wyser is reg. Maak nou die kort wyser reg."
+ },
+ "say.hour_right": {
+  "en": "The short hand is right. Now fix the long hand.",
+  "af": "Die kort wyser is reg. Maak nou die lang wyser reg."
+ },
+ "say.long_hand": {
+  "en": "The long hand shows the minutes.",
+  "af": "Die lang wyser wys die minute."
+ },
+ "say.short_hand": {
+  "en": "The short hand shows the hours.",
+  "af": "Die kort wyser wys die ure."
+ },
+ "say.showme": {
+  "en": "Let me show you.",
+  "af": "Kom ek wys jou."
+ },
+ "say.go": {
+  "en": "Ready, steady, go!",
+  "af": "Een, twee, drie, gaan!"
+ },
+ "say.timeup": {
+  "en": "Time's up!",
+  "af": "Die tyd is verby!"
+ },
+ "say.levelup": {
+  "en": "Level complete!",
+  "af": "Vlak voltooi!"
+ },
+ "say.newsticker": {
+  "en": "You won a new sticker!",
+  "af": "Jy het 'n nuwe plakker gewen!"
+ },
+ "say.newrecord": {
+  "en": "A new high score!",
+  "af": "'n Nuwe rekord!"
+ },
+ "say.count5": {
+  "en": "Let's count in fives.",
+  "af": "Kom ons tel in vywe."
+ }
+}

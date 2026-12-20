@@ -2,14 +2,14 @@
  * Pure logic (levels table, question making, answer classification, stars) lives in qlogic.js.
  * Stored progress: 'quest.levels' (rewards.js), 'quest.mistakes' {swapped,hour,minute,toTimes}.
  */
-import { registerScreen, go, settings, store, makeHeader, uiLang } from './main.js';
+import { registerScreen, go, settings, store, makeHeader, uiLang, langs } from './main.js';
 import { createClock } from './clock.js';
 import { createDigital } from './digital.js';
-import { audio } from './audio.js';
+import { voice } from './voice.js';
 import { sfx } from './sfx.js';
 import { t, addStrings, applyDom, onUiLang } from './i18n.js';
-import { words, speak } from './timewords.js';
 import { tikSvg } from './tik.js';
+import './cert-lock.js';   // strings for the certificate offer on the level-8 summary
 import * as Q from './qlogic.js';
 import { awardStars, awardSticker, confetti, levelState, isUnlocked, highestUnlocked, saveLevelResult, stickerSvg } from './rewards.js';
 
@@ -31,6 +31,12 @@ addStrings({
   'q.lv6.d': { en: 'Mostly "to" times. Sometimes you only listen!', af: 'Meestal "voor"-tye. Soms luister jy net!' },
   'q.lv7.d': { en: 'No minute numbers any more. Use the tick marks.', af: 'Geen minuutgetalle meer nie. Gebruik die merkies.' },
   'q.lv8.d': { en: 'Only 12, 3, 6 and 9, with the 24-hour clock. Can you work out what time it will be later?', af: 'Net 12, 3, 6 en 9, met die 24-uur-horlosie. Kan jy uitwerk hoe laat dit later sal wees?' },
+  'q.lv9': { en: 'Roman Ruins', af: 'Romeinse Ruïnes' },
+  'q.lv10': { en: 'Blank Peak', af: 'Leë Piek' },
+  'q.lv9.d': { en: 'The hour numbers are Roman numerals now: I, II, III, IV... Can you still read the time?', af: 'Die uurgetalle is nou Romeinse syfers: I, II, III, IV... Kan jy nog die tyd lees?' },
+  'q.lv10.d': { en: 'No numbers at all! Only the tick marks. Count carefully.', af: 'Glad geen getalle nie! Net die merkies. Tel mooi.' },
+  'q.bonus': { en: 'Bonus islands', af: 'Bonus-eilande' },
+  'q.bonus.locked': { en: 'Pass level 8 to open the bonus islands.', af: 'Slaag vlak 8 om die bonus-eilande oop te maak.' },
   'q.set': { en: 'Set the clock to', af: 'Stel die horlosie op' },
   'q.read': { en: 'What time is it?', af: 'Hoe laat is dit?' },
   'q.match': { en: 'Which words match the clock?', af: 'Watter woorde pas by die horlosie?' },
@@ -74,15 +80,14 @@ export const getMistakes = () => store.get('quest.mistakes', {});
 function addMistake(cat) { store.update('quest.mistakes', (m) => { m = m || {}; m[cat] = (m[cat] || 0) + 1; return m; }); }
 const totalMistakes = () => Object.values(getMistakes()).reduce((s, v) => s + v, 0);
 const perRound = () => Math.max(4, Math.min(12, +settings.get('perRound') || 8));
+const BONUS = [9, 10];   // bonus islands: open once level 8 is passed; they do not count for the certificate
+const bonusOpen = () => (((levelState()[8] || {}).medal) || 0) >= 1;
 const NODES = [[22, 90], [70, 80], [28, 67], [72, 55], [27, 43], [71, 32], [30, 21], [60, 9]];
 
-function langForVoice() { const l = settings.get('lang'); return l === 'both' ? 'en' : l; }
-function wordsHtml(total) {
-  const h12 = Math.floor(total / 60) % 12 || 12, m = total % 60, lang = uiLang();
-  return words(lang, settings.get('style'), h12, m, audio.clipsIndex).map((w) => `<span class="w r-${w.role}">${w.text}</span>`).join(' ');
-}
-const wordsText = (total) => words(uiLang(), settings.get('style'), Math.floor(total / 60) % 12 || 12, total % 60, audio.clipsIndex).map((w) => w.text).join(' ');
-function timeClipIds(total) { const h12 = Math.floor(total / 60) % 12 || 12; return speak(langForVoice(), settings.get('style'), h12, total % 60).map((s) => s.clip); }
+const SK = (clip) => clip.replace(/^ui_/, 'say.');   // recorded-clip id -> string key
+// the words for a time, one line per chosen language (main first)
+function wordsHtml(total) { const L = langs(); return L.map((l) => voice.wordsHtml(l, settings.get('style'), total, { tag: L.length > 1 })).join(''); }
+const wordsText = (total) => voice.phraseText(uiLang(), settings.get('style'), total);
 
 registerScreen('quest', {
   mount(el, params) {
@@ -92,7 +97,7 @@ registerScreen('quest', {
     const mode24 = (L) => L.mode24 || !!settings.get('mode24');
 
     function leaveRound() { teardownRound(); showMap(); }
-    function teardownRound() { clearTimeout(advTimer); audio.stop(); if (R) { R.clock && R.clock.destroy(); R.digital && R.digital.destroy(); R.offs && R.offs.forEach((f) => f()); } }
+    function teardownRound() { clearTimeout(advTimer); voice.stop(); if (R) { R.clock && R.clock.destroy(); R.digital && R.digital.destroy(); R.offs && R.offs.forEach((f) => f()); } }
 
     // ================= MAP =================
     function showMap() {
@@ -105,12 +110,19 @@ registerScreen('quest', {
           const n = i + 1, un = isUnlocked(n), m = (lv[n] || {}).medal || 0;
           return `<button type="button" class="lnode ${un ? 'open' : 'closed'} ${n === best && !m ? 'current' : ''} lv${n}" style="left:${x}%;top:${y}%" data-n="${n}" aria-label="${t('q.level', { n })}: ${t('q.lv' + n)}">` +
             `<span class="ln-c">${un ? n : '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}</span><span class="ln-t">${t('q.lv' + n)}</span>` +
-            `<span class="ln-s">${[1, 2, 3].map((k) => `<i class="${k <= m ? 'on' : ''}"></i>`).join('')}</span></button>`; }).join('')}</section>`;
+            `<span class="ln-s">${[1, 2, 3].map((k) => `<i class="${k <= m ? 'on' : ''}"></i>`).join('')}</span></button>`; }).join('')}</section>
+        <section class="qbonus"><h3>${t('q.bonus')}</h3><div class="qbonus-row">${BONUS.map((n) => { const un = bonusOpen(), m = (lv[n] || {}).medal || 0;
+          return `<button type="button" class="btn qbtn ${un ? 'open' : 'closed'}" data-n="${n}" aria-label="${t('q.bonus')}: ${t('q.lv' + n)}"><b>${t('q.lv' + n)}</b><span class="ln-s">${[1, 2, 3].map((k) => `<i class="${k <= m ? 'on' : ''}"></i>`).join('')}</span></button>`; }).join('')}</div>${bonusOpen() ? '' : `<p class="qbonus-hint">${t('q.bonus.locked')}</p>`}</section>`;
       const pr = main.querySelector('.qpractice');
       if (totalMistakes() >= CAT_MIN) {
         pr.innerHTML = `<button type="button" class="btn btn-big btn-practice"><span data-i18n="q.practice"></span></button><small data-i18n="q.practice.sub"></small>`;
         pr.querySelector('button').addEventListener('click', () => intro(Math.max(1, best), true));
       }
+      main.querySelectorAll('.qbtn').forEach((b) => b.addEventListener('click', () => {
+        const n = +b.dataset.n;
+        if (!bonusOpen()) { sfx.wrong(); flashMsg(t('q.bonus.locked')); return; }
+        intro(n, false);
+      }));
       main.querySelectorAll('.lnode').forEach((b) => b.addEventListener('click', () => {
         const n = +b.dataset.n;
         if (!isUnlocked(n)) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); sfx.wrong(); flashMsg(t('q.locked', { n: n - 1 })); return; }
@@ -133,8 +145,8 @@ registerScreen('quest', {
 
     // ================= ROUND =================
     async function startRound(n, practice) {
-      await audio.ready; if (!alive) return;
-      view = 'round'; el.classList.add('fit'); main.className = 'quest qround'; audio.warm(langForVoice());
+      if (!alive) return;
+      view = 'round'; el.classList.add('fit'); main.className = 'quest qround'; voice.warm();
       const L = Q.LEVELS[n - 1], N = perRound(), used = new Set(), cats = practice ? Q.weakest(getMistakes(), 2) : [];
       const qs = []; for (let i = 0; i < N; i++) { const q = Q.makeQuestion(L, rnd, { exclude: used, category: practice && cats.length ? cats[i % cats.length] : null }); q.idx = i; qs.push(q); }
       R = { n, L, N, practice, qs, pos: 0, retry: [], stars: 0, combo: 0, cur: null, offs: [], results: Array(N).fill(null), misses: 0, hinted: false, busy: false, hintCls: null };
@@ -155,6 +167,7 @@ registerScreen('quest', {
       q('.qcheck').addEventListener('click', onCheck); q('.qhint').addEventListener('click', onHint); q('.qnext').addEventListener('click', advance);
       q('.qreplay').addEventListener('click', () => speakQuestion());
       R.offs.push(onUiLang(() => { if (view === 'round' && R) { renderPrompt(); renderCounter(); applyDom(main); R.clock.setLabels({ quarters: [t('clock.q1'), t('clock.q2'), t('clock.q3'), t('clock.q4')], past: t('clock.past'), to: t('clock.to') }); } }));
+      R.offs.push(settings.on((k) => { if (k === 'lang2' && view === 'round' && R) renderPrompt(); }));
       R.clock.setLabels({ quarters: [t('clock.q1'), t('clock.q2'), t('clock.q3'), t('clock.q4')], past: t('clock.past'), to: t('clock.to') });
       applyDom(main); nextQuestion();
     }
@@ -178,7 +191,7 @@ registerScreen('quest', {
     }
     function startQuestion(q) {
       const L = R.L, clock = R.clock; R.cur = q; R.misses = 0; R.hinted = false; R.busy = false; R.hintCls = null; R.digitalSeen = false;
-      clearTimeout(advTimer); audio.stop(); feed('');
+      clearTimeout(advTimer); voice.stop(); feed('');
       const isSet = q.type === 'set' || q.type === 'listen';
       clock.setHelpers(Object.assign({}, L.helpers, { handles: true }));
       clock.setSnap(L.snap); clock.setLocked({ minute: !!L.lockMinute }); clock.setInteractive(isSet); clock.highlight(null);
@@ -217,9 +230,9 @@ registerScreen('quest', {
       box.querySelectorAll('.choice').forEach((b, i) => { if (old[i]) { b.disabled = old[i].dis; b.className = old[i].cls; } b.addEventListener('click', () => onChoice(+b.dataset.i)); });
     }
     function speakQuestion(cb) {
-      const q = R.cur; if (!q) return; const lang = langForVoice();
-      if (q.type === 'set' || q.type === 'listen') audio.saySequence(['ui_setclock', ...timeClipIds(q.target)], { lang, onEnd: cb });
-      else audio.sayClip('ui_whattime', { lang, onEnd: cb });
+      const q = R.cur; if (!q) return;
+      if (q.type === 'set' || q.type === 'listen') voice.say([{ key: 'say.setclock' }, { time: q.target }], { onEnd: cb });
+      else voice.sayKey('say.whattime', { onEnd: cb });
     }
 
     // ---- answers
@@ -248,7 +261,7 @@ registerScreen('quest', {
       if (R.misses >= 3) return showAnswer();
       let key = msg ? msg[0] : null, clip = msg ? msg[1] : null;
       if (!msg || key === 'q.f.try1') { key = R.misses === 1 ? 'q.f.try1' : 'q.f.try2'; clip = R.misses === 1 ? 'ui_try1' : 'ui_try2'; }
-      feed(t(key), 'bad'); audio.sayClip(clip, { lang: langForVoice() });
+      feed(t(key), 'bad'); voice.sayKey(SK(clip));
       if (R.misses >= 2) { const h = $('.qhint'); h.hidden = false; h.classList.add('glow'); }
     }
     function onHint() {
@@ -259,7 +272,7 @@ registerScreen('quest', {
       else { const wrong = Array.from($('.qchoices').children).filter((b, i) => !q.choices[i].correct && !b.disabled); if (wrong.length) { const b = wrong[Math.floor(rnd() * wrong.length)]; b.disabled = true; b.classList.add('wrong'); } }
       const cls = R.hintCls; const clip = cls === 'swapped' ? 'ui_hint_swapped' : (cls === 'hourOnly' || cls === 'hour' || cls === 'toTimes') ? 'ui_hint_hour' : 'ui_hint_minute';
       R.clock.highlight(clip === 'ui_hint_hour' ? 'hour' : 'minute'); setTimeout(() => R && R.clock && R.clock.highlight(null), 2500);
-      feed(t('q.hint.on'), 'hint'); audio.sayClip(clip, { lang: langForVoice() });
+      feed(t('q.hint.on'), 'hint'); voice.sayKey(SK(clip));
     }
     function lockInput() {
       R.busy = true; R.clock.setInteractive(false); $('.qcheck').hidden = true; $('.qhint').hidden = true;
@@ -275,8 +288,8 @@ registerScreen('quest', {
       R.clock.highlight('both'); setTimeout(() => R && R.clock && R.clock.highlight(null), 1400);
       feed(t('q.good') + ' ' + '★'.repeat(st), 'good'); renderDots(); popStars(st);
       const nx = $('.qnext'); nx.hidden = false; nx.classList.add('pulse');
-      const lang = langForVoice(), cid = 'ui_correct' + Math.min(5, 1 + Math.max(0, R.combo - 1) % 5 + (Math.random() < 0.3 ? 1 : 0));
-      audio.sayClip(cid.replace(/6/, '5'), { lang, onEnd: () => { if (!R || R.cur !== q) return; audio.sayTime(q.target, { lang: settings.get('lang'), style: settings.get('style'), onEnd: () => { advTimer = setTimeout(() => { if (R && R.cur === q) advance(); }, 700); } }); } });
+      const cid = 'ui_correct' + Math.min(5, 1 + Math.max(0, R.combo - 1) % 5 + (Math.random() < 0.3 ? 1 : 0));
+      voice.sayKey(SK(cid.replace(/6/, '5')), { onEnd: () => { if (!R || R.cur !== q) return; voice.sayTime(q.target, { style: settings.get('style'), onEnd: () => { advTimer = setTimeout(() => { if (R && R.cur === q) advance(); }, 700); } }); } });
     }
     function popStars(n) {
       const box = $('.qclockbox'), p = document.createElement('div'); p.className = 'starpop'; p.textContent = '★'.repeat(n); box.appendChild(p); setTimeout(() => p.remove(), 1400);
@@ -290,9 +303,9 @@ registerScreen('quest', {
       else { const i = q.choices.findIndex((c) => c.correct); $('.qchoices').children[i].classList.add('right'); }
       R.clock.highlight('both'); renderDots();
       const nx = $('.qnext'); nx.hidden = false; nx.classList.add('pulse');
-      audio.sayClip('ui_showme', { lang: langForVoice(), onEnd: () => { if (R && R.cur === q) audio.sayTime(q.target, { lang: settings.get('lang'), style: settings.get('style') }); } });
+      voice.sayKey('say.showme', { onEnd: () => { if (R && R.cur === q) voice.sayTime(q.target, { style: settings.get('style') }); } });
     }
-    function advance() { clearTimeout(advTimer); audio.stop(); R.done = false; nextQuestion(); }
+    function advance() { clearTimeout(advTimer); voice.stop(); R.done = false; nextQuestion(); }
 
     // ---- end of round
     function finish() {
@@ -301,7 +314,7 @@ registerScreen('quest', {
       let info = { medal: Q.mapStars(stars, N), isNew: false, firstPass: false };
       if (!practice) info = saveLevelResult(n, stars, N);
       awardStars(stars);
-      if (!practice && info.firstPass) awardSticker('level' + n);
+      if (!practice && info.firstPass && n <= 8) awardSticker('level' + n);
       if (stars >= max) awardSticker('star'); if (practice) awardSticker('house');
       const passed = !practice && info.medal >= 1, nextOpen = passed && n < 8;
       main.innerHTML = `<div class="sum-card"><div class="sum-tik">${tikSvg({ mood: passed || practice ? 'wow' : 'happy' })}</div><h2>${t(practice ? 'q.practice.title' : 'q.lv' + n)}</h2>
@@ -309,11 +322,13 @@ registerScreen('quest', {
         <p class="sum-n">${t('q.sum.stars', { n: stars, max })}</p>
         <p class="sum-m">${practice ? t('q.sum.done') : passed ? (nextOpen && info.firstPass ? t('q.sum.open') : t('q.sum.done')) : t('q.sum.more', { need: pass })}</p>
         ${info.isNew && !practice ? `<div class="sum-rec">${t('q.sum.record')}</div>` : ''}
-        <div class="sum-b"><button class="btn sb-map" type="button">${t('q.sum.map')}</button><button class="btn sb-again" type="button">${t('q.sum.again')}</button>${nextOpen ? `<button class="btn btn-big sb-next" type="button">${t('q.sum.next')}</button>` : ''}</div></div>`;
-      if (stars >= pass || practice) { sfx.fanfare(); confetti(main, 80); audio.sayClip(passed ? 'ui_levelup' : 'ui_correct5', { lang: langForVoice() }); } else sfx.chime();
+        ${passed && n === 8 ? `<p class="sum-cert">${t('cert.won')}</p>` : ''}
+        <div class="sum-b"><button class="btn sb-map" type="button">${t('q.sum.map')}</button>${passed && n === 8 ? `<button class="btn primary sb-cert" type="button">${t('cert.see')}</button>` : ''}<button class="btn sb-again" type="button">${t('q.sum.again')}</button>${nextOpen ? `<button class="btn btn-big sb-next" type="button">${t('q.sum.next')}</button>` : ''}</div></div>`;
+      if (stars >= pass || practice) { sfx.fanfare(); confetti(main, 80); voice.sayKey(passed ? 'say.levelup' : 'say.correct5'); } else sfx.chime();
       main.querySelector('.sb-map').addEventListener('click', showMap);
       main.querySelector('.sb-again').addEventListener('click', () => startRound(n, practice));
       const nb = main.querySelector('.sb-next'); if (nb) nb.addEventListener('click', () => startRound(n + 1, false));
+      const cb = main.querySelector('.sb-cert'); if (cb) cb.addEventListener('click', () => go('certificate'));
       R = null;
     }
 

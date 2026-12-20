@@ -7,7 +7,11 @@
  *       'both' = English then Afrikaans; index counts across the whole utterance.
  *   sayClip(id, {lang, onEnd}), saySequence([ids], {lang, onClip, onEnd})
  *   stop(), setVolume(v), warm(lang), isSpeaking()
+ *   hasClip(lang, id) -> bool    the manifest lists this clip (false until audio.ready has resolved)
+ *   playClips([{lang, id, cb(i)}], {onEnd, onStart})   generic back-to-back player used by voice.js
+ *   langs()  -> codes that have recorded clips in the manifest
  * A new request cancels the previous one.
+ * Screens should not call this directly any more: use voice.js (js/voice.js), which picks recorded clip / device voice / text only.
  */
 import { getCtx, bus, setBusVolume } from './actx.js';
 import { speak, buildIndex } from './timewords.js';
@@ -19,7 +23,7 @@ let speaking = false;
 
 export function setClips(json) { clipsIndex = buildIndex(json); audio.clipsIndex = clipsIndex; }
 async function loadManifest() {
-  try { const r = await fetch('audio/clips.json'); setClips(await r.json()); } catch (e) { /* offline manifest missing */ }
+  try { const r = await fetch('audio/clips.json', { cache: 'no-cache' }); setClips(await r.json()); } catch (e) { /* offline manifest missing */ }
 }
 function fileFor(lang, id) { const c = clipsIndex[lang] && clipsIndex[lang][id]; return c ? c.file : `audio/${lang}/${id}.mp3`; }
 function load(lang, id) {
@@ -77,6 +81,9 @@ export const audio = {
     const items = ids.map((id) => ({ lang: lang === 'both' ? 'en' : lang, id, cb: (i) => onClip && onClip(i, id) }));
     return play(items, { onEnd });
   },
+  hasClip(lang, id) { return !!(clipsIndex[lang] && clipsIndex[lang][id]); },
+  langs() { return Object.keys(clipsIndex).filter((l) => Object.keys(clipsIndex[l]).length); },
+  playClips(items, opts) { return play(items, opts); },
   stop() { cancel(); },
   isSpeaking() { return speaking; },
   setVolume(v) { setBusVolume('voice', v); },

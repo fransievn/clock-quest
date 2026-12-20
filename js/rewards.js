@@ -9,10 +9,13 @@
  *   recordPlay()                    streak of days played (called once at start-up)
  * Stored under store key 'rewards': {stars, stickers:{id:ts}, theme, lastDay, streak, best}  and 'quest.levels'.
  */
-import { registerScreen, go, store, makeHeader, seg, uiLang, sayUi } from './main.js';
+import { registerScreen, go, store, makeHeader, seg, uiLang, profiles } from './main.js';
+import { voice } from './voice.js';
 import { t, addStrings, applyDom, onUiLang } from './i18n.js';
 import { sfx } from './sfx.js';
+import { fx } from './fx.js';
 import { mapStars } from './qlogic.js';
+import { certUnlocked } from './cert-lock.js';
 
 const INK = '#1F2A55';
 const o = (x) => `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" ${x}`;
@@ -90,12 +93,41 @@ const str = {
   'why.match8': { en: 'Finish Time match with 8 pairs', af: 'Voltooi Tyd-pare met 8 pare' }, 'why.stop400': { en: 'Score 400 in Stop the clock', af: 'Kry 400 in Stop die horlosie' },
   'why.practice': { en: 'Finish a "tricky ones" round', af: 'Voltooi \'n "moeilike vrae"-rondte' }, 'why.perfect': { en: 'Win all the stars in one round', af: 'Wen al die sterre in een rondte' },
 };
-const NAMES = { sun: ['Sun', 'Son'], rainbow: ['Rainbow', 'Reënboog'], tree: ['Tree', 'Boom'], flower: ['Flower', 'Blom'], fish: ['Fish', 'Vis'], moon: ['Moon', 'Maan'], rocket: ['Rocket', 'Vuurpyl'], crown: ['Crown', 'Kroon'],
-  owl: ['Owl', 'Uil'], butterfly: ['Butterfly', 'Skoenlapper'], apple: ['Apple', 'Appel'], balloon: ['Balloon', 'Ballon'], heart: ['Heart', 'Hart'], cupcake: ['Cupcake', 'Koekie'], turtle: ['Turtle', 'Skilpad'], gem: ['Gem', 'Juweel'],
-  cloud: ['Cloud', 'Wolk'], bee: ['Bee', 'By'], boat: ['Boat', 'Boot'], kite: ['Kite', 'Vlieër'], cat: ['Cat', 'Kat'], cactus: ['Cactus', 'Kaktus'], house: ['House', 'Huis'], star: ['Star', 'Ster'] };
-[['Hour Meadow', 'Uur-Wei'], ['Half-past Hills', 'Half-Heuwels'], ['Quarter Canyon', 'Kwart-Kloof'], ['Fives Forest', 'Vyf-Woud'], ['Minute Mountain', 'Minuut-Berg'], ['To-and-Past Bay', 'Oor-en-Voor-Baai'], ['No-Numbers Night', 'Geen-Getalle-Nag'], ['Master Tower', 'Meester-Toring']]
-  .forEach(([en, af], i) => { str['q.lv' + (i + 1)] = { en: i === 0 ? "O'clock Meadow" : en, af }; });
-Object.entries(NAMES).forEach(([k, [en, af]]) => { str['st.' + k] = { en, af }; });
+// level names and sticker names: written out one per key so tools/list-strings.mjs sees them (they are translated in every language pack)
+Object.assign(str, {
+  'q.lv1': { en: "O'clock Meadow", af: "Uur-Wei" },
+  'q.lv2': { en: "Half-past Hills", af: "Half-Heuwels" },
+  'q.lv3': { en: "Quarter Canyon", af: "Kwart-Kloof" },
+  'q.lv4': { en: "Fives Forest", af: "Vyf-Woud" },
+  'q.lv5': { en: "Minute Mountain", af: "Minuut-Berg" },
+  'q.lv6': { en: "To-and-Past Bay", af: "Oor-en-Voor-Baai" },
+  'q.lv7': { en: "No-Numbers Night", af: "Geen-Getalle-Nag" },
+  'q.lv8': { en: "Master Tower", af: "Meester-Toring" },
+  'st.sun': { en: "Sun", af: "Son" },
+  'st.rainbow': { en: "Rainbow", af: "Reënboog" },
+  'st.tree': { en: "Tree", af: "Boom" },
+  'st.flower': { en: "Flower", af: "Blom" },
+  'st.fish': { en: "Fish", af: "Vis" },
+  'st.moon': { en: "Moon", af: "Maan" },
+  'st.rocket': { en: "Rocket", af: "Vuurpyl" },
+  'st.crown': { en: "Crown", af: "Kroon" },
+  'st.owl': { en: "Owl", af: "Uil" },
+  'st.butterfly': { en: "Butterfly", af: "Skoenlapper" },
+  'st.apple': { en: "Apple", af: "Appel" },
+  'st.balloon': { en: "Balloon", af: "Ballon" },
+  'st.heart': { en: "Heart", af: "Hart" },
+  'st.cupcake': { en: "Cupcake", af: "Koekie" },
+  'st.turtle': { en: "Turtle", af: "Skilpad" },
+  'st.gem': { en: "Gem", af: "Juweel" },
+  'st.cloud': { en: "Cloud", af: "Wolk" },
+  'st.bee': { en: "Bee", af: "By" },
+  'st.boat': { en: "Boat", af: "Boot" },
+  'st.kite': { en: "Kite", af: "Vlieër" },
+  'st.cat': { en: "Cat", af: "Kat" },
+  'st.cactus': { en: "Cactus", af: "Kaktus" },
+  'st.house': { en: "House", af: "Huis" },
+  'st.star': { en: "Star", af: "Ster" },
+});
 addStrings(str);
 
 // ---------- data
@@ -121,7 +153,7 @@ function nextToast() {
   if (showing || !queue.length) return; showing = true;
   const id = queue.shift(), box = document.createElement('div'); box.className = 'toast-sticker'; box.setAttribute('role', 'status');
   box.innerHTML = `<div class="ts-card">${stickerSvg(id)}<div class="ts-t">${t('r.newsticker')}</div><div class="ts-n">${t('st.' + resolve(id))}</div><button class="btn ts-ok" type="button">${t('r.ok')}</button></div>`;
-  document.body.appendChild(box); confetti(box, 40); sfx.sparkle(); sayUi('ui_newsticker');
+  document.body.appendChild(box); confetti(box, 40); sfx.sparkle(); voice.sayKey('say.newsticker');
   const done = () => { box.remove(); showing = false; setTimeout(nextToast, 250); };
   box.querySelector('.ts-ok').addEventListener('click', done); setTimeout(() => { if (box.isConnected) done(); }, 6000);
 }
@@ -140,15 +172,7 @@ export function recordPlay() {
   W((r) => { if (r.lastDay === today) return; r.streak = r.lastDay === dayKey(y) ? (r.streak || 0) + 1 : 1; r.lastDay = today; r.best = Math.max(r.best || 0, r.streak); });
   const s = R().streak; if (s >= 3) awardSticker('cloud'); if (s >= 7) awardSticker('bee');
 }
-export function confetti(parent, count = 60) {
-  const box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
-  const cols = ['#FF5A5F', '#2F6BFF', '#FFC93C', '#3DBE6E', '#B58CFF', '#FF8FB8'];
-  for (let i = 0; i < count; i++) {
-    const p = document.createElement('i'); p.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % cols.length]};--dx:${(Math.random() - 0.5) * 220}px;--r:${Math.random() * 720}deg;animation-delay:${Math.random() * 0.6}s;animation-duration:${1.8 + Math.random() * 1.6}s;width:${6 + Math.random() * 8}px;height:${10 + Math.random() * 10}px`;
-    box.appendChild(p);
-  }
-  parent.appendChild(box); setTimeout(() => box.remove(), 4200);
-}
+export function confetti(parent, count = 60) { return fx.confetti(parent, count); }   // paper confetti lives in fx.js
 // ---------- themes
 export const themeUnlocked = (id) => getStars() >= (TH[id] ? TH[id].need : 0);
 export const getTheme = () => R().theme || 'default';
@@ -171,9 +195,10 @@ registerScreen('stickers', {
     let tab = this._tab || 'stickers';
     const render = () => {
       const r = R(), owned = Object.keys(r.stickers || {}).length, lv = levelState(), stars = r.stars || 0;
-      main.innerHTML = `<div class="rw-top"><div class="rw-pill"><b>${stars}</b> <span>${t('r.stars')}</span></div><div class="rw-pill"><b>${r.streak || 0}</b> <span>${t('r.streak')}</span></div><div class="rw-pill"><b>${t('r.count', { n: owned })}</b></div><div class="rw-tabs"></div></div><div class="rw-body"></div>`;
+      main.innerHTML = `<div class="rw-top"><div class="rw-pill"><b>${stars}</b> <span>${t('r.stars')}</span></div><div class="rw-pill"><b>${r.streak || 0}</b> <span>${t('r.streak')}</span></div><div class="rw-pill"><b>${t('r.count', { n: owned })}</b></div><button type="button" class="btn rw-cert ${certUnlocked() ? 'primary' : 'locked'}" title="${certUnlocked() ? '' : t('cert.need')}">${certUnlocked() ? '' : '<svg viewBox="0 0 24 24" aria-hidden="true" class="lock"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}${certUnlocked() ? t('cert.see') : t('home.certificate')}</button><div class="rw-tabs"></div></div><div class="rw-body"></div>`;
       const tabs = seg([{ value: 'stickers', key: 'r.stickers' }, { value: 'trophies', key: 'r.trophies' }, { value: 'themes', key: 'r.themes' }], tab, (v) => { tab = v; this._tab = v; render(); }, { ariaKey: 'r.tab' });
       main.querySelector('.rw-tabs').appendChild(tabs.el);
+      main.querySelector('.rw-cert').addEventListener('click', () => go('certificate'));
       const body = main.querySelector('.rw-body');
       if (tab === 'stickers') {
         body.className = 'rw-body sticker-grid';
@@ -201,3 +226,5 @@ registerScreen('stickers', {
 });
 // boot: theme and streak
 applyTheme(getTheme()); recordPlay();
+// another child: their own theme and day streak
+profiles.on((k) => { if (k === 'switch') { applyTheme(getTheme()); recordPlay(); } });

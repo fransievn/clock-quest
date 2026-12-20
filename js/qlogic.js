@@ -11,11 +11,15 @@
  * passMark(n), mapStars(total, n)   unlock threshold (15 of 24 for 8 questions) and medal 0..3
  * weakest(mistakes, k)  -> category names, worst first
  * fmtDigital(total, mode24)
+ * makeHowLong(i, rng) -> {i, start, d, target, choices:[minutes x4], right}   question i (0..7) of the "How long until...?" game
  */
 const ALL = Array.from({ length: 60 }, (_, i) => i);
 const FIVES = Array.from({ length: 12 }, (_, i) => i * 5);
 const HELP = (o) => Object.assign({ quarters: true, halves: true, slice: true, hourZone: true, fives: false, minuteNumbers: 'all', hourNumbers: 'all' }, o);
 
+// The clock face gets barer level by level (the games use the same table, so they follow):
+//   1-3 everything shown | 4 count-in-fives labels, no half shading | 5 no coloured quarters | 6 no minute numbers
+//   7 only 12, 3, 6, 9 | 8 lines only | bonus 9 Roman numerals | bonus 10 lines only, every minute
 export const LEVELS = [
   { n: 1, minutes: [0], snap: 60, lockMinute: true, auto: true, ghost: 'always', digital: 'live', choices: 0, mode24: false, toBias: 0,
     helpers: HELP({}), types: { set: 1 } },
@@ -28,12 +32,17 @@ export const LEVELS = [
   { n: 5, minutes: ALL, snap: 1, auto: false, ghost: 'never', digital: 'hidden', choices: 4, mode24: false, toBias: 0, tricky: true,
     helpers: HELP({ quarters: false, halves: false, slice: false, hourZone: true }), types: { set: 3, read: 3, match: 2 } },
   { n: 6, minutes: ALL, snap: 1, auto: false, ghost: 'never', digital: 'hidden', choices: 4, mode24: false, toBias: 0.7, tricky: true,
-    helpers: HELP({ quarters: false, halves: false, slice: false, hourZone: false }), types: { listen: 3, match: 2 } },
+    helpers: HELP({ quarters: false, halves: false, slice: false, hourZone: false, minuteNumbers: 'none' }), types: { listen: 3, match: 2 } },
   { n: 7, minutes: ALL, snap: 1, auto: false, ghost: 'never', digital: 'hidden', choices: 4, mode24: false, toBias: 0.4, tricky: true,
-    helpers: HELP({ quarters: false, halves: false, slice: false, hourZone: false, minuteNumbers: 'none' }), types: { set: 2, read: 2, match: 2, listen: 2 } },
+    helpers: HELP({ quarters: false, halves: false, slice: false, hourZone: false, minuteNumbers: 'none', hourNumbers: 'quarters' }), types: { set: 2, read: 2, match: 2, listen: 2 } },
   { n: 8, minutes: ALL, snap: 1, auto: false, ghost: 'never', digital: 'hidden', choices: 4, mode24: true, toBias: 0.4, tricky: true,
-    helpers: HELP({ quarters: false, halves: false, slice: false, hourZone: false, minuteNumbers: 'none', hourNumbers: 'quarters' }),
+    helpers: HELP({ quarters: false, halves: false, slice: false, hourZone: false, minuteNumbers: 'none', hourNumbers: 'none' }),
     types: { set: 2, read: 2, match: 1, listen: 2, future: 2 } },
+  // Bonus islands (not part of the 8 levels or the certificate; unlock when level 8 is passed)
+  { n: 9, bonus: true, minutes: FIVES, snap: 5, auto: false, ghost: 'never', digital: 'hidden', choices: 4, mode24: false, toBias: 0,
+    helpers: HELP({ fives: true, halves: false, slice: false, hourNumbers: 'roman' }), types: { set: 3, read: 2, match: 1 } },
+  { n: 10, bonus: true, minutes: ALL, snap: 1, auto: false, ghost: 'never', digital: 'hidden', choices: 4, mode24: false, toBias: 0.3, tricky: true,
+    helpers: HELP({ quarters: false, halves: false, slice: false, hourZone: false, minuteNumbers: 'none', hourNumbers: 'none' }), types: { set: 3, read: 2, match: 1 } },
 ];
 
 export function makeRng(seed = 1) { // mulberry32
@@ -179,3 +188,28 @@ export function fmtDigital(total, mode24) {
   return mode24 ? String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') : (h % 12 || 12) + ':' + String(m).padStart(2, '0');
 }
 export const CATEGORIES = ['swapped', 'hour', 'minute', 'toTimes'];
+
+// ---- "How long until...?" (howlong.js): question i of 8. Rounds 0-2 same hour in 5s, 3-5 crossing the hour in 5s (3 lands on an o'clock), 6-7 any minute up to 90.
+// -> {i, start, d, target, choices:[minutes] (4, unique, one is d), right}
+export function makeHowLong(i, rng = Math.random) {
+  const hour = Math.floor(rng() * 24) * 60;
+  let sm, d, step = 5;
+  if (i < 3) { sm = pick([0, 5, 10, 15, 20, 25, 30, 35, 40], rng); const opts = []; for (let x = 5; x <= 55 - sm; x += 5) opts.push(x); d = pick(opts, rng); }
+  else if (i < 6) {
+    sm = pick([10, 15, 20, 25, 30, 35, 40, 45, 50, 55], rng); const opts = [];
+    for (let x = 5; x <= 55; x += 5) { const s = sm + x; if (i === 3 ? s === 60 : (s > 60 && s <= 115)) opts.push(x); }
+    d = opts.length ? pick(opts, rng) : 60 - sm;
+  } else {
+    step = 1; sm = Math.floor(rng() * 60); const opts = [];
+    for (let x = i === 6 ? 11 : 61; x <= (i === 6 ? 58 : 90); x++) if (x % 5 !== 0) opts.push(x);
+    d = pick(opts, rng);
+  }
+  const start = hour + sm, target = mod(start + d, 1440);
+  const ok = (x) => x >= 1 && x <= 100 && x !== d && (step === 5 ? x % 5 === 0 : true);
+  const wrong = [], add = (x) => { if (ok(x) && !wrong.includes(x)) wrong.push(x); };
+  add(60 - d); add(d + (rng() < 0.5 ? step : -step));
+  for (const x of shuffle(step === 5 ? [d + 5, d - 5, d + 10, d - 10, d + 15, d - 15] : [d + 1, d - 1, d + 2, d - 2, d + 5, d - 5, d + 10, d - 10], rng)) { if (wrong.length >= 3) break; add(x); }
+  for (let x = step; wrong.length < 3 && x < 100; x += step) add(x);
+  const choices = shuffle([d, ...wrong.slice(0, 3)], rng);
+  return { i, start, d, target, choices, right: choices.indexOf(d) };
+}
