@@ -11,6 +11,7 @@
 import { registerScreen, go, settings, store, makeHeader } from './main.js';
 import { createClock } from './clock.js';
 import { voice } from './voice.js';
+import * as praise from './praise.js';
 import { sfx } from './sfx.js';
 import { t, addStrings, applyDom, onUiLang } from './i18n.js';
 import * as Q from './qlogic.js';
@@ -109,9 +110,10 @@ registerScreen('howlong', {
         sw = null; if (!alive) return;
         boxes[q.right].classList.add('right'); if (!ok) boxes[k].classList.add('wrong');
         clock.highlight('minute'); later(() => clock && clock.highlight(null), 1200);
-        setFeed(t(ok ? 'hl.right' : 'hl.wrong', { d: durationLabel(q.d) }), ok ? 'good' : 'bad');
+        const pr = ok ? praise.give({ first: true, streak: R.run = (R.run || 0) + 1 }, { speak: false }) : (R.run = 0, null);
+        setFeed(t(ok ? 'hl.right' : 'hl.wrong', { d: durationLabel(q.d) }) + (pr ? ' ' + pr.text : ''), ok ? 'good' : 'bad');
         $('.f1-sc').textContent = t('hl.score', { n: R.score });
-        if (ok) { sfx.correct(1); voice.sayKey('say.correct' + (1 + Math.floor(Math.random() * 5))); } else { sfx.wrong(); }
+        if (ok) { sfx.correct(1); voice.sayKey(pr.key); } else { sfx.wrong(); }
         const nx = $('.f1-next'); nx.hidden = false; nx.classList.add('pulse'); nx.focus({ preventScroll: true });
       });
     }

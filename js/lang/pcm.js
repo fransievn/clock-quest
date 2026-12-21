@@ -29,6 +29,190 @@ function time(h12, m, style, h24) {
 }
 
 const STRINGS = {
+
+  "say.praise.exact": "Na exactly so!",
+
+  "say.praise.star": "You be clock star!",
+
+  "say.praise.fantastic": "Fantastic!",
+
+  "say.praise.going": "Keep going, you dey do well well!",
+
+  "say.praise.wow": "Wow, well done!",
+
+  "say.praise.first": "Correct for first try!",
+
+  "say.praise.worked": "You work am out yourself!",
+
+  "say.praise.three": "Three for row!",
+
+  "say.praise.five": "Five for row! E too sweet!",
+
+  "say.praise.level": "You don finish di level!",
+
+  "explain.swapped": "You don mix di two hands. Di short hand dey show di hour. Di long hand dey show di minutes.",
+
+  "explain.hourAhead": "Di short hand dey move slow. E never reach {next} yet, so di hour still be {h}.",
+
+  "explain.hourWrong": "Di long hand correct. Now look di short hand. Di hour na {h}.",
+
+  "explain.minuteWrong": "Di short hand correct. Now look di long hand. E dey show di minutes.",
+
+  "explain.both": "Make we fix di two hands. Di short hand dey show di hour: {h}. Di long hand dey show di minutes.",
+
+  "explain.shape.oclock": "For o'clock, di long hand dey point to 12.",
+
+  "explain.shape.half": "For half past, di long hand dey point to 6.",
+
+  "explain.shape.qpast": "For quarter past, di long hand dey point to 3.",
+
+  "explain.shape.qto": "For quarter to, di long hand dey point to 9.",
+
+  "explain.shape.fives": "Count by fives: di long hand dey point to {n}.",
+
+  "explain.read.on": "Di short hand dey for {h}, so di hour na {h}.",
+
+  "explain.read.past": "Di short hand just pass {h}, so di hour na {h}.",
+
+  "explain.read.half": "Di short hand dey between {h} and {next}. E never reach {next}, so di hour na {h}.",
+
+  "explain.read.to": "Di short hand don near {next}, but e never reach am, so di hour na {h}.",
+
+  "explain.read.min": "Di long hand dey for {n}. So di time na {time}.",
+
+  "explain.final": "So di time na {time}.",
+
+  "explain.try": "Try again",
+
+  "say.explain.look": "Make we look dis one together.",
+
+  "say.explain.swapped": "You don mix di two hands. Di long hand dey show di minutes.",
+
+  "say.explain.long": "Look di long hand.",
+
+  "say.explain.short": "Look di short hand.",
+
+  "say.explain.hour": "Di short hand dey show di hour.",
+
+  "say.explain.minutes": "Di long hand dey show di minutes.",
+
+  "say.explain.slow": "Di short hand dey move slow. E never reach di next number.",
+
+  "say.explain.try": "Now na your turn.",
+
+  "p.tab.account": "Akaunt",
+
+  "acc.intro": "Keep your pikin dem progress and rewards safe, and use dem for any device.",
+
+  "acc.optional": "Na your choice. Clock Quest dey work well even if you no get akaunt.",
+
+  "acc.email": "Your email address",
+
+  "acc.send": "Send sign-in code give me",
+
+  "acc.sending": "E dey send...",
+
+  "acc.sent": "We don send code go {email}. Type the 6 numbers here, or tap the link wey dey the email.",
+
+  "acc.code": "6-number code",
+
+  "acc.signin": "Sign in",
+
+  "acc.checking": "We dey check am...",
+
+  "acc.resend": "Send am again",
+
+  "acc.resend.in": "Send again after {n} sec",
+
+  "acc.change": "Use another email",
+
+  "acc.err.email": "Abeg check the email address.",
+
+  "acc.err.code": "Dat code no work. E fit wrong or e don old too much. Check am, or send new one.",
+
+  "acc.err.rate": "You don try too many times. Abeg wait small minutes before you try again.",
+
+  "acc.err.offline": "No internet now. Abeg try again when you dey online.",
+
+  "acc.err.server": "Something go wrong. Abeg try again later.",
+
+  "acc.err.link": "Dat sign-in link no work or e don expire. Abeg send new code give yourself.",
+
+  "acc.err.ended": "We don sign you out. Abeg sign in again.",
+
+  "acc.as": "You don sign in as {email}",
+
+  "acc.st.syncing": "E dey sync...",
+
+  "acc.st.synced": "We don save am for your akaunt by {time}",
+
+  "acc.st.offline": "You no get internet. Everything dey safe for dis device and e go sync when internet come back.",
+
+  "acc.st.error": "We no fit sync just now. We go try again.",
+
+  "acc.sync": "Sync now",
+
+  "acc.kids": "Pikin dem for your akaunt",
+
+  "acc.kids.none": "No pikin dey your akaunt yet.",
+
+  "acc.kid.here": "For dis device",
+
+  "acc.kid.add": "Add am to dis device",
+
+  "acc.kid.up": "Add am to akaunt",
+
+  "acc.signout": "Sign out",
+
+  "acc.so.q": "Sign out for dis device. Wetin we go do the pikin dem wey dey here?",
+
+  "acc.so.keep": "Leave dem for dis device",
+
+  "acc.so.remove": "Comot dem from dis device",
+
+  "acc.so.note": "Dem no go delete anything from your akaunt.",
+
+  "acc.cancel": "Cancel",
+
+  "acc.del": "Delete my akaunt and all im data",
+
+  "acc.del.q": "Dis one go delete your akaunt and every pikin progress wey dey saved online, for good. The pikin dem wey dey dis device go still dey dis device.",
+
+  "acc.del.hold": "Hold for 3 seconds to delete",
+
+  "acc.del.done": "We don delete your akaunt. We keep the pikin dem wey dey dis device.",
+
+  "acc.privacy": "Privacy",
+
+  "acc.priv.1": "Wetin we dey keep: your email address and, for each pikin, first name or nickname, di picture wey dem choose, progress and rewards. Photos wey you add to di \"Wetin na my own\" look, we no dey upload dem at all.",
+
+  "acc.priv.2": "Where: for one safe online database wey Supabase dey run.",
+
+  "acc.priv.3": "Why: just to keep progress safe and show am for your other devices. We no dey sell anything, share am for ads or use am to follow anybody.",
+
+  "acc.priv.4": "To delete: you fit delete your akaunt and all im data any time for di Akaunt page.",
+
+  "acc.priv.5": "Abeg use first name or nickname for each pikin, no use full name.",
+
+  "acc.priv.contact": "Question dey? Contact: {contact}",
+
+  "acc.back": "Go back",
+
+  "acc.up.title": "Add dis pikin dem to your akaunt?",
+
+  "acc.up.d": "Dis pikin dem dey dis device. Tick only di ones wey you want for your akaunt. We go save dia progress online.",
+
+  "acc.up.go": "Add to my akaunt",
+
+  "acc.up.skip": "No now",
+
+  "acc.pending": "Choose which pikin dem to add to your akaunt.",
+
+  "acc.over": "Your akaunt get more pikin pass wetin fit dis device (up to {n}). Di rest go dey safe for your akaunt.",
+
+  "acc.tick": "We dey save progress for your akaunt",
+
+  "kids.cloud": "Remove am from di akaunt for every device too",
     "a11y.title": "Easy reading, colours and movement",
     "look.title": "How e dey look",
     "look.islands": "Islands",

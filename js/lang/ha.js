@@ -32,6 +32,190 @@ function time(h12, m, style, h24) {
 }
 
 const STRINGS = {
+
+  "say.praise.exact": "Daidai ne!",
+
+  "say.praise.star": "Kai tauraron agogo ne!",
+
+  "say.praise.fantastic": "Abin mamaki!",
+
+  "say.praise.going": "Ci gaba haka, kana yin kyau sosai!",
+
+  "say.praise.wow": "Wow, madalla!",
+
+  "say.praise.first": "Daidai a karo na farko!",
+
+  "say.praise.worked": "Ka gano da kanka!",
+
+  "say.praise.three": "Uku a jere!",
+
+  "say.praise.five": "Biyar a jere! Abin mamaki!",
+
+  "say.praise.level": "Ka gama matakin!",
+
+  "explain.swapped": "Ka haɗa hannayen agogon biyu. Gajeren hannu yana nuna sa'a. Dogon hannu yana nuna mintuna.",
+
+  "explain.hourAhead": "Gajeren hannu yana tafiya a hankali. Bai kai {next} ba tukuna, don haka sa'a har yanzu {h} ce.",
+
+  "explain.hourWrong": "Dogon hannu daidai ne. Yanzu duba gajeren hannu. Sa'a ita ce {h}.",
+
+  "explain.minuteWrong": "Gajeren hannu daidai ne. Yanzu duba dogon hannu. Yana nuna mintuna.",
+
+  "explain.both": "Mu gyara hannayen biyu. Gajeren hannu yana nuna sa'a: {h}. Dogon hannu yana nuna mintuna.",
+
+  "explain.shape.oclock": "Idan sa'a ta cika, dogon hannu yana nuna 12.",
+
+  "explain.shape.half": "Idan sa'a da rabi ce, dogon hannu yana nuna 6.",
+
+  "explain.shape.qpast": "Idan sa'a da kwata ce, dogon hannu yana nuna 3.",
+
+  "explain.shape.qto": "Idan kwata ta rage, dogon hannu yana nuna 9.",
+
+  "explain.shape.fives": "Ƙirga biyar-biyar: dogon hannu yana nuna {n}.",
+
+  "explain.read.on": "Gajeren hannu yana kan {h}, don haka sa'a ita ce {h}.",
+
+  "explain.read.past": "Gajeren hannu ya wuce {h} kaɗan, don haka sa'a ita ce {h}.",
+
+  "explain.read.half": "Gajeren hannu yana tsakanin {h} da {next}. Bai kai {next} ba tukuna, don haka sa'a ita ce {h}.",
+
+  "explain.read.to": "Gajeren hannu ya kusa kaiwa {next}, amma bai kai ba tukuna, don haka sa'a ita ce {h}.",
+
+  "explain.read.min": "Dogon hannu yana kan {n}. Don haka lokaci shi ne {time}.",
+
+  "explain.final": "Don haka lokaci shi ne {time}.",
+
+  "explain.try": "Sake gwadawa",
+
+  "say.explain.look": "Mu duba wannan tare.",
+
+  "say.explain.swapped": "Ka haɗa hannayen agogon biyu. Dogon hannu yana nuna mintuna.",
+
+  "say.explain.long": "Duba dogon hannu.",
+
+  "say.explain.short": "Duba gajeren hannu.",
+
+  "say.explain.hour": "Gajeren hannu yana nuna sa'a.",
+
+  "say.explain.minutes": "Dogon hannu yana nuna mintuna.",
+
+  "say.explain.slow": "Gajeren hannu yana tafiya a hankali. Bai kai lamba ta gaba ba tukuna.",
+
+  "say.explain.try": "Yanzu ka gwada.",
+
+  "p.tab.account": "Asusun",
+
+  "acc.intro": "Ka kiyaye ci gaban yaranka da kyaututtukansu cikin aminci, ka yi amfani da su a kowace na'ura.",
+
+  "acc.optional": "Wannan na zaɓi ne. Clock Quest yana aiki lafiya ba tare da asusu ba.",
+
+  "acc.email": "Adireshin imel ɗinka",
+
+  "acc.send": "Aiko mini da lambar shiga",
+
+  "acc.sending": "Ana aikawa...",
+
+  "acc.sent": "Mun aika lamba zuwa {email}. Rubuta lambobi 6 a nan, ko ka taɓa hanyar haɗin da ke cikin imel ɗin.",
+
+  "acc.code": "Lamba mai lambobi 6",
+
+  "acc.signin": "Shiga",
+
+  "acc.checking": "Ana dubawa...",
+
+  "acc.resend": "Sake aikawa",
+
+  "acc.resend.in": "Sake aikawa nan da daƙiƙa {n}",
+
+  "acc.change": "Yi amfani da wani imel",
+
+  "acc.err.email": "Don Allah ka duba adireshin imel ɗin.",
+
+  "acc.err.code": "Wannan lambar ba ta yi aiki ba. Wataƙila ba daidai ba ce ko ta tsufa. Ka duba ta, ko ka aika sabuwa.",
+
+  "acc.err.rate": "An yi ƙoƙari da yawa. Don Allah ka jira ƙarin mintuna kaɗan, sai ka sake gwadawa.",
+
+  "acc.err.offline": "Babu intanet yanzu. Ka sake gwadawa idan ka samu intanet.",
+
+  "acc.err.server": "Wani abu ya faru. Don Allah ka sake gwadawa daga baya.",
+
+  "acc.err.link": "Wannan hanyar shiga ba ta yi aiki ba ko ta ƙare. Don Allah ka aika wa kanka sabuwar lamba.",
+
+  "acc.err.ended": "An fitar da kai. Don Allah ka sake shiga.",
+
+  "acc.as": "An shiga a matsayin {email}",
+
+  "acc.st.syncing": "Ana daidaitawa...",
+
+  "acc.st.synced": "An adana a asusunka da ƙarfe {time}",
+
+  "acc.st.offline": "Babu intanet. Komai yana cikin aminci a wannan na'ura, za a daidaita idan intanet ya dawo.",
+
+  "acc.st.error": "Ba a iya daidaitawa yanzu ba. Za mu sake gwadawa.",
+
+  "acc.sync": "Daidaita yanzu",
+
+  "acc.kids": "Yara a asusunka",
+
+  "acc.kids.none": "Babu yara a asusunka tukuna.",
+
+  "acc.kid.here": "A wannan na'ura",
+
+  "acc.kid.add": "Ƙara a wannan na'ura",
+
+  "acc.kid.up": "Ƙara a asusu",
+
+  "acc.signout": "Fita",
+
+  "acc.so.q": "Fita a wannan na'ura. Me za a yi da yaran da ke nan?",
+
+  "acc.so.keep": "Bar su a wannan na'ura",
+
+  "acc.so.remove": "Cire su daga wannan na'ura",
+
+  "acc.so.note": "Ba a share komai daga asusunka ba.",
+
+  "acc.cancel": "Soke",
+
+  "acc.del": "Share asusuna da dukan bayanansa",
+
+  "acc.del.q": "Wannan zai share asusunka da ci gaban kowane yaro da aka adana a intanet har abada. Yaran da ke wannan na'ura za su ci gaba da kasancewa a wannan na'ura.",
+
+  "acc.del.hold": "Riƙe na daƙiƙa 3 don share",
+
+  "acc.del.done": "An share asusunka. An bar yaran da ke wannan na'ura.",
+
+  "acc.privacy": "Sirri",
+
+  "acc.priv.1": "Abin da ake adanawa: adireshin imel ɗinka da, ga kowane yaro, sunan farko ko laƙabi, zaɓin hoto, ci gaba da kyaututtuka. Ba a taɓa ɗora hotunan da ka ƙara a kamannin \"Nawa na kaina\" ba.",
+
+  "acc.priv.2": "Inda: a cikin amintaccen ma'ajiyar bayanai ta intanet da Supabase ke gudanarwa.",
+
+  "acc.priv.3": "Dalili: don kiyaye ci gaba cikin aminci kawai da nuna shi a sauran na'urorinka. Ba a sayar da komai, ba a raba don talla ko a yi amfani da shi wajen bin diddigin kowa.",
+
+  "acc.priv.4": "Share: za ka iya share asusunka da dukan bayanansa a kowane lokaci a shafin Asusun.",
+
+  "acc.priv.5": "Don Allah yi amfani da sunan farko ko laƙabi ga kowane yaro, kada cikakken suna.",
+
+  "acc.priv.contact": "Tambayoyi? Tuntuɓi: {contact}",
+
+  "acc.back": "Koma baya",
+
+  "acc.up.title": "Ƙara waɗannan yaran a asusunka?",
+
+  "acc.up.d": "Waɗannan yaran suna wannan na'ura. Yi alama a kan waɗanda kake so a asusunka kawai. Za a adana ci gabansu a intanet.",
+
+  "acc.up.go": "Ƙara a asusuna",
+
+  "acc.up.skip": "Ba yanzu ba",
+
+  "acc.pending": "Zaɓi yaran da za a ƙara a asusunka.",
+
+  "acc.over": "Asusunka yana da yara fiye da yadda wannan na'ura za ta iya ɗauka (har {n}). Sauran suna nan lafiya a asusunka.",
+
+  "acc.tick": "Ana adana ci gaba a asusunka",
+
+  "kids.cloud": "Cire shi daga asusu a kowace na'ura ma",
     "a11y.title": "Karatu mai sauƙi, launuka da motsi",
     "look.title": "Siffa",
     "look.islands": "Tsibirai",

@@ -9,6 +9,7 @@ import { tik } from './tik.js';
 import { sfx } from './sfx.js';
 import { voice } from './voice.js';
 import { mountProfileChip } from './profiles.js';
+import * as cloud from './cloud.js';
 
 const svg = (inner) => `<svg viewBox="0 0 64 64" aria-hidden="true" class="ti" fill="none" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
 // two-tone pictures: .a = accent, .w = paper, .l = indigo line (colours from CSS tokens; see ".tile" in styles.css)
@@ -48,6 +49,12 @@ registerScreen('home', {
       <button type="button" class="grownups" aria-label="Grown-ups"><span class="holdbar"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 a4 4 0 1 0 0.01 0 M5 21 v-3 a7 7 0 0 1 14 0 v3 Z"/></svg><span data-i18n="home.grownups"></span><small data-i18n="home.hold"></small></button>`;
     el.querySelector('.home-top .hslot').appendChild(langSwitch());
     this._offChip = mountProfileChip(el.querySelector('.home-top .pslot'));   // the active child (profiles.js)
+    // a tiny cloud tick, only while a parent account is signed in (not a button: just a quiet "saved to the account" sign)
+    const tickEl = document.createElement('span'); tickEl.className = 'cloud-tick'; tickEl.setAttribute('role', 'img'); tickEl.dataset.i18nAria = 'acc.tick';
+    tickEl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="cl" d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5Z"/><path class="ck" d="M9 13.2l2.3 2.3L15.6 11"/></svg>';
+    tickEl.hidden = !(cloud.enabled() && cloud.session());
+    el.querySelector('.home-top').insertBefore(tickEl, el.querySelector('.home-top .hslot'));
+    this._offCloud = cloud.onSession(() => { tickEl.hidden = !(cloud.enabled() && cloud.session()); });
     const tk = tik.mount(el.querySelector('.tikslot'), { mood: 'happy', cls: 'tik-big' });
     setTimeout(() => tk.wave(), 500);
     el.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
@@ -55,5 +62,5 @@ registerScreen('home', {
     holdButton(el.querySelector('.grownups'), 2000, () => { sfx.chime(); go('parent'); });
     this._tik = tk;
   },
-  unmount() { if (this._tik) { this._tik.destroy(); this._tik = null; } if (this._offChip) { this._offChip(); this._offChip = null; } },
+  unmount() { if (this._tik) { this._tik.destroy(); this._tik = null; } if (this._offChip) { this._offChip(); this._offChip = null; } if (this._offCloud) { this._offCloud(); this._offCloud = null; } },
 });

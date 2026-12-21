@@ -48,6 +48,190 @@ function time(h12, m, style, h24) {
 }
 
 const STRINGS = {
+
+  "say.praise.exact": "完全正确！",
+
+  "say.praise.star": "你是时钟小明星！",
+
+  "say.praise.fantastic": "太棒了！",
+
+  "say.praise.going": "继续加油，你做得很好！",
+
+  "say.praise.wow": "哇，做得好！",
+
+  "say.praise.first": "一次就答对了！",
+
+  "say.praise.worked": "你自己想出来了！",
+
+  "say.praise.three": "连对三次！",
+
+  "say.praise.five": "连对五次！太了不起了！",
+
+  "say.praise.level": "你完成了这一关！",
+
+  "explain.swapped": "你把两根指针弄混了。短针表示几点，长针表示几分。",
+
+  "explain.hourAhead": "短针走得很慢。它还没走到 {next}，所以现在还是 {h} 点。",
+
+  "explain.hourWrong": "长针是对的。再看看短针。现在是 {h} 点。",
+
+  "explain.minuteWrong": "短针是对的。再看看长针。它表示分钟。",
+
+  "explain.both": "我们把两根指针都改对。短针表示几点：{h} 点。长针表示分钟。",
+
+  "explain.shape.oclock": "整点的时候，长针指向 12。",
+
+  "explain.shape.half": "半点的时候，长针指向 6。",
+
+  "explain.shape.qpast": "过一刻的时候，长针指向 3。",
+
+  "explain.shape.qto": "差一刻的时候，长针指向 9。",
+
+  "explain.shape.fives": "五个五个地数：长针指向 {n}。",
+
+  "explain.read.on": "短针在 {h} 上，所以是 {h} 点。",
+
+  "explain.read.past": "短针刚过 {h}，所以是 {h} 点。",
+
+  "explain.read.half": "短针在 {h} 和 {next} 之间。它还没到 {next}，所以是 {h} 点。",
+
+  "explain.read.to": "短针快到 {next} 了，但还没到，所以是 {h} 点。",
+
+  "explain.read.min": "长针指向 {n}。所以现在是{time}。",
+
+  "explain.final": "所以现在是{time}。",
+
+  "explain.try": "再试一次",
+
+  "say.explain.look": "我们一起来看看。",
+
+  "say.explain.swapped": "你把两根指针弄混了。长针表示分钟。",
+
+  "say.explain.long": "看看长针。",
+
+  "say.explain.short": "看看短针。",
+
+  "say.explain.hour": "短针表示几点。",
+
+  "say.explain.minutes": "长针表示分钟。",
+
+  "say.explain.slow": "短针走得很慢。它还没走到下一个数字。",
+
+  "say.explain.try": "现在轮到你了。",
+
+  "p.tab.account": "账户",
+
+  "acc.intro": "安全保存孩子的进度和奖励，并在任何设备上使用。",
+
+  "acc.optional": "这是可选的。没有账户，Clock Quest 也能正常使用。",
+
+  "acc.email": "您的电子邮箱",
+
+  "acc.send": "给我发送登录验证码",
+
+  "acc.sending": "正在发送...",
+
+  "acc.sent": "我们已向 {email} 发送了验证码。请在此输入 6 位数字，或点按邮件中的链接。",
+
+  "acc.code": "6 位验证码",
+
+  "acc.signin": "登录",
+
+  "acc.checking": "正在检查...",
+
+  "acc.resend": "重新发送",
+
+  "acc.resend.in": "{n} 秒后可重新发送",
+
+  "acc.change": "使用其他邮箱",
+
+  "acc.err.email": "请检查电子邮箱地址。",
+
+  "acc.err.code": "这个验证码无效，可能输错了或已过期。请检查，或重新发送一个。",
+
+  "acc.err.rate": "尝试次数过多。请等几分钟后再试。",
+
+  "acc.err.offline": "现在没有网络。请联网后再试。",
+
+  "acc.err.server": "出错了。请稍后再试。",
+
+  "acc.err.link": "这个登录链接无效或已过期。请给自己发送新的验证码。",
+
+  "acc.err.ended": "您已退出登录。请重新登录。",
+
+  "acc.as": "已登录：{email}",
+
+  "acc.st.syncing": "正在同步...",
+
+  "acc.st.synced": "已于 {time} 保存到您的账户",
+
+  "acc.st.offline": "离线。一切都安全地保存在此设备上，网络恢复后会自动同步。",
+
+  "acc.st.error": "暂时无法同步，稍后会再试。",
+
+  "acc.sync": "立即同步",
+
+  "acc.kids": "账户中的孩子",
+
+  "acc.kids.none": "您的账户中还没有孩子。",
+
+  "acc.kid.here": "在此设备上",
+
+  "acc.kid.add": "添加到此设备",
+
+  "acc.kid.up": "添加到账户",
+
+  "acc.signout": "退出登录",
+
+  "acc.so.q": "在此设备上退出登录。这里的孩子怎么处理？",
+
+  "acc.so.keep": "保留在此设备上",
+
+  "acc.so.remove": "从此设备上移除",
+
+  "acc.so.note": "不会从您的账户中删除任何内容。",
+
+  "acc.cancel": "取消",
+
+  "acc.del": "删除我的账户和所有数据",
+
+  "acc.del.q": "这会永久删除您的账户以及每个孩子保存在线上的进度。此设备上的孩子仍保留在此设备上。",
+
+  "acc.del.hold": "按住 3 秒即可删除",
+
+  "acc.del.done": "您的账户已删除。此设备上的孩子已保留。",
+
+  "acc.privacy": "隐私",
+
+  "acc.priv.1": "保存的内容：您的电子邮箱，以及每个孩子的名字或昵称、所选图片、进度和奖励。您添加到“我的图片”外观中的照片绝不会上传。",
+
+  "acc.priv.2": "存放位置：由 Supabase 运营的安全在线数据库。",
+
+  "acc.priv.3": "用途：只是为了安全保存进度，并在您的其他设备上显示。不会出售、不会用于广告共享，也不会用来追踪任何人。",
+
+  "acc.priv.4": "删除：您可以随时在“账户”页面删除账户和所有数据。",
+
+  "acc.priv.5": "请为每个孩子使用名字或昵称，不要使用全名。",
+
+  "acc.priv.contact": "有问题？联系方式：{contact}",
+
+  "acc.back": "返回",
+
+  "acc.up.title": "把这些孩子添加到您的账户吗？",
+
+  "acc.up.d": "这些孩子在此设备上。只勾选您想加入账户的孩子。他们的进度将保存到线上。",
+
+  "acc.up.go": "添加到我的账户",
+
+  "acc.up.skip": "暂不",
+
+  "acc.pending": "请选择要添加到账户的孩子。",
+
+  "acc.over": "您的账户中的孩子数量超过了此设备的容量（最多 {n} 个）。其余的孩子仍安全保存在账户中。",
+
+  "acc.tick": "进度已保存到您的账户",
+
+  "kids.cloud": "同时从所有设备的账户中移除",
     "a11y.title": "更易阅读、颜色和动作",
     "look.title": "外观",
     "look.islands": "海岛",

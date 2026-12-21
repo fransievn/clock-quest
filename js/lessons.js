@@ -10,6 +10,7 @@
  * Progress: store key 'lessons.done' = {lessonId: timestamp}. Finishing a lesson the first time gives 2 stars (awardStars).
  * Strings: les.* (screen text) and say.lesson.* (sentences Tik speaks; recorded later). Uses voice.* for all speech.
  */
+import * as praise from './praise.js';
 import { registerScreen, go, store, settings, makeHeader } from './main.js';
 import { createClock } from './clock.js';
 import { voice } from './voice.js';
@@ -290,11 +291,11 @@ registerScreen('lessons', {
     }
 
     // ---- tasks
-    const praise = () => 'say.correct' + (1 + Math.floor(Math.random() * 5));
+    const praiseKey = () => praise.give({ first: task.misses === 0 }, { speak: false });
     function good(parts) {
-      task.done = true; sfx.correct(1); setMood('wow', true); setFeed(t('les.fb.good'), 'good'); renderText(); syncNext();
+      task.done = true; sfx.correct(1); setMood('wow', true); const pr = praiseKey(); setFeed(pr.text, 'good'); renderText(); syncNext();
       if (clock) { clock.setInteractive(false); clock.highlight('both'); later(() => clock && clock.highlight(null), 1400); }
-      if (parts) voice.say(parts); else voice.sayKey(praise());
+      if (parts) voice.say(parts.map((p) => (p.key === '@praise' ? { key: pr.key } : p))); else voice.sayKey(pr.key);
     }
     function bad(msgKey, say) {
       task.misses++; sfx.wrong(); setFeed(t(msgKey || 'les.fb.try'), 'bad');
@@ -315,7 +316,7 @@ registerScreen('lessons', {
     function onChoose(k) {
       const s = steps[idx]; if (!s.task || s.task.type !== 'choose' || task.done) return;
       const btn = $('.f1-choices').children[k];
-      if (k === task.right) { choiceState[k] = 'right'; btn.classList.add('right'); $('.f1-choices').querySelectorAll('button').forEach((b) => { b.disabled = true; }); good([{ key: praise() }, { time: s.task.target, style: 'clock' }]); }
+      if (k === task.right) { choiceState[k] = 'right'; btn.classList.add('right'); $('.f1-choices').querySelectorAll('button').forEach((b) => { b.disabled = true; }); good([{ key: '@praise' }, { time: s.task.target, style: 'clock' }]); }
       else { choiceState[k] = 'wrong'; btn.disabled = true; btn.classList.add('wrong'); bad('les.fb.try'); }
     }
     function onSettle() {

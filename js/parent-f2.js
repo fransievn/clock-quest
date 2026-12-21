@@ -11,6 +11,7 @@ import { t, addStrings, applyDom, langInfo } from './i18n.js';
 import { avatarSvg } from './profiles.js';
 import { pwa } from './pwa.js';
 import { sfx } from './sfx.js';
+import * as cloud from './cloud.js';
 
 addStrings({
   'p.tab.kids': { en: 'Children', af: 'Kinders' },
@@ -54,6 +55,7 @@ addStrings({
   'inst.share.copy': { en: 'Copy link', af: 'Kopieer skakel' },
   'inst.share.copied': { en: 'Link copied!', af: 'Skakel gekopieer!' },
   'inst.share.text': { en: 'Learn to tell the time with Tik the owl!', af: 'Leer klok lees saam met Tik die uil!' },
+  'kids.cloud': { en: 'Also remove from the account on every device', af: 'Verwyder ook uit die rekening op elke toestel' },
   'inst.privacy': { en: 'Nothing is sent anywhere. Names and stars stay on this device.', af: 'Niks word êrens heen gestuur nie. Name en sterre bly op hierdie toestel.' },
 });
 const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -68,15 +70,16 @@ export function kidsTab(body) {
       const name = profiles.displayName(p.id), stars = (profiles.progressOf(p.id).rewards || {}).stars || 0;
       let right;
       if (renaming === p.id) right = `<form class="kid-edit" data-id="${p.id}"><input type="text" maxlength="${profiles.nameMax}" value="${esc(p.name)}" placeholder="${esc(name)}" aria-label="${esc(t('kids.nameLabel', { name }))}" autocomplete="off"><button class="btn primary" type="submit">${esc(t('kids.save'))}</button><button class="btn k-cancel" type="button">${esc(t('kids.cancel'))}</button></form>`;
-      else if (removing === p.id) right = `<div class="kid-confirm"><p>${esc(t('kids.confirm', { name }))}</p><button class="btn k-yes" type="button" data-id="${p.id}">${esc(t('kids.yes'))}</button> <button class="btn k-cancel" type="button">${esc(t('kids.cancel'))}</button></div>`;
+      else if (removing === p.id) right = `<div class="kid-confirm"><p>${esc(t('kids.confirm', { name }))}</p>${cloud.session() && profiles.cloudIdOf(p.id) ? `<label class="kid-cloud"><input type="checkbox" class="k-acc"> <span>${esc(t('kids.cloud'))}</span></label>` : ''}<button class="btn k-yes" type="button" data-id="${p.id}">${esc(t('kids.yes'))}</button> <button class="btn k-cancel" type="button">${esc(t('kids.cancel'))}</button></div>`;
       else right = `<button class="btn k-ren" type="button" data-id="${p.id}">${esc(t('kids.rename'))}</button><button class="btn k-rem" type="button" data-id="${p.id}" ${list.length < 2 ? 'disabled' : ''}>${esc(t('kids.remove'))}</button>`;
       return `<li class="kid card ${p.id === act ? 'cur' : ''}">${avatarSvg(p.avatar, { cls: 'av-md' })}<span class="kid-n"><b>${esc(name)}</b><small>${esc(t('kids.stars', { n: stars }))}${p.id === act ? ' &middot; ' + esc(t('kids.playing')) : ''}</small></span><span class="kid-a">${right}</span></li>`;
     }).join('') + `</ul>` + (list.length < 2 ? `<p class="pnone">${esc(t('kids.last'))}</p>` : '');
     body.querySelectorAll('.k-ren').forEach((b) => b.addEventListener('click', () => { renaming = b.dataset.id; removing = ''; draw(); const i = body.querySelector('.kid-edit input'); if (i) { i.focus(); i.select(); } }));
     body.querySelectorAll('.k-rem').forEach((b) => b.addEventListener('click', () => { removing = b.dataset.id; renaming = ''; draw(); const y = body.querySelector('.k-yes'); if (y) y.focus(); }));
     body.querySelectorAll('.k-cancel').forEach((b) => b.addEventListener('click', () => { renaming = removing = ''; draw(); }));
-    body.querySelectorAll('.k-yes').forEach((b) => b.addEventListener('click', () => {
-      const id = b.dataset.id, wasActive = id === profiles.active().id; renaming = removing = '';
+    body.querySelectorAll('.k-yes').forEach((b) => b.addEventListener('click', async () => {
+      const id = b.dataset.id, wasActive = id === profiles.active().id, acc = body.querySelector('.k-acc'); renaming = removing = '';
+      if (cloud.session() && profiles.cloudIdOf(id)) { const sy = await import('./sync.js'); sy.willRemove(id, !!(acc && acc.checked)); }   // the account is told BEFORE the child goes
       profiles.remove(id); if (wasActive) { /* main.js already made the first child active; stay here and show it */ }
       draw();
     }));
@@ -98,7 +101,7 @@ export function installTab(body) {
       <div class="inst-row"><button type="button" class="btn inst-save">${esc(t('inst.voices.btn'))}</button><progress class="inst-prog" max="1" value="0" hidden></progress></div><p class="inst-msg" role="status"></p></div>
     <h3>${esc(t('inst.share'))}</h3>
     <div class="inst-row"><button type="button" class="btn primary inst-share">${esc(t('inst.share.btn'))}</button><button type="button" class="btn inst-copy">${esc(t('inst.share.copy'))}</button><input class="inst-url" type="text" readonly value="${esc(url)}" aria-label="${esc(t('inst.share'))}" dir="ltr"></div>
-    <p class="pnone">${esc(t('inst.privacy'))}</p>`;
+    ${cloud.session() ? '' : `<p class="pnone">${esc(t('inst.privacy'))}</p>`}`;
   const q = (s) => body.querySelector(s);
   const paint = () => {
     const btn = q('.inst-btn'), st = q('.inst-state');

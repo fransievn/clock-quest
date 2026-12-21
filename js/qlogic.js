@@ -213,3 +213,50 @@ export function makeHowLong(i, rng = Math.random) {
   const choices = shuffle([d, ...wrong.slice(0, 3)], rng);
   return { i, start, d, target, choices, right: choices.indexOf(d) };
 }
+
+// ---- explaining a mistake (levels 1-4: used by explain.js after three wrong tries)
+/** the parts of a time that matter when explaining it: h = hour (1..12) the short hand has reached, next = the hour after,
+ *  m = minutes, n = the number on the face the long hand points to (12 for o'clock), shape = oclock | half | qpast | qto | fives | other */
+export function timeParts(total) {
+  const t = mod(total, 1440), h = Math.floor(t / 60) % 12 || 12, m = t % 60;
+  return { h, next: (h % 12) + 1, m, n: m === 0 ? 12 : Math.floor(m / 5), shape: m === 0 ? 'oclock' : m === 30 ? 'half' : m === 15 ? 'qpast' : m === 45 ? 'qto' : m % 5 === 0 ? 'fives' : 'other' };
+}
+/** what went wrong with a wrong answer? question: a makeQuestion() object (type set | listen | read | match | future); answerTotal: the
+ *  time the child set (set/listen) or the time of the wrong choice (read/match/future).
+ *  Returns {kind, wrong, ...timeParts(target)}:
+ *    kind 'swapped'     the hands are swapped                              wrong: 'both'
+ *         'minuteWrong' short hand right, long hand wrong                  wrong: 'minute'
+ *         'hourAhead'   long hand right, short hand moved on to the next number on a half past / quarter to time   wrong: 'hour'
+ *         'hourWrong'   long hand right, short hand wrong                  wrong: 'hour'
+ *         'both'        both hands wrong                                   wrong: 'both'
+ *         'choice'      a multiple-choice question: explain the target from its parts   wrong: ''
+ *         'correct'     nothing to explain */
+export function diagnose(question, answerTotal) {
+  const p = timeParts(question.target);
+  if (!(question.type === 'set' || question.type === 'listen')) return Object.assign({ kind: 'choice', wrong: '' }, p);
+  const cls = classifySet(answerTotal, question.target);
+  if (cls === 'correct') return Object.assign({ kind: 'correct', wrong: '' }, p);
+  if (cls === 'swapped') return Object.assign({ kind: 'swapped', wrong: 'both' }, p);
+  if (cls === 'minuteOnly') return Object.assign({ kind: 'minuteWrong', wrong: 'minute' }, p);
+  if (cls === 'hourOnly') {
+    const ahead = p.m >= 30 && hourOf(answerTotal) === (hourOf(question.target) + 1) % 12;
+    return Object.assign({ kind: ahead ? 'hourAhead' : 'hourWrong', wrong: 'hour' }, p);
+  }
+  return Object.assign({ kind: 'both', wrong: 'both' }, p);
+}
+/** levels where three wrong tries open the explanation (Quest levels 1-4 and the games while they play at those levels) */
+export const explainsAt = (levelN) => levelN >= 1 && levelN <= 4;
+
+// ---- encouraging messages when something is right (js/praise.js turns the ids into strings and speech)
+export const PRAISE_POOL = ['c1', 'c2', 'c3', 'c4', 'c5', 'exact', 'star', 'fantastic', 'going', 'wow'];
+/** which praise to give: {streak: right-first-time answers in a row incl. this one (0 = unknown), first: right the first time,
+ *  helped: right after a hint or an explanation, recent: ids already given, newest last}. Returns the id; the caller pushes it onto `recent`.
+ *  Streak moments (3, 5, 10, 15 ...) replace the normal message; "worked it out" praises effort after help; the rest never repeats one of the last two. */
+export function pickPraise({ streak = 0, first = false, helped = false, recent = [] } = {}, rng = Math.random) {
+  if (!helped && streak >= 5 && streak % 5 === 0) return 'five';
+  if (!helped && streak === 3) return 'three';
+  if (helped) return 'worked';
+  if (first && rng() < 0.3 && recent[recent.length - 1] !== 'first') return 'first';
+  const avoid = recent.slice(-2), pool = PRAISE_POOL.filter((id) => !avoid.includes(id));
+  return pool[Math.floor(rng() * pool.length) % pool.length];
+}

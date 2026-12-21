@@ -18,6 +18,9 @@
  *   STORAGE_KEY = 'clockquest.v1'   saved as {settings, profiles:[{id,name,avatar,progress}], active}; old {settings, progress} is migrated (pstore.js)
  *   profiles.list() / active() / displayName(id?) / add({name,avatar}) / rename(id,name) / setAvatar(id,a) / remove(id) / switchTo(id) (goes Home)
  *            / on(fn('switch'|'change')) -> unsubscribe / max / nameMax / avatars.  Pictures and the "Who is playing?" screen: profiles.js
+ *   cloudBridge                    what the optional account sync (sync.js) needs, kept apart from the children's own API: dump() / link(id, cloudId) /
+ *                                  unlink(ids) / importChild(c) / apply(id, c) / removeLocal(id) / removeLinked() / onChange(fn). Profiles carry
+ *                                  optional cloudId and updatedAt (ms of the last change; store.set/update and profile edits keep it; 'play.time' does not count).
  *   applyA11y()                    re-apply the three html classes
  *   look.get() / look.set(id) / look.ids   the picture theme (look): 'default' (Islands) | 'heroes' | 'princess' | 'space' | 'custom' (My own pictures, imgstore.js; store key 'customPics' = which slots exist). Saved per child in the
  *                                  progress (store key 'look'); sets html.theme-heroes / theme-princess / theme-space (none = Islands), fires the
@@ -42,6 +45,7 @@ import * as pst from './pstore.js';
 import { migrate } from './pstore.js';
 import { LOOKS, LOOK_IDS } from './themes.js';
 import { imgs } from './imgstore.js';
+import './cloud.js';   // first of all: takes a sign-in from the e-mail link out of the address BEFORE the #route below is read
 import './pwa.js';
 
 export const STORAGE_KEY = 'clockquest.v1';
@@ -96,11 +100,13 @@ export const settings = {
 // store.* always reads and writes the ACTIVE child's progress
 export const store = {
   get: (k, d) => { const p = prog(); return k in p ? p[k] : d; },
-  set(k, v) { prog()[k] = v; save(); },
-  update(k, fn) { const p = prog(); p[k] = fn(k in p ? p[k] : undefined); save(); return p[k]; },
+  set(k, v) { prog()[k] = v; save(); if (k !== 'play.time') touch(); },
+  update(k, fn) { const p = prog(); p[k] = fn(k in p ? p[k] : undefined); save(); if (k !== 'play.time') touch(); return p[k]; },
   all: () => prog(),
 };
 // the children. Changing the active child saves at once, tells everyone with profiles.on(fn('switch'|'change')) and goes Home.
+const localSubs = [];
+function touch(p) { p = p || pst.activeProfile(data); p.updatedAt = Math.max(Date.now(), (p.updatedAt || 0) + 1); localSubs.slice().forEach((f) => { try { f(); } catch (e) { console.error(e); } }); }
 const profSubs = [];
 const profNotify = (kind) => profSubs.slice().forEach((f) => { try { f(kind); } catch (e) { console.error(e); } });
 export const profiles = {
@@ -110,13 +116,48 @@ export const profiles = {
   index: (id) => data.profiles.findIndex((p) => p.id === id),
   // the name to show: the typed name, else "Player n"
   displayName: (id) => { const i = id ? data.profiles.findIndex((p) => p.id === id) : data.profiles.indexOf(pst.activeProfile(data)); const p = data.profiles[Math.max(0, i)]; return p.name || t('prof.player', { n: Math.max(0, i) + 1 }); },
-  add(o) { const p = pst.addProfile(data, o); if (p) { flush(); profNotify('change'); } return p ? p.id : null; },
-  rename(id, name) { const ok = pst.renameProfile(data, id, name); if (ok) { flush(); profNotify('change'); } return ok; },
-  setAvatar(id, a) { const ok = pst.setAvatar(data, id, a); if (ok) { flush(); profNotify('change'); } return ok; },
+  add(o) { const p = pst.addProfile(data, o); if (p) { touch(p); flush(); profNotify('change'); } return p ? p.id : null; },
+  rename(id, name) { const ok = pst.renameProfile(data, id, name); if (ok) { touch(data.profiles.find((x) => x.id === id)); flush(); profNotify('change'); } return ok; },
+  setAvatar(id, a) { const ok = pst.setAvatar(data, id, a); if (ok) { touch(data.profiles.find((x) => x.id === id)); flush(); profNotify('change'); } return ok; },
+  cloudIdOf: (id) => (data.profiles.find((p) => p.id === id) || {}).cloudId || '',
   remove(id) { const was = pst.activeProfile(data).id, ok = pst.removeProfile(data, id); if (ok) { imgs.removeProfile(id); flush(); profNotify(was === id ? 'switch' : 'change'); } return ok; },
   progressOf: (id) => (data.profiles.find((p) => p.id === id) || { progress: {} }).progress,
   switchTo(id) { if (id === pst.activeProfile(data).id) { go('home'); return true; } if (!pst.switchTo(data, id)) return false; flush(); profNotify('switch'); go('home'); return true; },
   on(fn) { profSubs.push(fn); return () => { const i = profSubs.indexOf(fn); if (i >= 0) profSubs.splice(i, 1); }; },
+};
+// the account sync's view of the children (sync.js). Nothing here runs unless an account is signed in.
+const clone = (o) => JSON.parse(JSON.stringify(o));
+export const cloudBridge = {
+  dump: () => data.profiles.map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, cloudId: p.cloudId || '', updatedAt: p.updatedAt || 0, progress: clone(p.progress) })),
+  link(id, cloudId) { const p = data.profiles.find((x) => x.id === id); if (p && pst.isCloudId(cloudId)) { p.cloudId = cloudId.toLowerCase(); flush(); } },
+  unlink(ids) { data.profiles.forEach((p) => { if (!ids || ids.includes(p.id)) delete p.cloudId; }); flush(); },
+  // an account child new on this device (checked through migrate(), the same repair path as local data)
+  importChild(c) {
+    if (data.profiles.length >= pst.MAX_PROFILES) return null;
+    const m = pst.migrate({ profiles: [{ name: c.name, avatar: c.avatar, progress: c.progress, cloudId: c.cloudId, updatedAt: c.updatedAt }] });
+    const p = m.profiles[0]; let id = p.id; while (data.profiles.some((x) => x.id === id)) id = id + 'x'; p.id = id;
+    data.profiles.push(p); flush(); profNotify('change'); return id;
+  },
+  // new content for a child that is already here (progress is replaced IN PLACE so code holding the object keeps working)
+  apply(id, c) {
+    const p = data.profiles.find((x) => x.id === id); if (!p) return false;
+    const m = pst.migrate({ profiles: [{ id: p.id, name: c.name, avatar: c.avatar, progress: clone(c.progress), cloudId: c.cloudId || p.cloudId, updatedAt: c.updatedAt }] }).profiles[0];
+    p.name = m.name; p.avatar = m.avatar; if (m.cloudId) p.cloudId = m.cloudId; if (m.updatedAt) p.updatedAt = m.updatedAt;
+    Object.keys(p.progress).forEach((k) => delete p.progress[k]); Object.assign(p.progress, m.progress);
+    flush(); profNotify(p.id === pst.activeProfile(data).id ? 'switch' : 'change'); return true;
+  },
+  removeLocal(id) { const was = pst.activeProfile(data).id, ok = pst.removeProfile(data, id); if (ok) { imgs.removeProfile(id); flush(); profNotify(was === id ? 'switch' : 'change'); } return ok; },
+  // sign out and "remove from this device": every child that is in an account goes; at least one (empty) child stays
+  removeLinked() {
+    const was = pst.activeProfile(data).id, gone = data.profiles.filter((p) => p.cloudId).map((p) => p.id);
+    if (!gone.length) return 0;
+    if (gone.length === data.profiles.length) {      // all of them: the first one stays, as a new empty child
+      const keep = data.profiles[0]; keep.name = ''; Object.keys(keep.progress).forEach((k) => delete keep.progress[k]); delete keep.cloudId; delete keep.updatedAt; imgs.removeProfile(keep.id); gone.shift();
+    }
+    gone.forEach((id) => { pst.removeProfile(data, id); imgs.removeProfile(id); });
+    flush(); profNotify(gone.includes(was) ? 'switch' : 'change'); return gone.length;
+  },
+  onChange(fn) { localSubs.push(fn); return () => { const i = localSubs.indexOf(fn); if (i >= 0) localSubs.splice(i, 1); }; },
 };
 export const uiLang = () => data.settings.lang;
 export const langs = () => (data.settings.lang2 ? [data.settings.lang, data.settings.lang2] : [data.settings.lang]);
@@ -227,4 +268,6 @@ langReady = Promise.all([setUiLang(data.settings.lang), loadPack(data.settings.l
 langReady.then(() => Promise.all([import('./home.js'), import('./play.js'), import('./rewards.js')])).then(() => {
   const first = (location.hash || '').replace('#', '');
   go(first === 'play' ? 'play' : 'home');
+  // signed in to a parent account: bring the children up to date (only then is the sync code loaded at all)
+  import('./cloud.js').then((c) => { if (c.enabled() && c.session()) import('./sync.js').then((m) => m.init()); }).catch(() => {});
 });

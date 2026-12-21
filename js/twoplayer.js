@@ -12,6 +12,7 @@ import { createClock } from './clock.js';
 import { createDigital } from './digital.js';
 import { voice } from './voice.js';
 import { sfx } from './sfx.js';
+import * as praise from './praise.js';
 import { tikSvg } from './tik.js';
 import { confetti } from './rewards.js';
 import { avatarSvg } from './profiles.js';
@@ -129,10 +130,11 @@ registerScreen('twoplayer', {
       score(); makeClock(st.target, false);
       const done = st.pts[b] >= WIN;
       const words = [settings.get('lang'), settings.get('lang2')].filter(Boolean).map((l) => voice.wordsHtml(l, settings.get('style'), st.target, { tag: !!settings.get('lang2') })).join('');
-      panel(`<p class="tp-msg ${st.ok ? 'good' : 'bad'}">${esc(st.ok ? t('two.right', { name: w.name }) : t('two.wrong'))}</p><div class="tp-words" aria-live="polite">${words}</div><button type="button" class="btn primary tp-next">${esc(done ? t('two.wins', { name: w.name }) : t('two.next'))}</button>`);
+      const pr = st.ok ? praise.give({}, { speak: false }) : null;   // the praise line is shown AND spoken (same say.* key)
+      panel(`<p class="tp-msg ${st.ok ? 'good' : 'bad'}">${esc(st.ok ? t('two.right', { name: w.name }) + ' ' + pr.text : t('two.wrong'))}</p><div class="tp-words" aria-live="polite">${words}</div><button type="button" class="btn primary tp-next">${esc(done ? t('two.wins', { name: w.name }) : t('two.next'))}</button>`);
       const wordsEl = $('.tp-words');
       const sayIt = () => voice.sayTime(st.target, { style: settings.get('style'), onPart: (i, role, info) => voice.lightWords(wordsEl, i, role, info), onEnd: () => voice.clearLit(wordsEl) });
-      if (st.ok) { sfx.correct(1); confetti($('.tp-box'), 30); voice.sayKey('say.correct' + (1 + rand(5)), { onEnd: () => later(sayIt, 150) }); }
+      if (st.ok) { sfx.correct(1); confetti($('.tp-box'), 30); voice.sayKey(pr.key, { onEnd: () => later(sayIt, 150) }); }
       else { sfx.wrong ? sfx.wrong() : sfx.tock(); voice.sayKey('say.try3', { onEnd: () => later(sayIt, 150) }); }
       bind('.tp-next', () => { if (done) winPhase(b); else { st.setter = 1 - st.setter; setPhase(); } });
     }

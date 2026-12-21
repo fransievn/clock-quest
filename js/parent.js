@@ -20,6 +20,7 @@ import { getMistakes } from './quest.js';
 import { CATEGORIES, passMark } from './qlogic.js';
 import { kidsTab, installTab, whoLine } from './parent-f2.js';
 import { a11ySwitches } from './a11yui.js';
+import { accountEnabled, accountTab } from './account.js';
 
 addStrings({
   'p.title': { en: 'Grown-ups corner', af: 'Grootmense-hoekie' },
@@ -86,7 +87,7 @@ registerScreen('parent', {
     main.innerHTML = '<div class="pt"></div><div class="pbody"></div>';
     let tab = this._tab || 'progress', scLang = 'en', scGroup = '', scQuery = '';
     let body = main.querySelector('.pbody');
-    const tabs = seg([{ value: 'progress', key: 'p.tab.progress' }, { value: 'mistakes', key: 'p.tab.mistakes' }, { value: 'settings', key: 'p.tab.settings' }, { value: 'sound', key: 'p.tab.sound' }, { value: 'lang', key: 'p.tab.lang' }, { value: 'kids', key: 'p.tab.kids' }, { value: 'install', key: 'p.tab.install' }], tab, (v) => { tab = v; this._tab = v; draw(); }, { ariaKey: 'p.tab.label' });
+    const tabs = seg([{ value: 'progress', key: 'p.tab.progress' }, { value: 'mistakes', key: 'p.tab.mistakes' }, { value: 'settings', key: 'p.tab.settings' }, { value: 'sound', key: 'p.tab.sound' }, { value: 'lang', key: 'p.tab.lang' }, { value: 'kids', key: 'p.tab.kids' }, { value: 'install', key: 'p.tab.install' }].concat(accountEnabled() ? [{ value: 'account', key: 'p.tab.account' }] : []), tab, (v) => { tab = v; this._tab = v; draw(); }, { ariaKey: 'p.tab.label' });
     main.querySelector('.pt').appendChild(tabs.el);
 
     function progress() {
@@ -223,7 +224,7 @@ registerScreen('parent', {
         if (navigator.clipboard && txt) navigator.clipboard.writeText(txt).then(done, () => { ta.select(); document.execCommand('copy'); done(); }); else { ta.select(); try { document.execCommand('copy'); } catch (e) {} done(); }
       });
     }
-    const renderers = { progress, mistakes, settings: settingsTab, sound, lang: langCheck, kids: () => kidsTab(body), install: () => installTab(body) };
+    const renderers = { progress, mistakes, settings: settingsTab, sound, lang: langCheck, kids: () => kidsTab(body), install: () => installTab(body), account: () => accountTab(body) };
     // each draw gets a fresh body element, so listeners from the previous tab are dropped
     function draw() {
       const nb = document.createElement('div'); nb.className = 'pbody'; body.replaceWith(nb); body = nb;

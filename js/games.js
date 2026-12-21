@@ -9,6 +9,8 @@ import { voice } from './voice.js';
 import { sfx } from './sfx.js';
 import { t, addStrings, applyDom, onUiLang } from './i18n.js';
 import * as Q from './qlogic.js';
+import { explainMistake } from './explain.js';
+import * as praise from './praise.js';
 import { awardStars, awardSticker, confetti, highestUnlocked } from './rewards.js';
 
 addStrings({
@@ -100,17 +102,29 @@ registerScreen('games', {
       const clock = createClock($('.qclockslot'), { view: settings.get('view') });
       clock.setHelpers(Object.assign({}, L.helpers, { handles: true })); clock.setSnap(L.snap); clock.setLocked({ minute: !!L.lockMinute });
       clock.setLabels({ quarters: [t('clock.q1'), t('clock.q2'), t('clock.q3'), t('clock.q4')], past: t('clock.past'), to: t('clock.to') });
-      let score = 0, streak = 0, target = 0, running = false, raf = 0, t0 = 0, used = new Set(), iv = 0;
+      let score = 0, streak = 0, target = 0, running = false, raf = 0, t0 = 0, used = new Set(), iv = 0, startT = 0, wrongN = 0, lastWrong = -1, explained = false, xp = null, loopFn = null;
       const sc = $('.sc'), tm = $('.tm'), bar = $('.gtimer i'), big = $('.bigdig'), cnt = $('.gcount');
       clock.setInteractive(false);
       const newTarget = () => {
         if (used.size > 30) used.clear(); target = Q.pickTime(L, rnd, used); used.add(target % 720);
-        clock.setTime(Q.startTimeFor(L, target, rnd), { silent: true }); big.textContent = Q.fmtDigital(target, mode24(L));
+        startT = Q.startTimeFor(L, target, rnd); wrongN = 0; lastWrong = -1; explained = false; clock.setHelpers(Object.assign({}, L.helpers, { handles: true })); clock.setGhost(null); clock.setTime(startT, { silent: true }); big.textContent = Q.fmtDigital(target, mode24(L));
       };
       const unsub = clock.on('settle', () => {
         if (!running) return;
-        if (Q.classifySet(clock.getTime(), target) === 'correct') { score++; streak++; sc.textContent = score; sfx.correct(streak); big.classList.remove('pop'); void big.offsetWidth; big.classList.add('pop'); newTarget(); }
+        const cur = clock.getTime();
+        if (Q.classifySet(cur, target) === 'correct') { score++; streak++; sc.textContent = score; sfx.correct(streak); { const sp = streak === 3 || streak % 5 === 0, pr = praise.give({ streak, first: false }, { speak: sp }); cnt.textContent = pr.text; cnt.classList.add('gpraise'); clearTimeout(cnt._t); cnt._t = setTimeout(() => { cnt.textContent = ''; cnt.classList.remove('gpraise'); }, 1100); } big.classList.remove('pop'); void big.offsetWidth; big.classList.add('pop'); newTarget(); }
+        else if (Q.explainsAt(n) && !explained && cur % 720 !== lastWrong) { lastWrong = cur % 720; if (++wrongN >= 3) explainNow(cur); }   // the same clock wrong three times (levels 1-4)
       });
+      // pause the 60 seconds, explain, then give the child one more go with every helper on (the point still counts, the streak does not)
+      function explainNow(cur) {
+        explained = true; running = false; cancelAnimationFrame(raf); const paused = performance.now(); clock.setInteractive(false); streak = 0;
+        xp = explainMistake({ target, answer: cur, type: 'set', style: settings.get('style'), onClose: () => {
+          xp = null; if (!alive || view !== 'beat') return;
+          t0 += performance.now() - paused; running = true; clock.setInteractive(true);
+          clock.setHelpers({ quarters: true, halves: true, slice: true, hourZone: true, minuteNumbers: 'all', hourNumbers: 'all', fives: L.snap >= 5, handles: true }); clock.setGhost(target); clock.setTime(startT, { silent: true });
+          raf = requestAnimationFrame(loopFn);
+        } });
+      }
       $('.qskip').addEventListener('click', () => { if (running) { streak = 0; newTarget(); } });
       cnt.innerHTML = `<button type="button" class="btn btn-big gstart">${t('g.start')}</button>`;
       cnt.querySelector('.gstart').addEventListener('click', () => {
@@ -119,8 +133,8 @@ registerScreen('games', {
       });
       function go_() {
         running = true; clock.setInteractive(true); newTarget(); t0 = performance.now(); sfx.bell();
-        const loop = () => { if (!running) return; const left = Math.max(0, 60 - (performance.now() - t0) / 1000); tm.textContent = Math.ceil(left); bar.style.width = (left / 60 * 100) + '%'; bar.classList.toggle('low', left < 10); if (left <= 0) return end(); raf = requestAnimationFrame(loop); };
-        raf = requestAnimationFrame(loop);
+        loopFn = () => { if (!running) return; const left = Math.max(0, 60 - (performance.now() - t0) / 1000); tm.textContent = Math.ceil(left); bar.style.width = (left / 60 * 100) + '%'; bar.classList.toggle('low', left < 10); if (left <= 0) return end(); raf = requestAnimationFrame(loopFn); };
+        raf = requestAnimationFrame(loopFn);
       }
       function end() {
         running = false; clock.setInteractive(false); sfx.fanfare(); voice.sayKey('say.timeup');
@@ -130,7 +144,7 @@ registerScreen('games', {
         if (rec) { confetti(main, 70); setTimeout(() => voice.sayKey('say.newrecord'), 1400); }
         cnt.querySelector('.gm').addEventListener('click', () => { endGame(); menu(); }); cnt.querySelector('.ga').addEventListener('click', () => { endGame(); beat(); });
       }
-      stop = () => { running = false; cancelAnimationFrame(raf); clearInterval(iv); unsub(); clock.destroy(); };
+      stop = () => { running = false; cancelAnimationFrame(raf); clearInterval(iv); unsub(); if (xp) { xp.close(); xp = null; } clock.destroy(); };
     }
 
     // ================= TIME MATCH =================
@@ -148,7 +162,8 @@ registerScreen('games', {
       main.innerHTML = `<div class="gbar"><div>${t('g.moves', { n: 0 }).replace('0', '<b class="mv">0</b>')}</div><div>${t('g.pairsleft', { a: 0, b: pairs }).replace('0', '<b class="pl">0</b>')}</div></div><div class="mgrid p${pairs}"></div><div class="gcount"></div>`;
       const grid = $('.mgrid'), face = (c) => (c.kind === 'clock' ? miniClock(c.total) : c.kind === 'digital' ? `<span class="mdig">${Q.fmtDigital(c.total, mode24(L))}</span>` : `<span class="mwords">${wordsTxt(c.total)}</span>`);
       grid.innerHTML = cards.map((c, i) => `<button type="button" class="mcard" data-i="${i}" aria-label="${t('g.card')} ${i + 1}"><span class="mfront"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="4"/><path d="M20 20V11M20 20l6 3" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><span class="mback ${c.kind}">${face(c)}</span></button>`).join('');
-      let open = [], found = 0, moves = 0, busy = false, streak = 0; const mv = $('.mv'), pl = $('.pl'); pl.textContent = 0;
+      let open = [], found = 0, moves = 0, busy = false, streak = 0, wrongOf = {}, xpM = null;
+      stop = () => { if (xpM) { xpM.close(); xpM = null; } }; const mv = $('.mv'), pl = $('.pl'); pl.textContent = 0;
       grid.addEventListener('click', (ev) => {
         const b = ev.target.closest('.mcard'); if (!b || busy || b.classList.contains('up') || b.classList.contains('gone')) return;
         b.classList.add('up'); sfx.pop(); open.push(+b.dataset.i);
@@ -156,7 +171,16 @@ registerScreen('games', {
         moves++; mv.textContent = moves; busy = true; const [a, c] = open.map((i) => cards[i]); const ba = grid.children[open[0]], bc = grid.children[open[1]]; open = [];
         if (a.pair === c.pair) {
           streak++; found++; pl.textContent = found; setTimeout(() => { ba.classList.add('gone'); bc.classList.add('gone'); sfx.correct(streak); voice.sayTime(a.total, { style: settings.get('style') }); busy = false; if (found === pairs) win(); }, 450);
-        } else { streak = 0; setTimeout(() => { sfx.wrong(); ba.classList.remove('up'); bc.classList.remove('up'); busy = false; }, 1000); }
+        } else {
+          streak = 0; const ia = +ba.dataset.i, ic = +bc.dataset.i; wrongOf[ia] = (wrongOf[ia] || 0) + 1; wrongOf[ic] = (wrongOf[ic] || 0) + 1;
+          setTimeout(() => {
+            sfx.wrong(); ba.classList.remove('up'); bc.classList.remove('up');
+            // the same card in a wrong pair three times (levels 1-4): look at its time together, then carry on
+            const hit = wrongOf[ia] >= 3 ? ia : wrongOf[ic] >= 3 ? ic : -1;
+            if (hit >= 0 && Q.explainsAt(n)) { wrongOf[ia] = wrongOf[ic] = 0; xpM = explainMistake({ target: cards[hit].total, answer: cards[hit].total, type: 'read', style: settings.get('style'), onClose: () => { xpM = null; busy = false; } }); }
+            else busy = false;
+          }, 1000);
+        }
       });
       function win() {
         const lim = pairs === 6 ? [9, 13] : [13, 19], st = moves <= lim[0] ? 3 : moves <= lim[1] ? 2 : 1, key = 'p' + pairs;

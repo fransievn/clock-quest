@@ -60,7 +60,8 @@ html[dir=rtl] .f1-bubble::before { transform: rotate(-135deg); }
 .f1-choice.wrong, .f1-opt.wrong { opacity: .45; text-decoration: line-through; }
 .f1-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex: none; border: 2px solid var(--line, #344662); }
 .f1-dot-h { background: var(--hour, #B52F45); } .f1-dot-m { background: var(--min, #1554B5); }
-.f1-feed { min-height: 1.4em; font-weight: 800; font-size: clamp(14px, 1.8vh + .4vw, 19px); text-align: center; color: var(--ink-2, #495870); }
+.f1-feed { min-height: 1.4em; width: fit-content; max-width: 100%; margin-inline: auto; font-weight: 800; font-size: clamp(14px, 1.8vh + .4vw, 19px); text-align: center; color: var(--ink-2, #495870); }
+.f1-feed:not(:empty) { background: rgba(255, 253, 245, .92); border-radius: 18px; padding: .1em .8em; }
 .f1-feed.good { color: var(--ok, #146349); } .f1-feed.bad { color: var(--secondary, #B52F45); }
 .f1-dots { display: flex; gap: 6px; justify-content: center; align-items: center; min-height: 14px; }
 .f1-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line, #344662); opacity: .25; transition: transform .2s, opacity .2s; }

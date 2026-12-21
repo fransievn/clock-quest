@@ -16,6 +16,9 @@
  *   removeProfile(data, id) -> bool        refuses to remove the last child; if the active child goes, the first one becomes active
  *   switchTo(data, id) -> bool
  *   activeProfile(data) -> profile
+ *   isCloudId(s) -> bool    a profile may also carry two optional fields used by the account sync (sync-core.js): cloudId (uuid of the
+ *                           same child in the online account) and updatedAt (ms stamp of the last local change). migrate() keeps them
+ *                           when they are valid and leaves them out otherwise.
  */
 export const MAX_PROFILES = 6;
 export const NAME_MAX = 12;
@@ -27,6 +30,7 @@ export function cleanName(s) {
 }
 let counter = 0;
 const defaultId = () => 'c' + Date.now().toString(36) + (counter++).toString(36) + Math.floor(Math.random() * 1296).toString(36);
+export const isCloudId = (s) => typeof s === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
 const avatarOr = (a, i) => (AVATARS.includes(a) ? a : AVATARS[i % AVATARS.length]);
 
 export function migrate(raw, { makeId = defaultId } = {}) {
@@ -40,7 +44,10 @@ export function migrate(raw, { makeId = defaultId } = {}) {
       let id = typeof p.id === 'string' && p.id && !seen.has(p.id) ? p.id : makeId();
       while (seen.has(id)) id = makeId();
       seen.add(id);
-      profiles.push({ id, name: cleanName(p.name), avatar: avatarOr(p.avatar, i), progress: isObj(p.progress) ? p.progress : {} });
+      const q = { id, name: cleanName(p.name), avatar: avatarOr(p.avatar, i), progress: isObj(p.progress) ? p.progress : {} };
+      if (isCloudId(p.cloudId)) q.cloudId = p.cloudId.toLowerCase();
+      if (typeof p.updatedAt === 'number' && isFinite(p.updatedAt) && p.updatedAt > 0) q.updatedAt = Math.floor(p.updatedAt);
+      profiles.push(q);
     });
   }
   if (!profiles.length) {

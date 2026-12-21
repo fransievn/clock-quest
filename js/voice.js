@@ -98,8 +98,10 @@ function timeUnit(reqLang, style, total, opts, state) {
   const ph = phraseFor(reqLang, style, total);
   const refs = ph.segs.map((s, i) => ({ index: state.n + i, role: s.role || 'other', lang: reqLang, seg: i }));
   state.n += ph.segs.length;
-  if (ph.segs.every((s) => s.clip && audio.hasClip(ph.lang, s.clip))) {
-    return { mode: 'rec', items: ph.segs.map((s, i) => ({ lang: ph.lang, id: s.clip, cb: () => fire(opts, refs[i]) })) };
+  // en/af segments name their clip; the other languages are looked up by the words themselves (reading || text)
+  const ids = ph.segs.map((s) => (s.clip && audio.hasClip(ph.lang, s.clip) ? s.clip : audio.clipForText(ph.lang, s.reading || s.text)));
+  if (ids.every(Boolean)) {
+    return { mode: 'rec', items: ph.segs.map((s, i) => ({ lang: ph.lang, id: ids[i], cb: () => fire(opts, refs[i]) })) };
   }
   if (ss && pickVoice(ph.lang)) {
     let pos = 0; const marks = ph.segs.map((s, i) => { const start = pos; pos += s.text.length + ph.joiner.length; return { start, end: start + s.text.length, ref: refs[i] }; });

@@ -8,6 +8,7 @@
  */
 import { registerScreen, go, settings, store, makeHeader } from './main.js';
 import { createClock } from './clock.js';
+import * as praise from './praise.js';
 import { createDigital } from './digital.js';
 import { voice } from './voice.js';
 import { sfx } from './sfx.js';
@@ -166,13 +167,13 @@ registerScreen('myday', {
     function setFeed(text, kind = '') { const f = $('.f1-feed'); if (f) { f.textContent = text; f.className = 'f1-feed ' + kind; } }
     function speakQ() { if (P) voice.sayKey('say.myday.' + EVENTS[P.i].id); }
     function check() {
-      if (!P || P.done) return; const e = EVENTS[P.i], target = times[e.id], cls = Q.classifySet(clock.getTime(), target);
+      if (!P || P.done) return; const idx0 = P.i, e = EVENTS[P.i], target = times[e.id], cls = Q.classifySet(clock.getTime(), target);
       if (cls === 'correct') {
         P.done = true; const st = P.misses === 0 ? 1 : 0; P.stars += st; P.results[P.i] = st; sfx.correct(st ? 2 : 0);
         clock.setInteractive(false); clock.highlight('both'); later(() => clock && clock.highlight(null), 1200);
-        $('.f1-words').hidden = false; $('.f1-words').innerHTML = wordsHtml(target); setFeed(t('myday.good') + (st ? ' ★' : ''), 'good');
+        $('.f1-words').hidden = false; $('.f1-words').innerHTML = wordsHtml(target); P.run = st ? (P.run || 0) + 1 : 0; const pr = praise.give({ streak: P.run, first: !!st, helped: !st }, { speak: false }); setFeed(pr.text + (st ? ' ★' : ''), 'good');
         $('.f1-check').hidden = true; const nx = $('.f1-nextq'); nx.hidden = false; nx.classList.add('pulse'); renderQ(); nx.focus({ preventScroll: true });
-        voice.sayTime(target); return;
+        voice.sayKey(pr.key, { onEnd: () => { if (P && P.i === idx0) voice.sayTime(target); } }); return;
       }
       P.misses++; sfx.wrong(); setFeed(t(cls === 'swapped' ? 'myday.swapped' : 'myday.try'), 'bad');
       const tk = $('.f1-tik'); tk.classList.remove('f1-tilt'); void tk.offsetWidth; tk.classList.add('f1-tilt');

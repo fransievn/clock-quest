@@ -1,0 +1,38 @@
+/* account.css - the optional parent account: the Account tab of the Grown-ups corner and the tiny cloud tick on Home.
+ * Logical properties throughout (works in right-to-left languages); emails and codes stay left-to-right (dir="ltr" on the inputs).
+ * Controls are at least 44px. No animation, so html.less-motion needs nothing special here. */
+.acc { display: flex; flex-direction: column; gap: 10px; max-width: 46em; }
+.acc p, .acc h3 { margin: 0; }
+.acc h3 { font-size: 1.15em; margin-top: 6px; }
+.acc-opt { color: var(--ink-2, #495870); font-weight: 700; }
+.acc-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.acc-form label { flex: 1 0 100%; font-weight: 800; }
+.acc-in { flex: 1 1 14em; min-width: 0; min-height: 52px; border: 2px solid var(--line, #344662); border-radius: 14px; padding: 8px 14px; font-size: 20px; background: #fff; color: var(--ink, #202D46); }
+.acc-code { flex: 0 1 9em; letter-spacing: .3em; text-align: center; font-size: 26px; }
+.acc .btn { min-height: 52px; padding: 6px 18px; }
+.acc .btn.primary { background: var(--primary, #1554B5); color: #fff; border-color: var(--primary-d, #0E3F8C); }
+.acc .btn:disabled { opacity: .55; }
+.acc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.acc-msg { min-height: 1.4em; font-weight: 800; color: var(--ink, #202D46); }
+.acc-msg.err { color: var(--secondary, #B52F45); }
+.acc-msg:empty { min-height: 0; }
+.acc-sent { font-weight: 800; overflow-wrap: anywhere; }
+.acc-as { font-weight: 800; overflow-wrap: anywhere; }
+.acc-stat { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.acc-st { flex: 1 1 14em; font-weight: 700; }
+.acc-ask { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.acc-chk { display: flex; align-items: center; gap: 12px; min-height: 52px; width: 100%; cursor: pointer; }
+.acc-chk input, .kid-cloud input { width: 28px; height: 28px; flex: none; accent-color: var(--primary, #1554B5); }
+.kid-cloud { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 0 8px; font-weight: 700; }
+.acc-hold { position: relative; overflow: hidden; background: var(--surface, #FFFAEA); color: var(--ink, #202D46); touch-action: none; user-select: none; -webkit-user-select: none; }
+.acc-hold .acc-holdbar { position: absolute; inset: 0; inset-inline-end: auto; width: calc(var(--hold, 0) * 100%); background: var(--secondary, #B52F45); opacity: .35; pointer-events: none; }
+.acc-hold .acc-holdtxt { position: relative; }
+.acc-priv { margin: 4px 0 8px; padding-inline-start: 1.2em; }
+.acc .kids { margin: 4px 0; }
+
+/* the quiet cloud tick on Home: shown only while signed in; not a control */
+.cloud-tick { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; pointer-events: none; }
+.cloud-tick[hidden] { display: none; }
+.cloud-tick svg { width: 28px; height: 28px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cloud-tick .cl { fill: #fff; stroke: var(--ink, #202D46); stroke-width: 1.6; }
+.cloud-tick .ck { stroke: var(--ok, #146349); stroke-width: 2.4; }

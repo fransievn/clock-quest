@@ -138,6 +138,24 @@ const UI = [
   ["lesson.e2", "The long hand passes three little marks. That is three minutes.", "Die lang wyser gaan verby drie klein merkies. Dit is drie minute.", "The long hand passes three little marks. That is three minutes.", "Die lang wyser gaan verby drie klein merkies. Dit is drie minute."],
   ["lesson.e3", "First count in fives. Then count the little marks.", "Tel eers in vywe. Tel dan die klein merkies.", "First count in fives. Then count the little marks.", "Tel eers in vywe. Tel dan die klein merkies."],
   ["lesson.e8", "Brilliant! You can read every minute.", "Briljant! Jy kan elke minuut lees.", "Brilliant! You can read every minute.", "Briljant! Jy kan elke minuut lees."],
+  ["explain.look","Let us look at this together.","Kom ons kyk saam hiernaan.","Let us look at this together.","Kom ons kyk saam hiernaan."],
+  ["explain.swapped","You mixed up the two hands. The long hand shows the minutes.","Jy het die twee wysers deurmekaar gekry. Die lang wyser wys die minute.","You mixed up the two hands. The long hand shows the minutes.","Jy het die twee wysers deurmekaar gekry. Die lang wyser wys die minute."],
+  ["explain.long","Look at the long hand.","Kyk na die lang wyser.","Look at the long hand.","Kyk na die lang wyser."],
+  ["explain.short","Look at the short hand.","Kyk na die kort wyser.","Look at the short hand.","Kyk na die kort wyser."],
+  ["explain.hour","The short hand shows the hour.","Die kort wyser wys die uur.","The short hand shows the hour.","Die kort wyser wys die uur."],
+  ["explain.minutes","The long hand shows the minutes.","Die lang wyser wys die minute.","The long hand shows the minutes.","Die lang wyser wys die minute."],
+  ["explain.slow","The short hand moves slowly. It is not at the next number yet.","Die kort wyser beweeg stadig. Dit is nog nie by die volgende getal nie.","The short hand moves slowly. It is not at the next number yet.","Die kort wyser beweeg stadig. Dit is nog nie by die volgende getal nie."],
+  ["explain.try","Now you try.","Nou probeer jy.","Now you try.","Nou probeer jy."],
+  ["praise.exact","That's exactly right!","Presies reg!","That's exactly right!","Presies reg!"],
+  ["praise.star","You're a clock star!","Jy is 'n horlosie-ster!","You're a clock star!","Jy is 'n horloo-sie-ster!"],
+  ["praise.fantastic","Fantastic!","Fantasties!","Fantastic!","Fantasties!"],
+  ["praise.going","Keep going, you're doing great!","Hou so aan, jy doen goed!","Keep going, you're doing great!","Hou so aan, jy doen goed!"],
+  ["praise.wow","Wow, well done!","Sjoe, mooi so!","Wow, well done!","Sjoe, mooi so!"],
+  ["praise.first","Right the first time!","Reg met die eerste poging!","Right the first time!","Reg met die eerste poging!"],
+  ["praise.worked","You worked it out!","Jy het dit uitgewerk!","You worked it out!","Jy het dit uitgewerk!"],
+  ["praise.three","Three in a row!","Drie op ’n ry!","Three in a row!","Drie op 'n ry!"],
+  ["praise.five","Five in a row! Amazing!","Vyf op ’n ry! Fantasties!","Five in a row! Amazing!","Vyf op 'n ry! Fantasties!"],
+  ["praise.level","You finished the level!","Jy het die vlak klaargemaak!","You finished the level!","Jy het die vlak klaargemaak!"],
   ["myday.wake", "Set the clock to when you wake up.", "Stel die horlosie op die tyd wanneer jy opstaan.", "Set the clock to when you wake up.", "Stel die horloo-sie op die tyd wanneer jy opstaan."],
   ["myday.breakfast", "Set the clock to when you have breakfast.", "Stel die horlosie op die tyd wanneer jy ontbyt eet.", "Set the clock to when you have breakfast.", "Stel die horloo-sie op die tyd wanneer jy ontbyt eet."],
   ["myday.school", "Set the clock to when school starts.", "Stel die horlosie op die tyd wanneer skool begin.", "Set the clock to when school starts.", "Stel die horloo-sie op die tyd wanneer skool begin."],
@@ -153,6 +171,17 @@ for (const [id, e, a, se, sa] of UI) {
 }
 
 for (const c of clips) c.file = `audio/${c.lang}/${c.id}.mp3`;
+
+// Other languages (lang-src/voice-plan.json): listed once their recording exists. Kept small: id, lang, text, group.
+{
+  const { readFileSync, existsSync } = await import('node:fs');
+  const root = join(dirname(fileURLToPath(import.meta.url)), '..'), pf = join(root, 'lang-src', 'voice-plan.json');
+  if (existsSync(pf)) { const full = new Map(); for (const c of JSON.parse(readFileSync(pf, 'utf8')).clips) { const k = c.lang; full.set(k, (full.get(k) || []).concat(c)); }
+    for (const [lang, list] of full) { const have = list.filter((c) => existsSync(join(root, 'audio', lang, c.id + '.mp3')));
+      // a language is only switched on when it is complete; a half-recorded one would mix recorded and device voices
+      if (have.length === list.length) for (const c of list) clips.push({ id: c.id, lang: c.lang, text: c.text, group: c.group, file: `audio/${c.lang}/${c.id}.mp3` });
+      else if (have.length) console.log(`(${lang}: ${have.length}/${list.length} recorded, not listed yet)`); } }
+}
 
 const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'audio', 'clips.json');
 mkdirSync(dirname(out), { recursive: true });

@@ -21,7 +21,11 @@ let clipsIndex = { en: {}, af: {} };
 let token = 0, sources = [], timers = [];
 let speaking = false;
 
-export function setClips(json) { clipsIndex = buildIndex(json); audio.clipsIndex = clipsIndex; }
+let textIndex = {};   // lang -> spoken piece (as the language pack's time() returns it) -> clip id, for languages recorded by text ("w_" clips)
+export function setClips(json) {
+  clipsIndex = buildIndex(json); audio.clipsIndex = clipsIndex; textIndex = {};
+  for (const lang of Object.keys(clipsIndex)) for (const c of Object.values(clipsIndex[lang])) if (c.group === 'w' && c.text) (textIndex[lang] || (textIndex[lang] = {}))[c.text] = c.id;
+}
 async function loadManifest() {
   try { const r = await fetch('audio/clips.json', { cache: 'no-cache' }); setClips(await r.json()); } catch (e) { /* offline manifest missing */ }
 }
@@ -82,6 +86,7 @@ export const audio = {
     return play(items, { onEnd });
   },
   hasClip(lang, id) { return !!(clipsIndex[lang] && clipsIndex[lang][id]); },
+  clipForText(lang, text) { const t = textIndex[lang]; return (t && t[String(text || '').trim()]) || null; },
   langs() { return Object.keys(clipsIndex).filter((l) => Object.keys(clipsIndex[l]).length); },
   playClips(items, opts) { return play(items, opts); },
   stop() { cancel(); },

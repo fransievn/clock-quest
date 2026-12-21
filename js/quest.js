@@ -11,6 +11,8 @@ import { t, addStrings, applyDom, onUiLang } from './i18n.js';
 import { tikSvg } from './tik.js';
 import './cert-lock.js';   // strings for the certificate offer on the level-8 summary
 import * as Q from './qlogic.js';
+import { explainMistake } from './explain.js';
+import * as praise from './praise.js';
 import { awardStars, awardSticker, confetti, levelState, isUnlocked, highestUnlocked, saveLevelResult, stickerSvg } from './rewards.js';
 
 addStrings({
@@ -97,7 +99,7 @@ registerScreen('quest', {
     const mode24 = (L) => L.mode24 || !!settings.get('mode24');
 
     function leaveRound() { teardownRound(); showMap(); }
-    function teardownRound() { clearTimeout(advTimer); voice.stop(); if (R) { R.clock && R.clock.destroy(); R.digital && R.digital.destroy(); R.offs && R.offs.forEach((f) => f()); } }
+    function teardownRound() { clearTimeout(advTimer); voice.stop(); if (R && R.xp) { R.xp.close(); R.xp = null; } if (R) { R.clock && R.clock.destroy(); R.digital && R.digital.destroy(); R.offs && R.offs.forEach((f) => f()); } }
 
     // ================= MAP =================
     function showMap() {
@@ -246,23 +248,36 @@ registerScreen('quest', {
       if (cls === 'correct') return correct();
       const cats = Q.categoriesOf(cls, q.target); cats.forEach(addMistake);
       const msgs = { swapped: ['q.f.swapped', 'ui_hint_swapped'], hourOnly: ['q.f.minuteRight', 'ui_minute_right'], minuteOnly: ['q.f.hourRight', 'ui_hour_right'] };
-      R.hintCls = cls; miss(msgs[cls]);
+      R.hintCls = cls; miss(msgs[cls], R.clock.getTime());
     }
     function onChoice(i) {
       const q = R.cur; if (!q || R.busy) return; const c = q.choices[i], btn = $('.qchoices').children[i];
       if (c.correct) { btn.classList.add('right'); return correct(); }
       addMistake(Q.categoryOfKind(c.kind)); btn.disabled = true; btn.classList.add('wrong');
       const k = c.kind, m = { swapped: ['q.f.readSwapped', 'ui_hint_swapped'], toTimes: ['q.f.readTo', 'ui_hint_hour'], hour: [q.type === 'future' ? 'q.f.futureHour' : 'q.f.readHour', 'ui_hint_hour'], minute: ['q.f.readMin', 'ui_hint_minute'] }[k] || ['q.f.try1', 'ui_try1'];
-      R.hintCls = k; miss(m);
+      R.hintCls = k; miss(m, c.total);
     }
-    function miss(msg) {
+    function miss(msg, wrongTotal) {
       R.misses++; R.combo = 0; sfx.wrong(); renderDots();
       const wrapper = $('.qclockbox'); wrapper.classList.remove('shake'); void wrapper.offsetWidth; wrapper.classList.add('shake');
+      // levels 1-4: the same question wrong three times (a 3-choice question: all its wrong choices) -> explain it, once per question
+      const cq = R.cur, isSet = cq.type === 'set' || cq.type === 'listen', need = isSet ? 3 : Math.min(3, cq.choices.length - 1);
+      if (Q.explainsAt(R.n) && !cq.explained && R.misses >= need && wrongTotal !== undefined) return openExplain(wrongTotal);
       if (R.misses >= 3) return showAnswer();
       let key = msg ? msg[0] : null, clip = msg ? msg[1] : null;
       if (!msg || key === 'q.f.try1') { key = R.misses === 1 ? 'q.f.try1' : 'q.f.try2'; clip = R.misses === 1 ? 'ui_try1' : 'ui_try2'; }
       feed(t(key), 'bad'); voice.sayKey(SK(clip));
       if (R.misses >= 2) { const h = $('.qhint'); h.hidden = false; h.classList.add('glow'); }
+    }
+    function openExplain(wrongTotal) {
+      const q = R.cur; q.explained = true; R.busy = true; R.clock.setInteractive(false); clearTimeout(advTimer); voice.stop(); feed('');
+      R.xp = explainMistake({ target: q.target, answer: wrongTotal, type: q.type, style: settings.get('style'), onClose: () => {
+        R.xp = null; if (!R || R.cur !== q) return;
+        R.busy = false; R.misses = 2;               // one more go; a wrong answer now shows the answer (as before)
+        if (q.type === 'set' || q.type === 'listen') { R.clock.setTime(q.start, { silent: true }); R.digital.setTime(q.start); R.clock.setInteractive(true); }
+        else { $('.qchoices').querySelectorAll('.choice').forEach((b) => { b.disabled = false; b.classList.remove('wrong'); }); }
+        onHint();       // all helpers on: counts as a helped answer (1 star), exactly like the Hint button
+      } });
     }
     function onHint() {
       if (R.busy || R.hinted) return; R.hinted = true; const h = $('.qhint'); h.classList.remove('glow'); h.disabled = true;
@@ -286,10 +301,10 @@ registerScreen('quest', {
       R.clock.setTime(q.target, { silent: true }); R.digital.setHidden(false); R.digital.setTime(q.target);
       if (q.type === 'listen') renderPrompt();
       R.clock.highlight('both'); setTimeout(() => R && R.clock && R.clock.highlight(null), 1400);
-      feed(t('q.good') + ' ' + '★'.repeat(st), 'good'); renderDots(); popStars(st);
+      const pr = praise.give({ streak: R.combo, first, helped: !first && (R.hinted || !!q.explained) }, { speak: false });
+      feed(pr.text + ' ' + '★'.repeat(st), 'good'); renderDots(); popStars(st);
       const nx = $('.qnext'); nx.hidden = false; nx.classList.add('pulse');
-      const cid = 'ui_correct' + Math.min(5, 1 + Math.max(0, R.combo - 1) % 5 + (Math.random() < 0.3 ? 1 : 0));
-      voice.sayKey(SK(cid.replace(/6/, '5')), { onEnd: () => { if (!R || R.cur !== q) return; voice.sayTime(q.target, { style: settings.get('style'), onEnd: () => { advTimer = setTimeout(() => { if (R && R.cur === q) advance(); }, 700); } }); } });
+      voice.sayKey(pr.key, { onEnd: () => { if (!R || R.cur !== q) return; voice.sayTime(q.target, { style: settings.get('style'), onEnd: () => { advTimer = setTimeout(() => { if (R && R.cur === q) advance(); }, 700); } }); } });
     }
     function popStars(n) {
       const box = $('.qclockbox'), p = document.createElement('div'); p.className = 'starpop'; p.textContent = '★'.repeat(n); box.appendChild(p); setTimeout(() => p.remove(), 1400);
@@ -324,7 +339,7 @@ registerScreen('quest', {
         ${info.isNew && !practice ? `<div class="sum-rec">${t('q.sum.record')}</div>` : ''}
         ${passed && n === 8 ? `<p class="sum-cert">${t('cert.won')}</p>` : ''}
         <div class="sum-b"><button class="btn sb-map" type="button">${t('q.sum.map')}</button>${passed && n === 8 ? `<button class="btn primary sb-cert" type="button">${t('cert.see')}</button>` : ''}<button class="btn sb-again" type="button">${t('q.sum.again')}</button>${nextOpen ? `<button class="btn btn-big sb-next" type="button">${t('q.sum.next')}</button>` : ''}</div></div>`;
-      if (stars >= pass || practice) { sfx.fanfare(); confetti(main, 80); voice.sayKey(passed ? 'say.levelup' : 'say.correct5'); } else sfx.chime();
+      if (stars >= pass || practice) { sfx.fanfare(); confetti(main, 80); voice.sayKey(passed ? 'say.levelup' : 'say.praise.level'); } else sfx.chime();
       main.querySelector('.sb-map').addEventListener('click', showMap);
       main.querySelector('.sb-again').addEventListener('click', () => startRound(n, practice));
       const nb = main.querySelector('.sb-next'); if (nb) nb.addEventListener('click', () => startRound(n + 1, false));

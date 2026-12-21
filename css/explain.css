@@ -1,0 +1,14 @@
+/* explain.css - the "Let us look at this together" explanation (js/explain.js). A modal, so nothing on the page moves or scrolls. */
+.xp-card { width: min(100%, 640px); max-width: min(640px, 100%); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 14px; max-height: calc(100dvh - 24px); overflow: hidden; }
+.xp-row { width: 100%; align-items: center; text-align: start; }
+.xp-bubble { min-height: 4.2em; display: flex; align-items: center; }
+.xp-clock { flex: 0 1 auto; width: min(100%, 44dvh, 380px); aspect-ratio: 1; min-height: 0; }
+.xp-clock .clock-svg { width: 100%; height: 100%; display: block; }
+.xp-btns { width: 100%; display: flex; justify-content: center; }
+.xp-try { min-height: 56px; min-width: 12em; }
+.xp-try:disabled { opacity: .5; }
+.clock-svg .mn.xp-hl text, .clock-svg .hn.xp-hl text { fill: var(--secondary, #B52F45); stroke: var(--warn, #FFD16B); stroke-width: 16px; paint-order: stroke; font-weight: 900; }
+.clock-svg .mn.xp-hl .bd { stroke: var(--secondary, #B52F45); stroke-width: 8px; }
+@media (min-width: 900px) and (max-height: 900px) { .xp-card { flex-direction: row; flex-wrap: wrap; max-width: min(980px, 100%); justify-content: center; } .xp-row { flex: 1 1 340px; width: auto; } .xp-clock { width: min(44dvh, 360px); } .xp-btns { flex: 1 0 100%; } }
+/* praise line shown in Beat the clock (the same spot as the 3-2-1 count) */
+.gcount.gpraise { font-weight: 900; text-align: center; font-size: clamp(18px, 2.6vh, 26px); color: var(--ink, #202D46); line-height: 1.2; overflow-wrap: anywhere; }

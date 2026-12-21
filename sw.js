@@ -6,24 +6,25 @@
  * Bump VERSION when this file's behaviour changes; old caches that start with 'clockquest-' are removed on activate.
  * The audio cache name is separate and versioned on its own so a new app version does not throw the downloaded voices away.
  */
-const VERSION = 'v4';
+const VERSION = 'v7';
 const SHELL = 'clockquest-shell-' + VERSION;
 const AUDIO = 'clockquest-audio-v1';
 const PRECACHE = [
   './', 'index.html', 'manifest.webmanifest', 'audio/clips.json', 'icons/apple-touch-icon.png', 'icons/icon-192.png',
   'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/icon-maskable.svg', 'icons/icon.svg', 'img/themes/heroes-tall.webp', 'img/themes/heroes-wide.webp',
-  'img/themes/princess-tall.webp', 'img/themes/princess-wide.webp', 'img/themes/space-tall.webp', 'img/themes/space-wide.webp', 'css/f1.css', 'css/f2.css',
-  'css/styles.css', 'css/themes.css', 'js/a11yui.js', 'js/actx.js', 'js/audio.js', 'js/cert-lock.js',
-  'js/certificate.js', 'js/clock.js', 'js/custompics.js', 'js/digital.js', 'js/f1util.js', 'js/fit.js',
+  'img/themes/princess-tall.webp', 'img/themes/princess-wide.webp', 'img/themes/space-tall.webp', 'img/themes/space-wide.webp', 'css/account.css', 'css/explain.css',
+  'css/f1.css', 'css/f2.css', 'css/styles.css', 'css/themes.css', 'js/a11yui.js', 'js/account.js',
+  'js/actx.js', 'js/audio.js', 'js/cert-lock.js', 'js/certificate.js', 'js/clock.js', 'js/cloud-config.js',
+  'js/cloud.js', 'js/custompics.js', 'js/digital.js', 'js/explain.js', 'js/f1util.js', 'js/fit.js',
   'js/fx.js', 'js/games.js', 'js/home.js', 'js/howlong.js', 'js/i18n.js', 'js/imgstore.js',
   'js/langpicker.js', 'js/lessons.js', 'js/main.js', 'js/myday.js', 'js/parent-f2.js', 'js/parent.js',
-  'js/play.js', 'js/profiles.js', 'js/pstore.js', 'js/pwa.js', 'js/qlogic.js', 'js/quest.js',
-  'js/rewards.js', 'js/sayit.js', 'js/scene.js', 'js/sfx.js', 'js/sky.js', 'js/themes.js',
-  'js/tik.js', 'js/timewords.js', 'js/twoplayer.js', 'js/voice.js', 'js/wallclock.js', 'js/lang/af.js',
-  'js/lang/ar.js', 'js/lang/arz.js', 'js/lang/bn.js', 'js/lang/de.js', 'js/lang/en.js', 'js/lang/es.js',
-  'js/lang/fr.js', 'js/lang/ha.js', 'js/lang/hi.js', 'js/lang/id.js', 'js/lang/ja.js', 'js/lang/mr.js',
-  'js/lang/nl.js', 'js/lang/pcm.js', 'js/lang/pt.js', 'js/lang/ru.js', 'js/lang/te.js', 'js/lang/tr.js',
-  'js/lang/ur.js', 'js/lang/vi.js', 'js/lang/zh.js',
+  'js/play.js', 'js/praise.js', 'js/profiles.js', 'js/pstore.js', 'js/pwa.js', 'js/qlogic.js',
+  'js/quest.js', 'js/rewards.js', 'js/sayit.js', 'js/scene.js', 'js/sfx.js', 'js/sky.js',
+  'js/sync-core.js', 'js/sync.js', 'js/themes.js', 'js/tik.js', 'js/timewords.js', 'js/twoplayer.js',
+  'js/voice.js', 'js/wallclock.js', 'js/lang/af.js', 'js/lang/ar.js', 'js/lang/arz.js', 'js/lang/bn.js',
+  'js/lang/de.js', 'js/lang/en.js', 'js/lang/es.js', 'js/lang/fr.js', 'js/lang/ha.js', 'js/lang/hi.js',
+  'js/lang/id.js', 'js/lang/ja.js', 'js/lang/mr.js', 'js/lang/nl.js', 'js/lang/pcm.js', 'js/lang/pt.js',
+  'js/lang/ru.js', 'js/lang/te.js', 'js/lang/tr.js', 'js/lang/ur.js', 'js/lang/vi.js', 'js/lang/zh.js',
 ];
 
 self.addEventListener('install', (e) => {
